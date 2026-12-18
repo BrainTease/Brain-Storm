@@ -54,4 +54,14 @@ describe('GracefulShutdownService', () => {
     expect((service as any).cleanupHandlers).toHaveLength(1);
     expect((service as any).cleanupHandlers[0]).toBe(handler);
   });
+
+  it('registers SIGTERM and SIGINT handlers on module initialization', () => {
+    const processOn = jest.spyOn(process, 'on');
+
+    service.onModuleInit();
+
+    expect(processOn).toHaveBeenCalledWith('SIGTERM', expect.any(Function));
+    expect(processOn).toHaveBeenCalledWith('SIGINT', expect.any(Function));
+    processOn.mockRestore();
+  });
 });
