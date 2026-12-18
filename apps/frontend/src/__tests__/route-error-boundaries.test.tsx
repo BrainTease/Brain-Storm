@@ -10,12 +10,15 @@ import path from 'path';
 
 import type { ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
+import { render, waitFor } from '@testing-library/react';
 import { act } from 'react-dom/test-utils';
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));
 
+import * as Sentry from '@sentry/nextjs';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary';
+import { RouteError } from '../components/ui/RouteError';
 
 const APP_DIR = path.resolve(__dirname, '../app');
 
@@ -71,5 +74,17 @@ describe('Route error boundaries - Issue #1283', () => {
     act(() => root.unmount());
     container.remove();
     spy.mockRestore();
+  });
+
+  it('route fallback reports errors with boundary, category, digest, and URL context', async () => {
+    const error = Object.assign(new Error('route failed'), { digest: 'digest-123' });
+    render(<RouteError error={error} reset={vi.fn()} boundary="courses" />);
+
+    await waitFor(() => {
+      expect(Sentry.captureException).toHaveBeenCalledWith(error, {
+        tags: { errorBoundary: 'courses', category: 'runtime', digest: 'digest-123' },
+        extra: { href: window.location.href },
+      });
+    });
   });
 });
