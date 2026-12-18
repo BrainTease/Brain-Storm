@@ -45,4 +45,23 @@ describe('globals.css - CSS cleanup', () => {
     expect(cssContent).toContain('@tailwind components');
     expect(cssContent).toContain('@tailwind utilities');
   });
+
+  it('keeps the Tailwind theme connected to the shared design token module', () => {
+    const tailwindPath = path.join(__dirname, '../../../tailwind.config.js');
+    const tailwindConfig = fs.readFileSync(tailwindPath, 'utf-8');
+
+    expect(tailwindConfig).toContain("require('./src/styles/tokens')");
+    expect(tailwindConfig).toContain('spacing: tokens.spacing');
+    expect(tailwindConfig).toContain('colors: {');
+  });
+
+  it('keeps global CSS color declarations on custom properties or explicit accessibility colors', () => {
+    const colorDeclarations = cssContent.match(/(?:^|[;{])\s*(?:color|background(?:-color)?|border(?:-[a-z]+)?-color)\s*:\s*([^;}]+)/g) ?? [];
+    const un-tokenized = colorDeclarations.filter((declaration) => {
+      const value = declaration.split(':').slice(1).join(':').trim();
+      return !value.includes('var(--') && !/^#(?:1d4ed8|ffffff|2563eb)$/i.test(value);
+    });
+
+    expect(un-tokenized).toEqual([]);
+  });
 });
