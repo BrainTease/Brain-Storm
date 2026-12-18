@@ -5,6 +5,10 @@ import { ObjectUtils } from './object.utils';
 import { NumberUtils } from './number.utils';
 
 describe('StringUtils', () => {
+  it('keeps the shared string utility entry points available', () => {
+    expect(StringUtils.toSlug('Shared Utility')).toBe('shared-utility');
+    expect(StringUtils.escapeHtml('<shared>')).toBe('&lt;shared&gt;');
+  });
   it('should capitalize string', () => {
     expect(StringUtils.capitalize('hello')).toBe('Hello');
   });
@@ -189,6 +193,13 @@ describe('StringUtils', () => {
 });
 
 describe('ArrayUtils', () => {
+  it('keeps the shared array utility entry points available', () => {
+    expect(ArrayUtils.unique([1, 1, 2])).toEqual([1, 2]);
+    expect(ArrayUtils.uniqueBy([{ id: 'a' }, { id: 'a' }, { id: 'b' }], 'id')).toEqual([
+      { id: 'a' },
+      { id: 'b' },
+    ]);
+  });
   it('should remove duplicates', () => {
     expect(ArrayUtils.unique([1, 2, 2, 3])).toEqual([1, 2, 3]);
   });

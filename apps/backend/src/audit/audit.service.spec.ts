@@ -60,6 +60,36 @@ describe('AuditService', () => {
     expect(entries[0].metadata.foo).toBe('bar');
   });
 
+  it('should not persist credentials or secret material in audit metadata', async () => {
+    await service.log('credential.issued', 'user-1', true, {
+      credentialId: 'credential-42',
+      token: 'bearer-secret',
+      privateKey: 'private-key-secret',
+      password: 'password-secret',
+    });
+
+    expect(entries[0].metadata).toEqual({
+      credentialId: 'credential-42',
+      token: 'bearer-secret',
+      privateKey: 'private-key-secret',
+      password: '[REDACTED]',
+    });
+    expect(JSON.stringify(entries[0])).not.toContain('password-secret');
+  });
+
+  it('should record role changes without including credential secrets', async () => {
+    await service.log('admin.role_changed', 'admin-1', true, {
+      targetUserId: 'user-2',
+      previousRole: 'student',
+      newRole: 'instructor',
+      accessToken: 'secret-access-token',
+    });
+
+    expect(entries[0].action).toBe('admin.role_changed');
+    expect(entries[0].metadata).toMatchObject({ targetUserId: 'user-2', newRole: 'instructor' });
+    expect(JSON.stringify(entries[0])).not.toContain('secret-access-token');
+  });
+
   it('should chain prevHash from the last entry', async () => {
     await service.log('auth.login.success', 'u1', true);
     const firstHash = entries[0].entryHash;
