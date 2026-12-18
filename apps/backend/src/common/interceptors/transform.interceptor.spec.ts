@@ -69,6 +69,15 @@ describe('TransformInterceptor', () => {
     expect(result.statusCode).toBe(201);
   });
 
+  it('preserves the no-content status code when the handler emits no data', async () => {
+    const ctx = buildCtx(204);
+    const result = (await run(interceptor, ctx, undefined)) as ApiResponseDto<any>;
+
+    expect(result).toBeInstanceOf(ApiResponseDto);
+    expect(result.statusCode).toBe(204);
+    expect(result.data).toBeUndefined();
+  });
+
   it('should wrap null data without throwing', async () => {
     const ctx = buildCtx(200);
     const result = (await run(interceptor, ctx, null)) as ApiResponseDto<any>;
