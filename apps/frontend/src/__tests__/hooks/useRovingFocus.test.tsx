@@ -107,6 +107,16 @@ describe('useRovingFocus', () => {
     expect(screen.getByTestId('item-1')).toHaveFocus();
   });
 
+  it('prevents the browser from scrolling when an arrow key moves focus', () => {
+    render(<Grid count={3} />);
+
+    const event = new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true });
+    grid().dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(screen.getByTestId('item-1')).toHaveFocus();
+  });
+
   it('keeps the active index in range when the collection shrinks', () => {
     const { rerender } = render(<Grid count={6} />);
     fireEvent.keyDown(grid(), { key: 'End' });
