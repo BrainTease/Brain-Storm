@@ -494,3 +494,18 @@ fn test_transfer_from_exact_allowance_drains_to_zero() {
     assert_eq!(client.balance(&user2), 100);
     assert_eq!(client.total_supply(), INITIAL_SUPPLY);
 }
+
+// Issue #1661: keep the externally exposed token views exercised by tests.
+#[test]
+fn test_token_read_views_report_initialized_state() {
+    let env = Env::default();
+    let (client, admin, user1, _) = setup_test_environment(&env);
+    let state = client.get_state();
+    let admin_balance = client.get_balance_struct(&admin);
+    let empty_balance = client.get_balance_struct(&user1);
+
+    assert_eq!(state.total_supply, INITIAL_SUPPLY);
+    assert_eq!(admin_balance.amount, INITIAL_SUPPLY);
+    assert_eq!(empty_balance.amount, 0);
+    assert_eq!(client.total_supply(), INITIAL_SUPPLY);
+}
