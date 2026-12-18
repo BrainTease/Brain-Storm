@@ -65,6 +65,61 @@ fn test_initialize_sets_valid_default_quorum() {
     assert_eq!(proposal.quorum_required, 200_000_000_000_000);
 }
 
+// Issue #1663: the proposal may be finalised only at the exact voting-end
+// boundary, and execution remains blocked until the timelock boundary.
+#[test]
+fn test_advanced_proposal_voting_and_execution_boundaries() {
+    let (env, client, _, _) = setup();
+    let proposer = Address::generate(&env);
+    let voter = Address::generate(&env);
+    let title = String::from_str(&env, "Boundary proposal");
+    let description = String::from_str(&env, "Exercise lifecycle boundaries");
+    let start = env.ledger().sequence();
+    let voting_end = start + 5;
+    let timelock = voting_end + 3;
+    client.set_total_supply_snapshot(&client.get_admin(), &10);
+    client.set_quorum_percentage(&client.get_admin(), &20);
+    let id = client.create_advanced_proposal(
+        &proposer, &title, &description, &voting_end, &0, &3,
+    );
+
+    client.vote_advanced(&voter, &id, &0);
+    set_ledger(&env, voting_end - 1);
+    assert!(client.get_advanced_proposal(&id).unwrap().state == voting::ProposalState::Active);
+
+    set_ledger(&env, voting_end);
+    assert!(client.finalise_advanced_proposal(&id));
+    assert!(client.get_advanced_proposal(&id).unwrap().state == voting::ProposalState::Succeeded);
+
+    set_ledger(&env, timelock - 1);
+    let early_execution = client.try_execute_advanced_proposal(&id);
+    assert!(early_execution.is_err());
+    set_ledger(&env, timelock);
+    client.execute_advanced_proposal(&id);
+    assert!(client.get_advanced_proposal(&id).unwrap().state == voting::ProposalState::Executed);
+}
+
+#[test]
+fn test_advanced_quorum_and_tie_boundaries_defeat_proposal() {
+    let (env, client, _, _) = setup();
+    let proposer = Address::generate(&env);
+    let title = String::from_str(&env, "Quorum boundary");
+    let description = String::from_str(&env, "Exact quorum and tie");
+    client.set_total_supply_snapshot(&client.get_admin(), &100);
+    client.set_quorum_percentage(&client.get_admin(), &20);
+
+    let end = env.ledger().sequence() + 4;
+    let id = client.create_advanced_proposal(&proposer, &title, &description, &end, &0, &0);
+    let for_voter = Address::generate(&env);
+    let against_voter = Address::generate(&env);
+    client.vote_advanced(&for_voter, &id, &0);
+    client.vote_advanced(&against_voter, &id, &1);
+    set_ledger(&env, end);
+
+    assert!(!client.finalise_advanced_proposal(&id));
+    assert!(client.get_advanced_proposal(&id).unwrap().state == voting::ProposalState::Defeated);
+}
+
 #[test]
 #[should_panic(expected = "Already initialized")]
 fn test_double_initialize_panics() {
