@@ -349,11 +349,25 @@ describe('UsersController (HTTP Integration)', () => {
     });
 
     it('should reject upload with invalid file type', async () => {
-      // Requires file upload testing
+      const userData = generateTestUser();
+      const { accessToken } = await registerUser(app, userData);
+
+      await request(app.getHttpServer())
+        .post('/users/avatar')
+        .set('Authorization', `Bearer ${accessToken}`)
+        .attach('file', Buffer.from('not an image'), { filename: 'avatar.txt', contentType: 'text/plain' })
+        .expect(400);
     });
 
     it('should reject upload exceeding size limit', async () => {
-      // Requires file upload testing
+      const userData = generateTestUser();
+      const { accessToken } = await registerUser(app, userData);
+
+      await request(app.getHttpServer())
+        .post('/users/avatar')
+        .set('Authorization', `Bearer ${accessToken}`)
+        .attach('file', Buffer.alloc(5 * 1024 * 1024 + 1), { filename: 'avatar.png', contentType: 'image/png' })
+        .expect(413);
     });
   });
 
