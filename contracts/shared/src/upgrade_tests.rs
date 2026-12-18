@@ -137,6 +137,20 @@ fn test_state_preserved_after_schedule() {
 }
 
 #[test]
+fn test_upgrade_preserves_contract_state_and_version_stamp() {
+    let (env, admin, client) = setup();
+    let instructor = Address::generate(&env);
+    client.assign_role(&admin, &instructor, &Role::Instructor);
+    let version = client.get_version();
+
+    client.schedule_upgrade(&admin, &fake_hash(&env, 81), &10);
+    assert!(client.has_role(&instructor, &Role::Instructor));
+    assert_eq!(client.get_version(), version);
+    assert_eq!(client.get_upgrade_count(), 0);
+    client.cancel_upgrade(&admin);
+}
+
+#[test]
 fn test_state_preserved_after_cancel() {
     let (env, admin, client) = setup();
     let student = Address::generate(&env);
