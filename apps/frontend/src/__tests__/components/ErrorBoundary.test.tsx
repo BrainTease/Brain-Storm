@@ -69,6 +69,24 @@ describe('ErrorBoundary', () => {
     );
     expect(screen.getByText('custom: boom')).toBeInTheDocument();
   });
+
+  it('resets the captured error when a reset key changes', () => {
+    const { rerender } = render(
+      <ErrorBoundary resetKeys={['first']} fallback={<div>recovered</div>}>
+        <Boom shouldThrow={true} />
+      </ErrorBoundary>
+    );
+
+    expect(screen.getByText('recovered')).toBeInTheDocument();
+
+    rerender(
+      <ErrorBoundary resetKeys={['second']} fallback={<div>recovered</div>}>
+        <Boom shouldThrow={false} />
+      </ErrorBoundary>
+    );
+
+    expect(screen.getByText('ok')).toBeInTheDocument();
+  });
 });
 
 describe('ErrorFallback', () => {
