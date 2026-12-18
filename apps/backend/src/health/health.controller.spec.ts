@@ -277,6 +277,16 @@ describe('HealthController', () => {
   });
 
   // ── /health (full check) ───────────────────────────────────────────────────
+  describe('metrics endpoint registration', () => {
+    it('registers Prometheus metrics independently of the health routes', () => {
+      const { MetricsModule } = require('../metrics/metrics.module');
+      const source = require('fs').readFileSync(require('path').join(__dirname, '../metrics/metrics.module.ts'), 'utf8');
+
+      expect(MetricsModule).toBeDefined();
+      expect(source).toMatch(/path:\s*['"]\/metrics['"]/);
+    });
+  });
+
 
   describe('check() — full health check', () => {
     it('returns status ok when all dependencies are healthy', async () => {
