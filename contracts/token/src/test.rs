@@ -445,3 +445,67 @@ fn test_total_supply_invariant_across_transfers() {
     // Transfers must not change total supply
     assert_eq!(supply_before, supply_after);
 }
+
+// Issue #1664: model balance conservation across arbitrary valid transfers.
+#[test]
+fn test_supply_equals_sum_of_balances_after_transfers() {
+    let env = Env::default();
+    let (client, admin, user1, user2) = setup_test_environment(&env);
+    let initial_supply = client.total_supply();
+
+    client.transfer(&admin, &user1, &250_000);
+    client.transfer(&user1, &user2, &75_000);
+    client.transfer(&user2, &admin, &25_000);
+
+    let balances = client.balance(&admin) + client.balance(&user1) + client.balance(&user2);
+    assert_eq!(balances, client.total_supply());
+    assert_eq!(client.total_supply(), initial_supply);
+}
+
+#[test]
+fn test_failed_transfer_from_preserves_allowance_and_balances() {
+    let env = Env::default();
+    let (client, admin, user1, user2) = setup_test_environment(&env);
+    let spender = Address::generate(&env);
+    client.transfer(&admin, &user1, &100);
+    client.approve(&user1, &spender, &80);
+
+    let result = client.try_transfer_from(&spender, &user1, &user2, &101);
+
+    assert!(result.is_err());
+    assert_eq!(client.allowance(&user1, &spender), 80);
+    assert_eq!(client.balance(&user1), 100);
+    assert_eq!(client.balance(&user2), 0);
+    assert_eq!(client.total_supply(), INITIAL_SUPPLY);
+}
+
+#[test]
+fn test_transfer_from_exact_allowance_drains_to_zero() {
+    let env = Env::default();
+    let (client, admin, user1, user2) = setup_test_environment(&env);
+    let spender = Address::generate(&env);
+    client.transfer(&admin, &user1, &100);
+    client.approve(&user1, &spender, &100);
+
+    client.transfer_from(&spender, &user1, &user2, &100);
+
+    assert_eq!(client.allowance(&user1, &spender), 0);
+    assert_eq!(client.balance(&user1), 0);
+    assert_eq!(client.balance(&user2), 100);
+    assert_eq!(client.total_supply(), INITIAL_SUPPLY);
+}
+
+// Issue #1661: keep the externally exposed token views exercised by tests.
+#[test]
+fn test_token_read_views_report_initialized_state() {
+    let env = Env::default();
+    let (client, admin, user1, _) = setup_test_environment(&env);
+    let state = client.get_state();
+    let admin_balance = client.get_balance_struct(&admin);
+    let empty_balance = client.get_balance_struct(&user1);
+
+    assert_eq!(state.total_supply, INITIAL_SUPPLY);
+    assert_eq!(admin_balance.amount, INITIAL_SUPPLY);
+    assert_eq!(empty_balance.amount, 0);
+    assert_eq!(client.total_supply(), INITIAL_SUPPLY);
+}

@@ -233,6 +233,21 @@ fn test_release_escrow_emits_event() {
     assert_eq!(topic, ESCROW_RELEASED);
 }
 
+// Issue #1662: failed release attempts must not emit a release event.
+#[test]
+fn test_release_before_funding_does_not_emit_release_event() {
+    let (env, client) = setup();
+    let payer = Address::generate(&env);
+    let agent = Address::generate(&env);
+    let id = client.create_escrow(&payer, &agent, &700).unwrap();
+
+    let event_count = env.events().all().len();
+    let err = client.release_escrow(&id, &payer).unwrap_err();
+
+    assert_eq!(err, EscrowError::MilestoneNotApproved);
+    assert_eq!(env.events().all().len(), event_count);
+}
+
 // ── property / fuzz tests ───────────────────────────────────────────────────
 
 proptest! {
