@@ -1,6 +1,6 @@
 #[cfg(test)]
 mod tests {
-    use crate::{RegistryContract, RegistryContractClient, VerificationLevel};
+    use crate::{DataKey, RegistryContract, RegistryContractClient, VerificationLevel};
     use soroban_sdk::{
         symbol_short,
         testutils::{Address as _, Ledger},
@@ -23,6 +23,19 @@ mod tests {
     fn test_initialize_sets_admin() {
         let (_, client, admin) = setup();
         assert_eq!(client.get_admin(), admin);
+    }
+
+    #[test]
+    fn test_storage_keys_keep_instance_configuration_separate_from_user_records() {
+        let (env, client, admin) = setup();
+        let user = Address::generate(&env);
+        let user_key = DataKey::VerificationLevel(user.clone());
+
+        client.set_verification_level(&admin, &user, &VerificationLevel::Basic);
+        assert!(env.as_contract(&client.address, || env.storage().instance().has(&DataKey::Admin)));
+        assert!(env.as_contract(&client.address, || env.storage().persistent().has(&user_key)));
+        assert!(!env.as_contract(&client.address, || env.storage().instance().has(&user_key)));
+        assert!(!env.as_contract(&client.address, || env.storage().persistent().has(&DataKey::Admin)));
     }
 
     #[test]
