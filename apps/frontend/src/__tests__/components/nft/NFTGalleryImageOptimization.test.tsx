@@ -105,7 +105,19 @@ describe('NFT Gallery Image Optimization', () => {
   it('NFTCard applies responsive image sizes', () => {
     render(<NFTCard nft={mockNFTItem} />);
     const image = screen.queryByTestId('next-image');
-    expect(image).toBeInTheDocument();
+    expect(image).toHaveAttribute('sizes', '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw');
+    expect(image).toHaveAttribute('alt', mockNFTItem.title);
+    expect(image).not.toHaveAttribute('priority');
+  });
+
+  it('CourseCard image requests responsive optimized sizes and descriptive alt text', async () => {
+    const { CourseCardImage } = await import('@/components/courses/CourseCard/CourseCardImage');
+    render(<CourseCardImage title="Stellar Basics" imageUrl="https://example.com/course.jpg" />);
+    const image = screen.getByTestId('next-image');
+
+    expect(image).toHaveAttribute('alt', 'Stellar Basics course thumbnail');
+    expect(image).toHaveAttribute('sizes', '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw');
+    expect(image).not.toHaveAttribute('priority');
   });
 
   it('NFTCard displays NFT metadata (title, owner, etc)', () => {
