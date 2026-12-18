@@ -4,6 +4,10 @@ import { GlobalStoreProvider } from '../src/lib/store/GlobalStoreProvider';
 
 const preview: Preview = {
   parameters: {
+    a11y: {
+      config: {},
+      manual: false,
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,
