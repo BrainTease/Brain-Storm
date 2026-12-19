@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { PaymentsService, StellarMockSDK, Payment } from '../services/PaymentsService';
+import { PaymentsService, StellarMockSDK, Payment } from '../services/payments-service';
 
 describe('PaymentsService', () => {
   let paymentsService: PaymentsService;

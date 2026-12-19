@@ -1,3 +1,3 @@
-export * from './pushService';
+export * from './push-service';
 export * from './preferences';
-export * from './deepLinks';
+export * from './deep-links';

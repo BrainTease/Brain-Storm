@@ -1,4 +1,4 @@
-import { UserProfile, UserRole } from './user.types';
+import { UserProfile, UserRole } from './user-types';
 
 export interface AuthResponse {
   accessToken: string;

@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { apiClient } from '../api/client';
+import { RootStackParamList } from '../navigation/types';
 import { colors, spacing, typography } from '../theme/tokens';
-import { RootStackParamList } from '../navigation';
 
 type CourseDetailRouteProp = RouteProp<RootStackParamList, 'CourseDetail'>;
 

@@ -1,0 +1,22 @@
+{
+  "cycles": [
+    "cohorts/cohort-member.entity.ts",
+    "cohorts/session-attendance.entity.ts",
+    "courses/course-module.entity.ts",
+    "courses/course.entity.ts",
+    "courses/courses.module.ts",
+    "forums/post.entity.ts",
+    "organizations/organization.entity.ts",
+    "quizzes/quiz-answer.entity.ts",
+    "quizzes/quiz-attempt.entity.ts",
+    "quizzes/quiz-attempt.entity.ts > quizzes/quiz-question.entity.ts > quizzes/quiz.entity.ts",
+    "quizzes/quiz-question.entity.ts",
+    "quizzes/quiz.entity.ts",
+    "search/search.service.ts",
+    "stellar/stellar.module.ts",
+    "stellar/stellar.module.ts > users/users.module.ts",
+    "surveys/survey-question.entity.ts",
+    "surveys/survey.entity.ts",
+    "users/users.module.ts"
+  ]
+}

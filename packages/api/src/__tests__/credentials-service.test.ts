@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { CredentialsService, Credential, EncryptionService } from '../services/CredentialsService';
+import { CredentialsService, Credential, EncryptionService } from '../services/credentials-service';
 
 describe('CredentialsService', () => {
   let credentialsService: CredentialsService;

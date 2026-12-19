@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { walletService, WalletConnection } from './walletService';
+import { walletService, WalletConnection } from './wallet-service';
 
 export function useWallet() {
   const [connection, setConnection] = useState<WalletConnection | null>(null);

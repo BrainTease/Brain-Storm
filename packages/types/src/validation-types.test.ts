@@ -33,7 +33,7 @@ import {
   type PaginationInput,
   type CourseQueryInput,
   type FileUploadInput,
-} from './validation.types';
+} from './validation-types';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 

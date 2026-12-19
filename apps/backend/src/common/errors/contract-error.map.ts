@@ -3,7 +3,7 @@
  * at the backend boundary. Update whenever `contracts/shared/src/errors.rs`
  * adds a new variant. Closes #1212.
  */
-import { ErrorResponse, ErrorCodes, toErrorResponse } from '@brain-storm/types/src/error.types';
+import { ErrorResponse, ErrorCodes, toErrorResponse } from '@brain-storm/types/src/error-types';
 
 /**
  * Numeric codes mirror the on-chain enum variants 1:1.

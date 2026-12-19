@@ -2,7 +2,7 @@
  * Adapter that normalizes any thrown value into the shared ErrorResponse
  * schema (#1212). Use from the existing global exception filter.
  */
-import { ErrorResponse, ErrorCodes, toErrorResponse } from '@brain-storm/types/src/error.types';
+import { ErrorResponse, ErrorCodes, toErrorResponse } from '@brain-storm/types/src/error-types';
 import { mapContractError } from './contract-error.map';
 
 export function statusForCode(code: string): number {

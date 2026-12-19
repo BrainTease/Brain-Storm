@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ErrorCodes, toErrorResponse } from '@brain-storm/types/src/error.types';
+import { ErrorCodes, toErrorResponse } from '@brain-storm/types/src/error-types';
 import { mapContractError, CONTRACT_ERROR_MAP } from '../contract-error.map';
 import { normalizeError, statusForCode } from '../unified-error.adapter';
 

@@ -51,10 +51,12 @@
     "lint:naming": "bash scripts/check-naming.sh",
     "lint:imports": "bash scripts/check-import-order.sh",
     "lint:utils": "bash scripts/check-duplicate-utils.sh",
+    "lint:cycles": "node scripts/check-circular-deps.mjs",
+    "lint:todos": "vitest run __tests__/quality/todo-markers.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:config": "node --test __tests__/quality/editorconfig-prettier.test.mjs",
-    "quality:local": "npm run lint:commit && npm run lint:naming && npm run lint:imports && npm run lint:utils",
+    "quality:local": "npm run lint:commit && npm run lint:naming && npm run lint:imports && npm run lint:utils && npm run lint:cycles && npm run lint:todos",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "typecheck:frontend": "npm run typecheck --workspace=apps/frontend",
     "typecheck:backend": "npm run typecheck --workspace=apps/backend",
@@ -85,10 +87,10 @@
     "eslint-plugin-unused-imports": "^3.2.0",
     "husky": "^9.0.0",
     "lint-staged": "^15.2.10",
+    "madge": "^8.0.0",
     "prettier": "^3.3.3",
     "typescript": "^5.7.2"
   },
-  "dependencies": {},
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [
       "eslint --fix --max-warnings=0 --no-error-on-unmatched-pattern",

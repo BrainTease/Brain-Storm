@@ -3,6 +3,6 @@
  * Secure token storage, biometric auth, and session management
  */
 
-export * from './secureStorage';
-export * from './biometricAuth';
-export * from './sessionManager';
+export * from './secure-storage';
+export * from './biometric-auth';
+export * from './session-manager';

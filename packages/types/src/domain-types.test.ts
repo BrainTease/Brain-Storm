@@ -16,7 +16,7 @@ import {
   type CreateDispute,
   type ResolveDispute,
   type DisputeQuery,
-} from './dispute.types';
+} from './dispute-types';
 import {
   type GrantStatus,
   type Grant,
@@ -24,14 +24,14 @@ import {
   type UpdateGrant,
   type PaginatedGrants,
   type GrantApplicationValues,
-} from './grant.types';
+} from './grant-types';
 import {
   type ListingCurrency,
   type ListingFormData,
   type MarketplaceTransactionStatus,
   type MarketplaceTransaction,
   type MarketplaceTx,
-} from './listing.types';
+} from './listing-types';
 
 // ---------------------------------------------------------------------------
 // Dispute

@@ -1,1 +1,1 @@
-export { TransactionSummary } from './TransactionSummary';
+export { TransactionSummary } from './transaction-summary';

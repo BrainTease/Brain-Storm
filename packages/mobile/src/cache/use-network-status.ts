@@ -5,7 +5,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import * as Network from 'expo-network';
-import { processQueue, isOnline, getActionQueue } from './actionQueue';
+import { processQueue, isOnline, getActionQueue } from './action-queue';
 
 interface NetworkStatus {
   isConnected: boolean;

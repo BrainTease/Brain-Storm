@@ -15,8 +15,8 @@
  *   const users = UserFactory.createMany(5);
  */
 
-import type { CourseStatus } from '../course.types';
-import type { UserRole } from '../user.types';
+import type { CourseStatus } from '../course-types';
+import type { UserRole } from '../user-types';
 
 export * from './determinism';
 export * from './stellar';

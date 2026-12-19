@@ -1,6 +1,7 @@
 // apps/frontend/src/lib/i18n/index.ts
 import { useCallback, useMemo } from 'react';
-import en from '../../locales/en.json';
+
+import en from '@/locales/en.json';
 
 export type TranslationParams = Record<string, string | number>;
 
