@@ -1,98 +1,52 @@
-# Snapshot Tests Documentation
+# Snapshot Test Policy
 
-## Overview
+Brain-Storm does **not** use snapshot matchers (`toMatchSnapshot`, `toMatchInlineSnapshot`)
+in the frontend or the SDK. Tests assert the behaviour and structure that matter,
+using targeted queries.
 
-This document describes the snapshot tests for the Brain-Storm design-system UI components.
+This policy was adopted in issue #1694. It is enforced by
+`npm run test:snapshot:hygiene` (`scripts/test-snapshot-hygiene.mjs`), which fails when:
 
-## Files
+- a `__snapshots__/` directory or `.snap` file exists under `apps/`, `packages/` or `__tests__/`, or
+- a `.ts`, `.tsx`, `.js`, `.jsx`, `.mjs` or `.cjs` file calls `toMatchSnapshot(` or `toMatchInlineSnapshot(`.
 
-- `snapshots.test.tsx` — Original snapshots covering Button, Badge, Spinner, Card, ProgressBar, Modal, CircularProgress
-- `snapshots-extended.test.tsx` — Extended snapshots covering Input, Select, Checkbox, RadioGroup, Breadcrumb, DataGrid, Skeleton, ErrorBoundary, BadgeDisplay, TokenBalance
+## Why not snapshots
 
-## Running Snapshot Tests
+- **Brittle.** A snapshot breaks on any markup or class-name change, including changes that
+  do not affect behaviour, so reviewers learn to update it without reading the diff.
+- **Hard to review.** Large generated blobs hide the one assertion that matters.
+- **Weak signal.** A snapshot only says "output changed", not what the output should be.
 
-```bash
-# Run all frontend tests (includes snapshots)
-npm test --workspace=apps/frontend
+## What to write instead
 
-# Run only snapshot tests
-npx vitest run src/__tests__/components/ui/snapshots
+Assert the specific thing the user or caller relies on:
 
-# Run in watch mode during development
-npx vitest src/__tests__/components/ui/snapshots
-```
+| Instead of                       | Write                                                                 |
+| -------------------------------- | --------------------------------------------------------------------- |
+| `expect(container).toMatchSnapshot()` | `getByRole` / `getByText` plus `toBeInTheDocument()`             |
+| Checking a whole class string    | `toHaveClass('rounded-md')` for the classes that carry meaning        |
+| Checking a full JSON payload     | `toEqual` on the fields the caller reads, or a schema check            |
+| Checking an SDK request          | Assert the URL, method and body on the mocked `fetch`                 |
 
-## Updating Snapshots
+Keep assertions focused: one behaviour per `it`, and avoid asserting on incidental
+wrapper elements or generated class names.
 
-When you intentionally change a component's rendering output:
+## When a visual change must be caught
 
-```bash
-# Update all snapshots
-npx vitest run --update
+Use the Playwright visual suite (`npm run test:visual` in `apps/frontend`), which
+has its own baseline workflow and review step. Do not reintroduce Jest or Vitest snapshots
+for visual regressions.
 
-# Update only the extended snapshots
-npx vitest run src/__tests__/components/ui/snapshots-extended --update
-```
+## Migrating an existing snapshot
 
-**Important:** Only update snapshots after reviewing the diff to confirm the changes are intentional and correct. Never update snapshots blindly.
+1. Read the snapshot to see what it protects. Do not copy it wholesale.
+2. Replace it with targeted assertions on those behaviours.
+3. Delete the `.snap` file and its `__snapshots__/` directory.
+4. Run `npm run test:snapshot:hygiene` and the affected test file.
 
-## When to Update Snapshots
+## Current state
 
-Update snapshots when:
-
-1. A component's visual output intentionally changes (new styling, layout changes)
-2. A new variant or prop is added to a component
-3. Accessibility attributes are intentionally modified
-4. Component structure changes for valid reasons
-
-Do NOT update snapshots when:
-
-1. You haven't changed the component code
-2. The snapshot diff shows unexpected changes
-3. You're unsure why the snapshot changed — investigate first
-
-## Snapshot Storage
-
-Vitest stores snapshots in `__snapshots__/` directories adjacent to the test files:
-
-```
-apps/frontend/src/__tests__/components/ui/__snapshots__/
-  snapshots.test.tsx.snap
-  snapshots-extended.test.tsx.snap
-```
-
-## Determinism
-
-All snapshots use deterministic rendering:
-
-- No `Date.now()` or `Math.random()` in rendered output
-- Mocked external dependencies (next/navigation, next/link, @sentry/nextjs)
-- Fixed test data with known values
-- No time-dependent animations (animation="none" or stable animation classes)
-
-## Component Coverage
-
-### Original Snapshots (7 components, 39 snapshots)
-| Component | Snapshots |
-|-----------|-----------|
-| Button | 7 |
-| Badge | 5 |
-| Spinner | 4 |
-| Card | 3 |
-| ProgressBar | 6 |
-| Modal | 8 |
-| CircularProgress | 6 |
-
-### Extended Snapshots (10 components, 48+ snapshots)
-| Component | Snapshots |
-|-----------|-----------|
-| Input (TextInput) | 7 |
-| Select (SelectInput) | 4 |
-| Checkbox | 5 |
-| RadioGroup | 5 |
-| Breadcrumb | 3 |
-| DataGrid | 3 |
-| Skeleton | 7 |
-| ErrorBoundary | 3 |
-| BadgeDisplay | 9 |
-| TokenBalance | 8 |
+- `src/__tests__/components/ui/loading-empty-states.test.tsx` covers the Skeleton, CourseCardSkeleton,
+  CourseListSkeleton and EmptyState components with targeted assertions. It replaces the former
+  `LoadingEmptyStates.snapshot.test.tsx` (deleted).
+- No snapshot files remain in the repository.
