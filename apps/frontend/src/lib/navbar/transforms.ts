@@ -31,10 +31,7 @@ export function isActivePath(pathname: string, href: string): boolean {
     return normalizedPath === '/';
   }
 
-  return (
-    normalizedPath === normalizedHref ||
-    normalizedPath.startsWith(`${normalizedHref}/`)
-  );
+  return normalizedPath === normalizedHref || normalizedPath.startsWith(`${normalizedHref}/`);
 }
 
 /**

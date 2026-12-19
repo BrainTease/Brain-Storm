@@ -16,7 +16,12 @@ function filesIn(dir: string): string[] {
 }
 
 function explicitAnyLines(file: string): number[] {
-  const source = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
+  const source = ts.createSourceFile(
+    file,
+    fs.readFileSync(file, 'utf8'),
+    ts.ScriptTarget.Latest,
+    true
+  );
   const lines: number[] = [];
   const visit = (node: ts.Node) => {
     if (node.kind === ts.SyntaxKind.AnyKeyword) {

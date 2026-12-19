@@ -60,11 +60,11 @@ API keys are scoped to a service account and inherit that account's roles.
 
 Authorization is role-based. The roles referenced by the API are:
 
-| Role | Description |
-| --- | --- |
-| `admin` | Full access to all resources and administrative endpoints. |
-| `user` | Standard access to the caller's own resources. |
-| `readonly` | Read-only access to permitted resources. |
+| Role       | Description                                                |
+| ---------- | ---------------------------------------------------------- |
+| `admin`    | Full access to all resources and administrative endpoints. |
+| `user`     | Standard access to the caller's own resources.             |
+| `readonly` | Read-only access to permitted resources.                   |
 
 Requests lacking the required role receive `403 Forbidden`.
 
@@ -72,11 +72,11 @@ Requests lacking the required role receive `403 Forbidden`.
 
 List endpoints are paginated using query parameters:
 
-| Parameter | Type | Default | Description |
-| --- | --- | --- | --- |
-| `page` | integer | `1` | 1-based page number. |
-| `limit` | integer | `20` | Number of items per page (max `100`). |
-| `sort` | string | endpoint-specific | Field to sort by, optionally prefixed with `-` for descending order. |
+| Parameter | Type    | Default           | Description                                                          |
+| --------- | ------- | ----------------- | -------------------------------------------------------------------- |
+| `page`    | integer | `1`               | 1-based page number.                                                 |
+| `limit`   | integer | `20`              | Number of items per page (max `100`).                                |
+| `sort`    | string  | endpoint-specific | Field to sort by, optionally prefixed with `-` for descending order. |
 
 Paginated responses include a `meta` object:
 
@@ -106,34 +106,34 @@ All errors share a consistent envelope:
 }
 ```
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `error.code` | string | Stable, machine-readable error code. |
-| `error.message` | string | Human-readable description. |
-| `error.details` | array | Optional field-level validation errors. |
+| Field           | Type   | Description                             |
+| --------------- | ------ | --------------------------------------- |
+| `error.code`    | string | Stable, machine-readable error code.    |
+| `error.message` | string | Human-readable description.             |
+| `error.details` | array  | Optional field-level validation errors. |
 
 Common status codes:
 
-| Status | Meaning |
-| --- | --- |
-| `400` | Bad request / validation failure (`VALIDATION_ERROR`). |
-| `401` | Missing or invalid credentials (`UNAUTHORIZED`). |
-| `403` | Authenticated but not permitted (`FORBIDDEN`). |
-| `404` | Resource not found (`RESOURCE_NOT_FOUND`). |
-| `409` | Conflict (`CONFLICT`). |
-| `429` | Rate limit exceeded (`RATE_LIMITED`). |
-| `500` | Unexpected server error (`INTERNAL_ERROR`). |
+| Status | Meaning                                                |
+| ------ | ------------------------------------------------------ |
+| `400`  | Bad request / validation failure (`VALIDATION_ERROR`). |
+| `401`  | Missing or invalid credentials (`UNAUTHORIZED`).       |
+| `403`  | Authenticated but not permitted (`FORBIDDEN`).         |
+| `404`  | Resource not found (`RESOURCE_NOT_FOUND`).             |
+| `409`  | Conflict (`CONFLICT`).                                 |
+| `429`  | Rate limit exceeded (`RATE_LIMITED`).                  |
+| `500`  | Unexpected server error (`INTERNAL_ERROR`).            |
 
 ### Endpoint groups
 
 The API is organized into the following groups, derived from the backend controllers and DTOs. See the generated spec at [`docs/api/swagger-ui.html`](./api/swagger-ui.html) for the full request/response schemas.
 
-| Group | Base path | Description |
-| --- | --- | --- |
-| Auth | `/v1/auth` | Login, token refresh, logout. |
-| Users | `/v1/users` | User accounts and profiles. |
+| Group     | Base path       | Description                    |
+| --------- | --------------- | ------------------------------ |
+| Auth      | `/v1/auth`      | Login, token refresh, logout.  |
+| Users     | `/v1/users`     | User accounts and profiles.    |
 | Resources | `/v1/resources` | Core resource CRUD operations. |
-| Health | `/v1/health` | Liveness and readiness probes. |
+| Health    | `/v1/health`    | Liveness and readiness probes. |
 
 ## Consequences
 

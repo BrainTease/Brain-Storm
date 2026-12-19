@@ -33,7 +33,14 @@ describe('Badge Component', () => {
     it('should have common badge styling', () => {
       render(<Badge>Styled</Badge>);
       const badge = screen.getByText('Styled');
-      expect(badge).toHaveClass('inline-block', 'px-3', 'py-1', 'rounded-full', 'text-sm', 'font-medium');
+      expect(badge).toHaveClass(
+        'inline-block',
+        'px-3',
+        'py-1',
+        'rounded-full',
+        'text-sm',
+        'font-medium'
+      );
     });
 
     it('should apply custom className', () => {

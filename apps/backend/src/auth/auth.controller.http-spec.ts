@@ -4,7 +4,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { THROTTLER_LIMIT, THROTTLER_TTL } from '@nestjs/throttler';
 /**
  * HTTP Integration Tests for Auth Controller
- * 
+ *
  * Tests auth endpoints via HTTP layer using supertest with real test database.
  * Tests are deterministic and isolated with clean database state per test.
  */
@@ -19,10 +19,7 @@ import {
   validRegistrationData,
   generateTestUser,
 } from '../test/http-fixtures';
-import {
-  getTestDatabaseConfig,
-  getTestDataSource,
-} from '../test/http-integration-setup';
+import { getTestDatabaseConfig, getTestDataSource } from '../test/http-integration-setup';
 import {
   registerUser,
   loginUser,
@@ -192,11 +189,9 @@ describe('AuthController (HTTP Integration)', () => {
       // Create verified user for login tests
       const userData = testUsers.student;
       const { userId } = await registerUser(app, userData);
-      
+
       // Manually verify the user
-      await getTestDataSource()
-        .getRepository(User)
-        .update(userId, { isVerified: true });
+      await getTestDataSource().getRepository(User).update(userId, { isVerified: true });
     });
 
     it('should login with valid credentials', async () => {
@@ -266,10 +261,7 @@ describe('AuthController (HTTP Integration)', () => {
     });
 
     it('should reject login with missing credentials', async () => {
-      await request(app.getHttpServer())
-        .post('/auth/login')
-        .send({})
-        .expect(400);
+      await request(app.getHttpServer()).post('/auth/login').send({}).expect(400);
     });
   });
 
@@ -297,10 +289,7 @@ describe('AuthController (HTTP Integration)', () => {
     });
 
     it('should reject refresh with missing token', async () => {
-      await request(app.getHttpServer())
-        .post('/auth/refresh')
-        .send({})
-        .expect(400);
+      await request(app.getHttpServer()).post('/auth/refresh').send({}).expect(400);
     });
 
     it('should reject refresh with expired token', async () => {
@@ -380,10 +369,7 @@ describe('AuthController (HTTP Integration)', () => {
     });
 
     it('should reject with missing email', async () => {
-      await request(app.getHttpServer())
-        .post('/auth/forgot-password')
-        .send({})
-        .expect(400);
+      await request(app.getHttpServer()).post('/auth/forgot-password').send({}).expect(400);
     });
   });
 
@@ -434,9 +420,7 @@ describe('AuthController (HTTP Integration)', () => {
     });
 
     it('should reject with missing token', async () => {
-      await request(app.getHttpServer())
-        .get('/auth/verify')
-        .expect(400);
+      await request(app.getHttpServer()).get('/auth/verify').expect(400);
     });
   });
 
@@ -502,11 +486,7 @@ describe('AuthController (HTTP Integration)', () => {
       await userRepo.update({ email: userData.email }, { isVerified: true });
 
       // 3. Login
-      const { accessToken, refreshToken } = await loginUser(
-        app,
-        userData.email,
-        userData.password
-      );
+      const { accessToken, refreshToken } = await loginUser(app, userData.email, userData.password);
       expect(accessToken).toBeDefined();
       expect(refreshToken).toBeDefined();
 

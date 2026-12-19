@@ -18,4 +18,3 @@ describe('developer setup and deployment documentation', () => {
     expect(guide).toContain('production');
   });
 });
-

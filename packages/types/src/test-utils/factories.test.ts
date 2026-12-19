@@ -339,12 +339,8 @@ describe('CredentialFactory', () => {
       expect(typeof credential.courseId).toBe('string');
       expect(typeof credential.courseName).toBe('string');
       expect(['pending', 'issued', 'revoked']).toContain(credential.status);
-      expect(
-        credential.issuedAt === null || credential.issuedAt instanceof Date,
-      ).toBe(true);
-      expect(
-        credential.txHash === null || typeof credential.txHash === 'string',
-      ).toBe(true);
+      expect(credential.issuedAt === null || credential.issuedAt instanceof Date).toBe(true);
+      expect(credential.txHash === null || typeof credential.txHash === 'string').toBe(true);
       expect(credential.createdAt).toBeInstanceOf(Date);
     });
 
@@ -418,9 +414,7 @@ describe('ProgressFactory', () => {
       expect(typeof progress.courseId).toBe('string');
       expect(typeof progress.progressPct).toBe('number');
       expect(typeof progress.completed).toBe('boolean');
-      expect(
-        progress.txHash === null || typeof progress.txHash === 'string',
-      ).toBe(true);
+      expect(progress.txHash === null || typeof progress.txHash === 'string').toBe(true);
       expect(progress.updatedAt).toBeInstanceOf(Date);
     });
 
@@ -509,11 +503,9 @@ describe('PaymentFactory', () => {
       expect(['pending', 'completed', 'failed', 'refunded']).toContain(payment.status);
       expect(['stripe', 'stellar']).toContain(payment.provider);
       expect(
-        payment.providerSessionId === null || typeof payment.providerSessionId === 'string',
+        payment.providerSessionId === null || typeof payment.providerSessionId === 'string'
       ).toBe(true);
-      expect(
-        payment.txHash === null || typeof payment.txHash === 'string',
-      ).toBe(true);
+      expect(payment.txHash === null || typeof payment.txHash === 'string').toBe(true);
       expect(payment.createdAt).toBeInstanceOf(Date);
     });
 

@@ -21,7 +21,7 @@ export class PushNotificationService {
   constructor(
     @InjectRepository(MobileDevice)
     private deviceRepo: Repository<MobileDevice>,
-    private readonly configService: ConfigService,
+    private readonly configService: ConfigService
   ) {
     this.fetchOptions = {
       timeoutMs: this.configService.get<number>('externalHttp.timeoutMs') ?? 10_000,
@@ -65,7 +65,7 @@ export class PushNotificationService {
             priority: 'high',
           }),
         },
-        this.fetchOptions,
+        this.fetchOptions
       );
 
       if (!response.ok) {

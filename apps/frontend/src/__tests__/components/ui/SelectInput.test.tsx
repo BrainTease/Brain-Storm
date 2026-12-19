@@ -32,17 +32,13 @@ describe('SelectInput Component', () => {
   describe('placeholder option', () => {
     it('should render placeholder option when provided', () => {
       const placeholder = { value: '', label: 'Select...' };
-      render(
-        <SelectInput label="Choose" options={options} placeholderOption={placeholder} />
-      );
+      render(<SelectInput label="Choose" options={options} placeholderOption={placeholder} />);
       expect(screen.getByRole('option', { name: 'Select...' })).toBeInTheDocument();
     });
 
     it('should render placeholder as first option', () => {
       const placeholder = { value: '', label: 'Select...' };
-      render(
-        <SelectInput label="Choose" options={options} placeholderOption={placeholder} />
-      );
+      render(<SelectInput label="Choose" options={options} placeholderOption={placeholder} />);
       const combobox = screen.getByRole('combobox') as HTMLSelectElement;
       expect(combobox.options[0].textContent).toBe('Select...');
     });
@@ -98,20 +94,12 @@ describe('SelectInput Component', () => {
 
   describe('error handling', () => {
     it('should display error message', () => {
-      render(
-        <SelectInput
-          label="Choose"
-          options={options}
-          error="This field is required"
-        />
-      );
+      render(<SelectInput label="Choose" options={options} error="This field is required" />);
       expect(screen.getByText('This field is required')).toBeInTheDocument();
     });
 
     it('should have error styling when error is present', () => {
-      const { container } = render(
-        <SelectInput label="Choose" options={options} error="Error" />
-      );
+      const { container } = render(<SelectInput label="Choose" options={options} error="Error" />);
       const select = container.querySelector('select');
       expect(select).toHaveClass('border-red-500');
     });
@@ -119,22 +107,14 @@ describe('SelectInput Component', () => {
 
   describe('helper text', () => {
     it('should display helper text', () => {
-      render(
-        <SelectInput
-          label="Choose"
-          options={options}
-          helperText="This is helper text"
-        />
-      );
+      render(<SelectInput label="Choose" options={options} helperText="This is helper text" />);
       expect(screen.getByText('This is helper text')).toBeInTheDocument();
     });
   });
 
   describe('fullWidth', () => {
     it('should apply full width class when fullWidth is true', () => {
-      const { container } = render(
-        <SelectInput label="Choose" options={options} fullWidth />
-      );
+      const { container } = render(<SelectInput label="Choose" options={options} fullWidth />);
       const select = container.querySelector('select');
       expect(select).toHaveClass('w-full');
     });
@@ -150,9 +130,7 @@ describe('SelectInput Component', () => {
 
   describe('accessibility', () => {
     it('should associate label with select', () => {
-      render(
-        <SelectInput label="Associated" options={options} id="test-select" />
-      );
+      render(<SelectInput label="Associated" options={options} id="test-select" />);
       const label = screen.getByText('Associated') as HTMLLabelElement;
       const select = screen.getByRole('combobox');
       expect(label.htmlFor).toBeTruthy();
@@ -160,9 +138,7 @@ describe('SelectInput Component', () => {
     });
 
     it('should have aria-invalid when error exists', () => {
-      render(
-        <SelectInput label="Choose" options={options} error="Error" />
-      );
+      render(<SelectInput label="Choose" options={options} error="Error" />);
       const select = screen.getByRole('combobox');
       expect(select).toHaveAttribute('aria-invalid', 'true');
     });

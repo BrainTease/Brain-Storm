@@ -11,12 +11,17 @@ describe('CircuitBreaker', () => {
     it('should pass successful calls through', async () => {
       const fn = jest.fn().mockResolvedValue('success');
       const fallback = jest.fn();
-      const breaker = new CircuitBreaker(fn, fallback, {
-        failureThreshold: 3,
-        successThreshold: 2,
-        timeout: 30000,
-        resetTimeout: 60000,
-      }, 'test');
+      const breaker = new CircuitBreaker(
+        fn,
+        fallback,
+        {
+          failureThreshold: 3,
+          successThreshold: 2,
+          timeout: 30000,
+          resetTimeout: 60000,
+        },
+        'test'
+      );
 
       const result = await breaker.call();
       expect(result).toBe('success');
@@ -29,12 +34,17 @@ describe('CircuitBreaker', () => {
       const fn = jest.fn().mockRejectedValue(error);
       // Fallback returns undefined – breaker is still CLOSED after 1 failure
       const fallback = jest.fn().mockResolvedValue(undefined);
-      const breaker = new CircuitBreaker(fn, fallback, {
-        failureThreshold: 3,
-        successThreshold: 2,
-        timeout: 30000,
-        resetTimeout: 60000,
-      }, 'test');
+      const breaker = new CircuitBreaker(
+        fn,
+        fallback,
+        {
+          failureThreshold: 3,
+          successThreshold: 2,
+          timeout: 30000,
+          resetTimeout: 60000,
+        },
+        'test'
+      );
 
       // With failureThreshold=3 the breaker stays CLOSED after one failure and rethrows
       await expect(breaker.call()).rejects.toThrow('Service error');
@@ -46,12 +56,17 @@ describe('CircuitBreaker', () => {
       const fn = jest.fn().mockRejectedValue(error);
       // Fallback returns a value so calls after opening succeed via fallback
       const fallback = jest.fn().mockResolvedValue('circuit-open-fallback');
-      const breaker = new CircuitBreaker(fn, fallback, {
-        failureThreshold: 2,
-        successThreshold: 2,
-        timeout: 30000,
-        resetTimeout: 60000,
-      }, 'test');
+      const breaker = new CircuitBreaker(
+        fn,
+        fallback,
+        {
+          failureThreshold: 2,
+          successThreshold: 2,
+          timeout: 30000,
+          resetTimeout: 60000,
+        },
+        'test'
+      );
 
       // First failure – CLOSED, re-throws
       await expect(breaker.call()).rejects.toThrow('Service error');
@@ -73,12 +88,17 @@ describe('CircuitBreaker', () => {
     it('should use fallback when open', async () => {
       const fn = jest.fn().mockRejectedValue(new Error('Service error'));
       const fallback = jest.fn().mockResolvedValue('fallback');
-      const breaker = new CircuitBreaker(fn, fallback, {
-        failureThreshold: 1,
-        successThreshold: 2,
-        timeout: 30000,
-        resetTimeout: 60000,
-      }, 'test');
+      const breaker = new CircuitBreaker(
+        fn,
+        fallback,
+        {
+          failureThreshold: 1,
+          successThreshold: 2,
+          timeout: 30000,
+          resetTimeout: 60000,
+        },
+        'test'
+      );
 
       // After first failure the breaker opens and immediately returns fallback
       const result = await breaker.call();
@@ -97,12 +117,17 @@ describe('CircuitBreaker', () => {
         const fn = jest.fn();
         const fallback = jest.fn().mockResolvedValue('fallback');
         // Use successThreshold=2 so that one success leaves it in HALF_OPEN
-        const breaker = new CircuitBreaker(fn, fallback, {
-          failureThreshold: 1,
-          successThreshold: 2,
-          timeout: 30000,
-          resetTimeout: 100,
-        }, 'test');
+        const breaker = new CircuitBreaker(
+          fn,
+          fallback,
+          {
+            failureThreshold: 1,
+            successThreshold: 2,
+            timeout: 30000,
+            resetTimeout: 100,
+          },
+          'test'
+        );
 
         // Open the breaker – fn rejects, then fallback returns 'fallback'
         fn.mockRejectedValueOnce(new Error('error'));
@@ -131,12 +156,17 @@ describe('CircuitBreaker', () => {
       try {
         const fn = jest.fn();
         const fallback = jest.fn().mockResolvedValue('fallback');
-        const breaker = new CircuitBreaker(fn, fallback, {
-          failureThreshold: 1,
-          successThreshold: 2,
-          timeout: 30000,
-          resetTimeout: 100,
-        }, 'test');
+        const breaker = new CircuitBreaker(
+          fn,
+          fallback,
+          {
+            failureThreshold: 1,
+            successThreshold: 2,
+            timeout: 30000,
+            resetTimeout: 100,
+          },
+          'test'
+        );
 
         // Open the breaker
         fn.mockRejectedValueOnce(new Error('error'));
@@ -162,12 +192,17 @@ describe('CircuitBreaker', () => {
       try {
         const fn = jest.fn();
         const fallback = jest.fn().mockResolvedValue('fallback');
-        const breaker = new CircuitBreaker(fn, fallback, {
-          failureThreshold: 1,
-          successThreshold: 1,
-          timeout: 30000,
-          resetTimeout: 100,
-        }, 'test');
+        const breaker = new CircuitBreaker(
+          fn,
+          fallback,
+          {
+            failureThreshold: 1,
+            successThreshold: 1,
+            timeout: 30000,
+            resetTimeout: 100,
+          },
+          'test'
+        );
 
         // Open the breaker
         fn.mockRejectedValueOnce(new Error('open-error'));
@@ -192,12 +227,17 @@ describe('CircuitBreaker', () => {
     it('should reset state', async () => {
       const fn = jest.fn().mockRejectedValue(new Error('error'));
       const fallback = jest.fn().mockResolvedValue('fallback');
-      const breaker = new CircuitBreaker(fn, fallback, {
-        failureThreshold: 1,
-        successThreshold: 1,
-        timeout: 30000,
-        resetTimeout: 60000,
-      }, 'test');
+      const breaker = new CircuitBreaker(
+        fn,
+        fallback,
+        {
+          failureThreshold: 1,
+          successThreshold: 1,
+          timeout: 30000,
+          resetTimeout: 60000,
+        },
+        'test'
+      );
 
       await breaker.call(); // opens, returns fallback
       expect(breaker.getState()).toBe(CircuitBreakerState.OPEN);

@@ -25,7 +25,11 @@ import { RolesGuard } from '../auth/roles.guard';
 
 import { CoursesBusinessService } from './courses-business.service';
 import { CourseQueryDto } from './dto/course-query.dto';
-import { CourseResponseDto, toCourseResponseDto, toCourseResponseDtos } from './dto/course-response.dto';
+import {
+  CourseResponseDto,
+  toCourseResponseDto,
+  toCourseResponseDtos,
+} from './dto/course-response.dto';
 import { CreateCourseDto } from './dto/create-course.dto';
 import { ScheduleCourseDto } from './dto/schedule-course.dto';
 import { UpdateCourseDto } from './dto/update-course.dto';
@@ -41,7 +45,11 @@ export class CoursesController {
   @ApiQuery({ name: 'level', required: false, enum: ['beginner', 'intermediate', 'advanced'] })
   @ApiQuery({ name: 'page', required: false, type: Number })
   @ApiQuery({ name: 'limit', required: false, type: Number })
-  @ApiResponse({ status: 200, description: 'Returns paginated published courses', type: [CourseResponseDto] })
+  @ApiResponse({
+    status: 200,
+    description: 'Returns paginated published courses',
+    type: [CourseResponseDto],
+  })
   async findAll(@Query() query: CourseQueryDto) {
     const result = await this.coursesBusinessService.getAllCourses(
       query.search,
@@ -92,7 +100,12 @@ export class CoursesController {
     @Body() data: UpdateCourseDto,
     @Request() req: any
   ): Promise<CourseResponseDto> {
-    const course = await this.coursesBusinessService.updateCourse(id, req.user.id, req.user.role, data);
+    const course = await this.coursesBusinessService.updateCourse(
+      id,
+      req.user.id,
+      req.user.role,
+      data
+    );
     return toCourseResponseDto(course);
   }
 
@@ -140,9 +153,11 @@ export class CoursesController {
   @ApiOperation({ summary: 'Immediately publish a course' })
   @ApiResponse({ status: 200, description: 'Course published', type: CourseResponseDto })
   async publishNow(@Param('id') id: string, @Request() req: any): Promise<CourseResponseDto> {
-    const course = await this.coursesBusinessService.publishCourseNow(id, req.user.id, req.user.role);
+    const course = await this.coursesBusinessService.publishCourseNow(
+      id,
+      req.user.id,
+      req.user.role
+    );
     return toCourseResponseDto(course);
   }
 }
-
-

@@ -249,9 +249,7 @@ export class CoursesService {
       };
     }
 
-    const publishedCourses = Array.from(this.courses.values()).filter(
-      (c) => c.isPublished
-    );
+    const publishedCourses = Array.from(this.courses.values()).filter((c) => c.isPublished);
     const start = (page - 1) * limit;
     const end = start + limit;
     const paginatedCourses = publishedCourses.slice(start, end);
@@ -663,10 +661,7 @@ export class CoursesService {
   /**
    * Update enrollment progress
    */
-  updateEnrollmentProgress(
-    enrollmentId: string,
-    progress: number
-  ): CourseResult {
+  updateEnrollmentProgress(enrollmentId: string, progress: number): CourseResult {
     if (!enrollmentId) {
       return {
         success: false,

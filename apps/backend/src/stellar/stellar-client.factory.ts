@@ -35,11 +35,13 @@ export class StellarClientFactory {
 
   constructor(
     private configService: ConfigService,
-    private sdk: StellarSdkService = new StellarSdkService(),
+    private sdk: StellarSdkService = new StellarSdkService()
   ) {
     this.isTestnet = this.configService.get<string>('stellar.network') !== 'mainnet';
     this.networkPassphrase = this.isTestnet ? this.sdk.networks.TESTNET : this.sdk.networks.PUBLIC;
-    this.logger.log(`Stellar Client Factory initialized for ${this.isTestnet ? 'testnet' : 'mainnet'}`);
+    this.logger.log(
+      `Stellar Client Factory initialized for ${this.isTestnet ? 'testnet' : 'mainnet'}`
+    );
   }
 
   /**

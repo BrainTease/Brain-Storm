@@ -7,6 +7,7 @@ the Brain-Storm workspace. Each contract is compiled with the release profile
 (`opt-level = "z"`, LTO, etc.) and must not exceed its documented budget.
 
 The purpose is to:
+
 1. Prevent binary bloat that increases gas costs and deployment overhead
 2. Detect size regressions early in CI before merge
 3. Guide optimization efforts toward measurable targets
@@ -14,27 +15,27 @@ The purpose is to:
 
 ## Budget Table
 
-| Contract | Budget | Current | Status | Last Updated |
-|----------|--------|---------|--------|--------------|
-| shared | 32 KB | — | ⚠️ To measure | #1672 |
-| token | 48 KB | — | ⚠️ To measure | #1672 |
-| escrow | 56 KB | — | ⚠️ To measure | #1672 |
-| analytics | 64 KB | — | ⚠️ To measure | #1672 |
-| governance | 72 KB | — | ⚠️ To measure | #1672 |
-| liquidity_pool | 80 KB | — | ⚠️ To measure | #1672 |
-| royalty_distribution | 60 KB | — | ⚠️ To measure | #1672 |
-| buyback | 72 KB | — | ⚠️ To measure | #1672 |
-| badges | 68 KB | — | ⚠️ To measure | #1672 |
-| certificate | 56 KB | — | ⚠️ To measure | #1672 |
-| credential_metadata | 64 KB | — | ⚠️ To measure | #1672 |
-| reputation | 60 KB | — | ⚠️ To measure | #1672 |
-| scholarship_fund | 64 KB | — | ⚠️ To measure | #1672 |
-| grants | 68 KB | — | ⚠️ To measure | #1672 |
-| registry | 56 KB | — | ⚠️ To measure | #1672 |
-| market | 72 KB | — | ⚠️ To measure | #1672 |
-| dispute | 68 KB | — | ⚠️ To measure | #1672 |
-| nft | 64 KB | — | ⚠️ To measure | #1672 |
-| token_restrictions | 60 KB | — | ⚠️ To measure | #1672 |
+| Contract             | Budget | Current | Status        | Last Updated |
+| -------------------- | ------ | ------- | ------------- | ------------ |
+| shared               | 32 KB  | —       | ⚠️ To measure | #1672        |
+| token                | 48 KB  | —       | ⚠️ To measure | #1672        |
+| escrow               | 56 KB  | —       | ⚠️ To measure | #1672        |
+| analytics            | 64 KB  | —       | ⚠️ To measure | #1672        |
+| governance           | 72 KB  | —       | ⚠️ To measure | #1672        |
+| liquidity_pool       | 80 KB  | —       | ⚠️ To measure | #1672        |
+| royalty_distribution | 60 KB  | —       | ⚠️ To measure | #1672        |
+| buyback              | 72 KB  | —       | ⚠️ To measure | #1672        |
+| badges               | 68 KB  | —       | ⚠️ To measure | #1672        |
+| certificate          | 56 KB  | —       | ⚠️ To measure | #1672        |
+| credential_metadata  | 64 KB  | —       | ⚠️ To measure | #1672        |
+| reputation           | 60 KB  | —       | ⚠️ To measure | #1672        |
+| scholarship_fund     | 64 KB  | —       | ⚠️ To measure | #1672        |
+| grants               | 68 KB  | —       | ⚠️ To measure | #1672        |
+| registry             | 56 KB  | —       | ⚠️ To measure | #1672        |
+| market               | 72 KB  | —       | ⚠️ To measure | #1672        |
+| dispute              | 68 KB  | —       | ⚠️ To measure | #1672        |
+| nft                  | 64 KB  | —       | ⚠️ To measure | #1672        |
+| token_restrictions   | 60 KB  | —       | ⚠️ To measure | #1672        |
 
 ## Compilation Instructions
 
@@ -140,11 +141,13 @@ The budget is enforced via GitHub Actions workflow. On every push/PR:
 ## Updating Budgets
 
 **When to increase a budget:**
+
 - New required features
 - Unavoidable increase in core logic
 - Security fix that adds complexity
 
 **Update procedure:**
+
 1. Measure current WASM size after all optimizations
 2. Document the reason in the PR (feature, security fix, etc.)
 3. Update this table with new budget and date
@@ -152,6 +155,7 @@ The budget is enforced via GitHub Actions workflow. On every push/PR:
 5. Justify headroom (typically 5–10% above measured size)
 
 **Example:**
+
 ```markdown
 | token | 48 KB → 52 KB | Added signature verification for atomic swaps (#1234) | #1672 |
 ```
@@ -166,12 +170,14 @@ The budget is enforced via GitHub Actions workflow. On every push/PR:
 ## Rationale
 
 Large WASM artifacts:
+
 - Increase deployment cost and TTL extension overhead
 - Waste blockchain storage resources
 - Signal potential code bloat or feature creep
 - Indicate insufficient code reuse
 
 Enforced budgets encourage:
+
 - Disciplined API design (simple, reusable)
 - Shared utility libraries (less duplication)
 - Aggressive testing and profiling

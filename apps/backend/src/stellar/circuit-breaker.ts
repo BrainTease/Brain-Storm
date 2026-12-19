@@ -238,7 +238,14 @@ export class CircuitBreakerFactory {
     retryConfig?: Partial<RetryConfig>
   ): CircuitBreaker<T> {
     const finalConfig = { ...this.defaultConfig, ...config };
-    const breaker = new CircuitBreaker(fn, fallback, finalConfig, name, retryConfig, this.metricsSink);
+    const breaker = new CircuitBreaker(
+      fn,
+      fallback,
+      finalConfig,
+      name,
+      retryConfig,
+      this.metricsSink
+    );
     this.breakers.set(name, breaker);
     this.logger.log(`Circuit breaker created: ${name}`);
     return breaker;

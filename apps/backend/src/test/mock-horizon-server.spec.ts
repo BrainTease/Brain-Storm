@@ -121,9 +121,9 @@ describe('FakeHorizonServer', () => {
     });
 
     it('throws for an unregistered transaction hash', async () => {
-      await expect(
-        fake.server.transactions().transaction('MISSING').call()
-      ).rejects.toThrow('Transaction not found: MISSING');
+      await expect(fake.server.transactions().transaction('MISSING').call()).rejects.toThrow(
+        'Transaction not found: MISSING'
+      );
     });
   });
 

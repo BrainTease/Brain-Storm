@@ -73,9 +73,7 @@ function makeScheduled(
   } as ScheduledNotification;
 }
 
-function makePrefs(
-  overrides: Partial<NotificationPreference> = {}
-): NotificationPreference {
+function makePrefs(overrides: Partial<NotificationPreference> = {}): NotificationPreference {
   return {
     id: 'pref-1',
     userId: 'user-1',
@@ -112,7 +110,9 @@ describe('NotificationsService — scheduling & timezone regression (issue #1195
     }).compile();
 
     service = module.get<NotificationsService>(NotificationsService);
-    jest.spyOn((service as unknown as { logger: { error: jest.Mock } }).logger, 'error').mockImplementation(() => undefined);
+    jest
+      .spyOn((service as unknown as { logger: { error: jest.Mock } }).logger, 'error')
+      .mockImplementation(() => undefined);
   });
 
   afterEach(() => {
@@ -130,7 +130,12 @@ describe('NotificationsService — scheduling & timezone regression (issue #1195
       mockScheduledRepo.create.mockReturnValue(created);
       mockScheduledRepo.save.mockResolvedValue(created);
 
-      const result = await service.schedule('user-1', NotificationType.ENROLLMENT, 'Hello', scheduledAt);
+      const result = await service.schedule(
+        'user-1',
+        NotificationType.ENROLLMENT,
+        'Hello',
+        scheduledAt
+      );
 
       expect(mockScheduledRepo.create).toHaveBeenCalledWith({
         userId: 'user-1',
@@ -149,9 +154,7 @@ describe('NotificationsService — scheduling & timezone regression (issue #1195
     it('sets status to CANCELLED', async () => {
       const sn = makeScheduled('sn-1', new Date('2025-10-20T10:00:00Z'));
       mockScheduledRepo.findOne.mockResolvedValue(sn);
-      mockScheduledRepo.save.mockImplementation((v: ScheduledNotification) =>
-        Promise.resolve(v)
-      );
+      mockScheduledRepo.save.mockImplementation((v: ScheduledNotification) => Promise.resolve(v));
 
       const result = await service.cancelScheduled('sn-1');
 
@@ -177,9 +180,7 @@ describe('NotificationsService — scheduling & timezone regression (issue #1195
 
       const pastItem = makeScheduled('sn-past', new Date('2025-09-01T11:00:00Z'));
       mockScheduledRepo.find.mockResolvedValue([pastItem]);
-      mockScheduledRepo.save.mockImplementation((v: ScheduledNotification) =>
-        Promise.resolve(v)
-      );
+      mockScheduledRepo.save.mockImplementation((v: ScheduledNotification) => Promise.resolve(v));
 
       // Provide prefs for the create() call
       mockPrefRepo.findOne.mockResolvedValue(makePrefs());
@@ -223,9 +224,7 @@ describe('NotificationsService — scheduling & timezone regression (issue #1195
 
       const item = makeScheduled('sn-2', new Date('2025-09-05T08:00:00Z'));
       mockScheduledRepo.find.mockResolvedValue([item]);
-      mockScheduledRepo.save.mockImplementation((v: ScheduledNotification) =>
-        Promise.resolve(v)
-      );
+      mockScheduledRepo.save.mockImplementation((v: ScheduledNotification) => Promise.resolve(v));
 
       mockPrefRepo.findOne.mockResolvedValue(makePrefs({ inApp: false }));
       mockNotificationRepo.findOne.mockResolvedValue(null);
@@ -273,9 +272,7 @@ describe('NotificationsService — scheduling & timezone regression (issue #1195
         const item2 = makeScheduled('sn-fail', new Date('2025-09-12T09:30:00Z'));
 
         mockScheduledRepo.find.mockResolvedValue([item1, item2]);
-        mockScheduledRepo.save.mockImplementation((v: ScheduledNotification) =>
-          Promise.resolve(v)
-        );
+        mockScheduledRepo.save.mockImplementation((v: ScheduledNotification) => Promise.resolve(v));
 
         const prefs = makePrefs();
         mockPrefRepo.findOne.mockResolvedValue(prefs);
@@ -357,9 +354,7 @@ describe('NotificationsService — scheduling & timezone regression (issue #1195
         ];
 
         mockScheduledRepo.find.mockResolvedValue(items);
-        mockScheduledRepo.save.mockImplementation((v: ScheduledNotification) =>
-          Promise.resolve(v)
-        );
+        mockScheduledRepo.save.mockImplementation((v: ScheduledNotification) => Promise.resolve(v));
 
         mockPrefRepo.findOne.mockResolvedValue(makePrefs({ inApp: false }));
         mockNotificationRepo.findOne.mockResolvedValue(null);

@@ -14,8 +14,16 @@ describe('DTO sanitization decorator verification — #1036', () => {
   describe('Grant DTO fields (title, description, reviewNotes)', () => {
     const grantPayloads = [
       { field: 'title', input: '<script>alert(1)</script>Grant Title', expected: 'Grant Title' },
-      { field: 'description', input: 'A grant <img onerror="alert(1)"> for education', expected: 'A grant  for education' },
-      { field: 'reviewNotes', input: 'Looks good <script>evil()</script> approved', expected: 'Looks good  approved' },
+      {
+        field: 'description',
+        input: 'A grant <img onerror="alert(1)"> for education',
+        expected: 'A grant  for education',
+      },
+      {
+        field: 'reviewNotes',
+        input: 'Looks good <script>evil()</script> approved',
+        expected: 'Looks good  approved',
+      },
     ];
 
     grantPayloads.forEach(({ field, input, expected }) => {
@@ -25,7 +33,9 @@ describe('DTO sanitization decorator verification — #1036', () => {
     });
 
     it('preserves legitimate grant title', () => {
-      expect(sanitizer.sanitize('STEM Education Initiative 2024')).toBe('STEM Education Initiative 2024');
+      expect(sanitizer.sanitize('STEM Education Initiative 2024')).toBe(
+        'STEM Education Initiative 2024'
+      );
     });
 
     it('preserves grant description with special chars', () => {
@@ -36,8 +46,16 @@ describe('DTO sanitization decorator verification — #1036', () => {
 
   describe('Governance DTO fields (title, description)', () => {
     const govPayloads = [
-      { field: 'title', input: '<b onmouseover="alert(1)">Important Vote</b>', expected: 'Important Vote' },
-      { field: 'description', input: 'Proposal to <svg onload="alert(1)">increase funding</svg>', expected: 'Proposal to increase funding' },
+      {
+        field: 'title',
+        input: '<b onmouseover="alert(1)">Important Vote</b>',
+        expected: 'Important Vote',
+      },
+      {
+        field: 'description',
+        input: 'Proposal to <svg onload="alert(1)">increase funding</svg>',
+        expected: 'Proposal to increase funding',
+      },
     ];
 
     govPayloads.forEach(({ field, input, expected }) => {
@@ -53,9 +71,21 @@ describe('DTO sanitization decorator verification — #1036', () => {
 
   describe('Moderation DTO fields (reason, note, appeal reason)', () => {
     const modPayloads = [
-      { field: 'reason', input: 'Contains <script>steal()</script> inappropriate', expected: 'Contains  inappropriate' },
-      { field: 'note', input: 'Reviewed <img src=x onerror="alert(1)"> — approved', expected: 'Reviewed  — approved' },
-      { field: 'appeal reason', input: 'Mistake <iframe src="evil.com"></iframe> reconsider', expected: 'Mistake  reconsider' },
+      {
+        field: 'reason',
+        input: 'Contains <script>steal()</script> inappropriate',
+        expected: 'Contains  inappropriate',
+      },
+      {
+        field: 'note',
+        input: 'Reviewed <img src=x onerror="alert(1)"> — approved',
+        expected: 'Reviewed  — approved',
+      },
+      {
+        field: 'appeal reason',
+        input: 'Mistake <iframe src="evil.com"></iframe> reconsider',
+        expected: 'Mistake  reconsider',
+      },
     ];
 
     modPayloads.forEach(({ field, input, expected }) => {

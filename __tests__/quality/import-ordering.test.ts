@@ -39,7 +39,7 @@ describe('Import Ordering (#1380)', () => {
     // Newlines between groups enforced
     expect(content).toContain("'newlines-between': 'always'");
     // Alphabetical ordering within groups
-    expect(content).toContain("alphabetize");
+    expect(content).toContain('alphabetize');
     // No duplicate imports
     expect(content).toContain("'import/no-duplicates'");
   });
@@ -61,12 +61,11 @@ describe('Import Ordering (#1380)', () => {
 
       // CSS/side-effect relative imports should come AFTER all @/ imports
       const lastInternalIdx = importLines.reduce((last, { line, index }) => {
-        return line.includes("from '@/") || line.includes("from \"@/") ? index : last;
+        return line.includes("from '@/") || line.includes('from "@/') ? index : last;
       }, -1);
 
-      const cssIdx = importLines.find(({ line }) =>
-        line.match(/^import\s+['"][.\/].*\.css['"]/)
-      )?.index ?? -1;
+      const cssIdx =
+        importLines.find(({ line }) => line.match(/^import\s+['"][.\/].*\.css['"]/))?.index ?? -1;
 
       if (lastInternalIdx >= 0 && cssIdx >= 0) {
         expect(cssIdx).toBeGreaterThan(lastInternalIdx);
@@ -100,8 +99,7 @@ describe('Import Ordering (#1380)', () => {
         const isExternal =
           line.match(/from ['"](?!@\/)(?!\.)[^'"]+['"]/) ||
           line.match(/from ['"](?!@brain-storm)[^'"@\.][^'"]+['"]/);
-        const isInternal =
-          line.includes("from '@/") || line.includes('from "@/');
+        const isInternal = line.includes("from '@/") || line.includes('from "@/');
 
         if (isExternal) lastExternalLine = Math.max(lastExternalLine, lineNum);
         if (isInternal) firstInternalLine = Math.min(firstInternalLine, lineNum);

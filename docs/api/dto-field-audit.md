@@ -19,12 +19,12 @@ the field name to confirm at least one live consumer before keeping it.
 
 ### `users/dto/user-response.dto.ts`
 
-| Field | Frontend/SDK usage | Decision |
-|---|---|---|
-| `id`, `email`, `role`, `isBanned`, `isVerified`, `createdAt`, `updatedAt` | Core identity fields, used throughout admin/profile UI | Keep |
-| `username`, `avatar`, `bio`, `stellarPublicKey` | Profile page, wallet linking | Keep |
-| `mfaEnabled` | Security settings page | Keep |
-| `referralCode`, `referredBy` | `src/app/[locale]/profile/ReferralSection.tsx`, `src/components/referrals/ReferralLink.tsx`, `src/app/[locale]/profile/page.tsx` | Keep — actively consumed |
+| Field                                                                     | Frontend/SDK usage                                                                                                               | Decision                 |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `id`, `email`, `role`, `isBanned`, `isVerified`, `createdAt`, `updatedAt` | Core identity fields, used throughout admin/profile UI                                                                           | Keep                     |
+| `username`, `avatar`, `bio`, `stellarPublicKey`                           | Profile page, wallet linking                                                                                                     | Keep                     |
+| `mfaEnabled`                                                              | Security settings page                                                                                                           | Keep                     |
+| `referralCode`, `referredBy`                                              | `src/app/[locale]/profile/ReferralSection.tsx`, `src/components/referrals/ReferralLink.tsx`, `src/app/[locale]/profile/page.tsx` | Keep — actively consumed |
 
 No fields were found to be dead. This DTO was already trimmed in a prior
 pass (see the "Stripped fields" note at the top of the file for
@@ -35,12 +35,12 @@ deprecate there).
 
 ### `courses/dto/course-response.dto.ts`
 
-| Field | Frontend/SDK usage | Decision |
-|---|---|---|
-| `averageRating` | `src/components/reviews/ReviewList.tsx` | Keep |
-| `requiresKyc` | `src/components/admin/AdminDashboard.tsx`, `src/lib/admin-api.ts` | Keep |
-| `scheduledAt` | `src/lib/admin-api.ts` (schedule flows) | Keep |
-| Remaining fields (`title`, `description`, `level`, `durationHours`, `status`, `instructorId`, `publishedAt`, `createdAt`, `updatedAt`) | Core course listing/detail UI | Keep |
+| Field                                                                                                                                  | Frontend/SDK usage                                                | Decision |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------- |
+| `averageRating`                                                                                                                        | `src/components/reviews/ReviewList.tsx`                           | Keep     |
+| `requiresKyc`                                                                                                                          | `src/components/admin/AdminDashboard.tsx`, `src/lib/admin-api.ts` | Keep     |
+| `scheduledAt`                                                                                                                          | `src/lib/admin-api.ts` (schedule flows)                           | Keep     |
+| Remaining fields (`title`, `description`, `level`, `durationHours`, `status`, `instructorId`, `publishedAt`, `createdAt`, `updatedAt`) | Core course listing/detail UI                                     | Keep     |
 
 Already-stripped internal fields (`isDeleted`, `deletedAt`, `isPublished`,
 `createdBy`, `updatedBy`) remain correctly excluded.

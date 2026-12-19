@@ -23,14 +23,14 @@ changes runtime initialization order.
 
 ## Baseline summary (pristine `HEAD`, final checker)
 
-| Metric | Count |
-| --- | --- |
-| Tracked `.ts`/`.tsx` files | 1360 |
-| Files checked (after excluding `*.d.ts` and generated/build dirs) | 1296 |
-| Import-order violations | **469** |
-| Duplicate-import violations | **22** |
-| **Total violations** | **491** |
-| Files with at least one violation | 225 |
+| Metric                                                            | Count   |
+| ----------------------------------------------------------------- | ------- |
+| Tracked `.ts`/`.tsx` files                                        | 1360    |
+| Files checked (after excluding `*.d.ts` and generated/build dirs) | 1296    |
+| Import-order violations                                           | **469** |
+| Duplicate-import violations                                       | **22**  |
+| **Total violations**                                              | **491** |
+| Files with at least one violation                                 | 225     |
 
 By area: `apps/backend` 442 violations, `apps/frontend` 49 violations,
 `packages/*` 0 violations.
@@ -47,48 +47,48 @@ Highest-density files: `apps/backend/src/auth/auth.service.ts` (9),
 
 ### (a) Import-block group order — 469 violations
 
-| Pattern | Count | Representative finding (file:line) |
-| --- | --- | --- |
-| parent `../` after sibling `./` | 293 | `apps/backend/src/admin/admin-user-management.controller.ts:8` — `'../audit/admin-audit.interceptor'` after `'./admin.dto'` |
-| external after sibling `./` | 83 | `apps/backend/src/analytics/analytics.service.spec.ts:15` — `'typeorm'` after a relative import |
-| external after parent `../` | 42 | `apps/backend/src/audit/audit.controller.ts:2` — `'@nestjs/common'` after `'./audit.controller'`-style parent imports |
-| sibling `./` after unmatched `@/` | 41 | `apps/frontend/src/app/[locale]/profile/page.tsx:9` — `'./WalletSection'` after `'@/...'` |
-| external after `@brain-storm/` | 6 | `apps/backend/src/enrollments/enrollments.service.fixtures.spec.ts:16` — `'@nestjs/testing'` after `'@brain-storm/types'` |
-| `@brain-storm/` after unmatched `@/` | 2 | `apps/frontend/src/components/exercise/ExerciseRunner.tsx:9` — `'@brain-storm/types'` after `'@/...'` |
-| `@brain-storm/` after parent | 1 | `apps/backend/src/config/__tests__/network-consistency.test.ts:3` — `'@brain-storm/sdk'` after `'../network-consistency'` |
-| `@brain-storm/` after sibling | 1 | `apps/backend/src/grants/grants.service.ts:14` — `'@brain-storm/types'` after `'./...'` |
+| Pattern                              | Count | Representative finding (file:line)                                                                                          |
+| ------------------------------------ | ----- | --------------------------------------------------------------------------------------------------------------------------- |
+| parent `../` after sibling `./`      | 293   | `apps/backend/src/admin/admin-user-management.controller.ts:8` — `'../audit/admin-audit.interceptor'` after `'./admin.dto'` |
+| external after sibling `./`          | 83    | `apps/backend/src/analytics/analytics.service.spec.ts:15` — `'typeorm'` after a relative import                             |
+| external after parent `../`          | 42    | `apps/backend/src/audit/audit.controller.ts:2` — `'@nestjs/common'` after `'./audit.controller'`-style parent imports       |
+| sibling `./` after unmatched `@/`    | 41    | `apps/frontend/src/app/[locale]/profile/page.tsx:9` — `'./WalletSection'` after `'@/...'`                                   |
+| external after `@brain-storm/`       | 6     | `apps/backend/src/enrollments/enrollments.service.fixtures.spec.ts:16` — `'@nestjs/testing'` after `'@brain-storm/types'`   |
+| `@brain-storm/` after unmatched `@/` | 2     | `apps/frontend/src/components/exercise/ExerciseRunner.tsx:9` — `'@brain-storm/types'` after `'@/...'`                       |
+| `@brain-storm/` after parent         | 1     | `apps/backend/src/config/__tests__/network-consistency.test.ts:3` — `'@brain-storm/sdk'` after `'../network-consistency'`   |
+| `@brain-storm/` after sibling        | 1     | `apps/backend/src/grants/grants.service.ts:14` — `'@brain-storm/types'` after `'./...'`                                     |
 
 Note on `@/`: the current ESLint groups have no `^@/` regex, so those imports
-fall into the unmatched tail group and must sort *after* `./` relatives. This is
+fall into the unmatched tail group and must sort _after_ `./` relatives. This is
 also the convention assumed by the existing `scripts/audit-imports.sh:34-40`
 heuristic. If the integrator adds a dedicated `^@/` group to `.eslintrc.js`,
 the frontend files must be re-sorted again.
 
 ### (b) Duplicate imports — 22 violations (13 distinct modules, 21 files)
 
-| File:line | Duplicated module |
-| --- | --- |
-| `apps/backend/src/analytics/admin-analytics.controller.ts:6` | `../auth/roles.guard` (first at :5) |
-| `apps/backend/src/analytics/admin-analytics.dto.ts:45` | `@brain-storm/types` (first at :3) |
-| `apps/backend/src/analytics/platform-analytics.service.ts:5` | `typeorm` (first at :3) |
-| `apps/backend/src/audit/admin-audit.interceptor.ts:5` | `rxjs` (first at :3) |
-| `apps/backend/src/bookings/bookings.controller.ts:17` | `@nestjs/swagger` (first at :14) |
-| `apps/backend/src/common/decorators/rate-limit.decorator.ts:2,5` | `@nestjs/common` (first at :1) |
-| `apps/backend/src/common/decorators/validate-request.decorator.ts:3` | `@nestjs/common` (first at :1) |
-| `apps/backend/src/common/logger/logger.service.ts:4` | `@nestjs/common` (first at :1) |
-| `apps/backend/src/database/seed.service.ts:13` | `../notifications/notification.entity` (first at :12) |
-| `apps/backend/src/feature-flags/feature-flags.service.ts:6` | `@nestjs/common` (first at :1) |
-| `apps/backend/src/grants/__tests__/grants.integration.test.ts:17` | `@nestjs/typeorm` (first at :16) |
-| `apps/backend/src/notifications/notifications.controller.ts:20` | `@nestjs/swagger` (first at :16) |
-| `apps/backend/src/webhooks/webhooks-legacy-removal.spec.ts:16` | `./webhook-delivery.entity` (first at :14) |
-| `apps/backend/test/app.e2e-spec.ts:5` | `@nestjs/typeorm` (first at :4) |
-| `apps/backend/test/certificates.e2e-spec.ts:5` | `@nestjs/typeorm` (first at :4) |
-| `apps/backend/test/sanitization.e2e-spec.ts:5` | `@nestjs/typeorm` (first at :4) |
-| `apps/frontend/src/__tests__/components/Footer.test.tsx:12` | `vitest` (first at :1) |
-| `apps/frontend/src/__tests__/components/gamification/GamificationComponents.test.tsx:6` | `@/components/gamification/BadgeGrid` (first at :5) |
-| `apps/frontend/src/__tests__/store/app.store.test.ts:15` | `@/store/app.store` (first at :14) |
-| `apps/frontend/src/components/gamification/BadgeGrid.stories.tsx:3` | `./BadgeGrid` (first at :2) |
-| `apps/frontend/src/services/disputeResolutionService.ts:2` | `@brain-storm/types` (first at :1) |
+| File:line                                                                               | Duplicated module                                     |
+| --------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `apps/backend/src/analytics/admin-analytics.controller.ts:6`                            | `../auth/roles.guard` (first at :5)                   |
+| `apps/backend/src/analytics/admin-analytics.dto.ts:45`                                  | `@brain-storm/types` (first at :3)                    |
+| `apps/backend/src/analytics/platform-analytics.service.ts:5`                            | `typeorm` (first at :3)                               |
+| `apps/backend/src/audit/admin-audit.interceptor.ts:5`                                   | `rxjs` (first at :3)                                  |
+| `apps/backend/src/bookings/bookings.controller.ts:17`                                   | `@nestjs/swagger` (first at :14)                      |
+| `apps/backend/src/common/decorators/rate-limit.decorator.ts:2,5`                        | `@nestjs/common` (first at :1)                        |
+| `apps/backend/src/common/decorators/validate-request.decorator.ts:3`                    | `@nestjs/common` (first at :1)                        |
+| `apps/backend/src/common/logger/logger.service.ts:4`                                    | `@nestjs/common` (first at :1)                        |
+| `apps/backend/src/database/seed.service.ts:13`                                          | `../notifications/notification.entity` (first at :12) |
+| `apps/backend/src/feature-flags/feature-flags.service.ts:6`                             | `@nestjs/common` (first at :1)                        |
+| `apps/backend/src/grants/__tests__/grants.integration.test.ts:17`                       | `@nestjs/typeorm` (first at :16)                      |
+| `apps/backend/src/notifications/notifications.controller.ts:20`                         | `@nestjs/swagger` (first at :16)                      |
+| `apps/backend/src/webhooks/webhooks-legacy-removal.spec.ts:16`                          | `./webhook-delivery.entity` (first at :14)            |
+| `apps/backend/test/app.e2e-spec.ts:5`                                                   | `@nestjs/typeorm` (first at :4)                       |
+| `apps/backend/test/certificates.e2e-spec.ts:5`                                          | `@nestjs/typeorm` (first at :4)                       |
+| `apps/backend/test/sanitization.e2e-spec.ts:5`                                          | `@nestjs/typeorm` (first at :4)                       |
+| `apps/frontend/src/__tests__/components/Footer.test.tsx:12`                             | `vitest` (first at :1)                                |
+| `apps/frontend/src/__tests__/components/gamification/GamificationComponents.test.tsx:6` | `@/components/gamification/BadgeGrid` (first at :5)   |
+| `apps/frontend/src/__tests__/store/app.store.test.ts:15`                                | `@/store/app.store` (first at :14)                    |
+| `apps/frontend/src/components/gamification/BadgeGrid.stories.tsx:3`                     | `./BadgeGrid` (first at :2)                           |
+| `apps/frontend/src/services/disputeResolutionService.ts:2`                              | `@brain-storm/types` (first at :1)                    |
 
 All duplicates were value+named or type+named specifier pairs; they were merged
 into the first import (type specifiers kept via inline `type` modifiers), with
@@ -96,15 +96,15 @@ the specifier sets verified unchanged.
 
 ### (c) Path-alias inconsistencies across tsconfigs
 
-| File | Baseline state | Action |
-| --- | --- | --- |
-| `apps/backend/tsconfig.json:15-20` | `@brain-storm/types`, `@brain-storm/sdk` (exact + `/*`) — canonical | unchanged |
-| `apps/frontend/tsconfig.json:29` | only `@/*`; source imports `@brain-storm/types` (incl. `/test-utils`) and `@brain-storm/sdk` | added `types`, `types/*`, `sdk`, `sdk/*` → `../../packages/{types,sdk}/src` |
-| `packages/api/tsconfig.json` | no `baseUrl`/`paths` | added `baseUrl: "."` + `types`, `types/*`, `sdk`, `sdk/*` → `../{types,sdk}/src` |
-| `packages/sdk/tsconfig.json` | no `paths` | added `baseUrl: "."` + `types`, `sdk` (+ wildcards) → `../types/src`, `./src` |
-| `packages/types/tsconfig.json` | no `paths` | added `baseUrl: "."` + `types`, `sdk` (+ wildcards) → `./src`, `../sdk/src` |
-| `packages/mobile-app/tsconfig.json:4-7` | partial (`types`, `mobile`, no wildcards/sdk) | added `types/*`, `sdk`, `sdk/*`, `mobile/*` |
-| `apps/frontend/e2e/tsconfig.json`, `apps/backend/tsconfig.build.json`, `packages/sdk/tsconfig.jest.json`, `packages/mobile/tsconfig.jest.json` | inherit paths from their base tsconfig | unchanged |
+| File                                                                                                                                           | Baseline state                                                                               | Action                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `apps/backend/tsconfig.json:15-20`                                                                                                             | `@brain-storm/types`, `@brain-storm/sdk` (exact + `/*`) — canonical                          | unchanged                                                                        |
+| `apps/frontend/tsconfig.json:29`                                                                                                               | only `@/*`; source imports `@brain-storm/types` (incl. `/test-utils`) and `@brain-storm/sdk` | added `types`, `types/*`, `sdk`, `sdk/*` → `../../packages/{types,sdk}/src`      |
+| `packages/api/tsconfig.json`                                                                                                                   | no `baseUrl`/`paths`                                                                         | added `baseUrl: "."` + `types`, `types/*`, `sdk`, `sdk/*` → `../{types,sdk}/src` |
+| `packages/sdk/tsconfig.json`                                                                                                                   | no `paths`                                                                                   | added `baseUrl: "."` + `types`, `sdk` (+ wildcards) → `../types/src`, `./src`    |
+| `packages/types/tsconfig.json`                                                                                                                 | no `paths`                                                                                   | added `baseUrl: "."` + `types`, `sdk` (+ wildcards) → `./src`, `../sdk/src`      |
+| `packages/mobile-app/tsconfig.json:4-7`                                                                                                        | partial (`types`, `mobile`, no wildcards/sdk)                                                | added `types/*`, `sdk`, `sdk/*`, `mobile/*`                                      |
+| `apps/frontend/e2e/tsconfig.json`, `apps/backend/tsconfig.build.json`, `packages/sdk/tsconfig.jest.json`, `packages/mobile/tsconfig.jest.json` | inherit paths from their base tsconfig                                                       | unchanged                                                                        |
 
 Every added target was verified to exist on disk relative to its own tsconfig
 (`fs.existsSync` over the path base, with `/*` stripped). No alias was added for

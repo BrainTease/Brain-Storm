@@ -73,10 +73,7 @@ describe('useApiQuery', () => {
   });
 
   it('keeps the previous data when a refresh fails', async () => {
-    const fetcher = vi
-      .fn()
-      .mockResolvedValueOnce('first')
-      .mockRejectedValueOnce(new Error('down'));
+    const fetcher = vi.fn().mockResolvedValueOnce('first').mockRejectedValueOnce(new Error('down'));
 
     const { result } = renderHook(() => useApiQuery(['x'], fetcher));
 

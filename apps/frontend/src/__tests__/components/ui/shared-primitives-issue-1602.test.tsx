@@ -8,7 +8,11 @@ import { Card } from '@/components/ui/Card';
 describe('shared UI primitives (#1602)', () => {
   it('forwards native button attributes and handlers', () => {
     const onClick = vi.fn();
-    render(<Button aria-label="Save item" data-testid="save" onClick={onClick}>Save</Button>);
+    render(
+      <Button aria-label="Save item" data-testid="save" onClick={onClick}>
+        Save
+      </Button>
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Save item' }));
     expect(onClick).toHaveBeenCalledOnce();
     expect(screen.getByTestId('save')).toHaveAttribute('type', 'button');
@@ -21,8 +25,14 @@ describe('shared UI primitives (#1602)', () => {
 
   it('renders a modal dialog with title, content, and close callback', () => {
     const onClose = vi.fn();
-    render(<Modal isOpen onClose={onClose} title="Confirm action">Are you sure?</Modal>);
-    expect(screen.getByRole('dialog', { name: 'Confirm action' })).toHaveTextContent('Are you sure?');
+    render(
+      <Modal isOpen onClose={onClose} title="Confirm action">
+        Are you sure?
+      </Modal>
+    );
+    expect(screen.getByRole('dialog', { name: 'Confirm action' })).toHaveTextContent(
+      'Are you sure?'
+    );
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledOnce();
   });

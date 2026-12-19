@@ -18,10 +18,12 @@ import { CreateGrantDto, UpdateGrantDto } from '../dto/grant.dto';
 
 // Mock the stellar module dependencies used by the grants domain.
 jest.mock('stellar-sdk', () => ({
-  Horizon: { Server: jest.fn().mockImplementation(() => ({
-    submitTransaction: jest.fn(),
-    transactions: jest.fn().mockReturnValue({ transaction: jest.fn() }),
-  })) },
+  Horizon: {
+    Server: jest.fn().mockImplementation(() => ({
+      submitTransaction: jest.fn(),
+      transactions: jest.fn().mockReturnValue({ transaction: jest.fn() }),
+    })),
+  },
   Keypair: { fromSecret: jest.fn().mockReturnValue({ publicKey: () => 'GTEST' }) },
   Networks: { TESTNET: 'Test SDF Network ; September 2015' },
 }));
@@ -38,7 +40,7 @@ const makeGrant = (overrides: Partial<Grant> = {}): Grant =>
     createdAt: new Date('2024-01-01'),
     updatedAt: new Date('2024-01-01'),
     ...overrides,
-  } as unknown as Grant);
+  }) as unknown as Grant;
 
 describe('GrantsService', () => {
   let service: GrantsService;
@@ -117,9 +119,7 @@ describe('GrantsService', () => {
     it('omits status filter when not provided', async () => {
       repo.findAndCount.mockResolvedValue([[], 0]);
       await service.findAll({} as any);
-      expect(repo.findAndCount).toHaveBeenCalledWith(
-        expect.objectContaining({ where: {} })
-      );
+      expect(repo.findAndCount).toHaveBeenCalledWith(expect.objectContaining({ where: {} }));
     });
   });
 
@@ -154,9 +154,9 @@ describe('GrantsService', () => {
       business.assertUpdatePermission.mockImplementation(() => {
         throw new Error('forbidden');
       });
-      await expect(
-        service.update('grant-1', {} as UpdateGrantDto, 'stranger')
-      ).rejects.toThrow('forbidden');
+      await expect(service.update('grant-1', {} as UpdateGrantDto, 'stranger')).rejects.toThrow(
+        'forbidden'
+      );
       expect(repo.save).not.toHaveBeenCalled();
     });
   });

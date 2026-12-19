@@ -112,15 +112,13 @@ describe('TokenEventHandler', () => {
 
       await handler.handle(mockEvent);
 
-      expect(cacheManager.del).toHaveBeenCalledWith('token_balance:GBRECVRABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB');
+      expect(cacheManager.del).toHaveBeenCalledWith(
+        'token_balance:GBRECVRABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+      );
     });
 
     it('should bust cache for multiple concurrent transfers', async () => {
-      const recipients = [
-        'GBRECVR1...',
-        'GBRECVR2...',
-        'GBRECVR3...',
-      ];
+      const recipients = ['GBRECVR1...', 'GBRECVR2...', 'GBRECVR3...'];
 
       for (const recipient of recipients) {
         const mockEvent = {

@@ -30,13 +30,9 @@ const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
 export async function fetchWithRetry(
   url: string,
   init: RequestInit,
-  options: FetchRetryOptions = {},
+  options: FetchRetryOptions = {}
 ): Promise<Response> {
-  const {
-    timeoutMs = 10_000,
-    maxRetries = 3,
-    retryBaseDelayMs = 1_000,
-  } = options;
+  const { timeoutMs = 10_000, maxRetries = 3, retryBaseDelayMs = 1_000 } = options;
 
   let lastError: unknown;
 

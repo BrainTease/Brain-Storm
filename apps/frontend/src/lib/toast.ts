@@ -29,7 +29,10 @@ export const useToastStore = create<ToastStore>((set) => ({
   add: (message, type = 'error') => {
     const id = generateId();
     set((s) => ({ toasts: [...s.toasts, { id, message, type }] }));
-    setTimeout(() => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), AUTO_DISMISS_MS);
+    setTimeout(
+      () => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
+      AUTO_DISMISS_MS
+    );
     return id;
   },
   remove: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),

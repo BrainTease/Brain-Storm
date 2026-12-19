@@ -180,11 +180,7 @@ export class PaymentsService {
   /**
    * Get payment history with filtering
    */
-  getPaymentHistory(
-    userId?: string,
-    status?: string,
-    limit: number = 10
-  ): Payment[] {
+  getPaymentHistory(userId?: string, status?: string, limit: number = 10): Payment[] {
     let history: Payment[] = [];
 
     for (const payment of this.payments.values()) {
@@ -194,9 +190,7 @@ export class PaymentsService {
     }
 
     // Sort by timestamp descending and limit
-    return history
-      .sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime())
-      .slice(0, limit);
+    return history.sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime()).slice(0, limit);
   }
 
   /**

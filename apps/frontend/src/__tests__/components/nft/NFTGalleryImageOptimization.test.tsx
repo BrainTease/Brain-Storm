@@ -105,7 +105,10 @@ describe('NFT Gallery Image Optimization', () => {
   it('NFTCard applies responsive image sizes', () => {
     render(<NFTCard nft={mockNFTItem} />);
     const image = screen.queryByTestId('next-image');
-    expect(image).toHaveAttribute('sizes', '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw');
+    expect(image).toHaveAttribute(
+      'sizes',
+      '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+    );
     expect(image).toHaveAttribute('alt', mockNFTItem.title);
     expect(image).not.toHaveAttribute('priority');
   });
@@ -116,7 +119,10 @@ describe('NFT Gallery Image Optimization', () => {
     const image = screen.getByTestId('next-image');
 
     expect(image).toHaveAttribute('alt', 'Stellar Basics course thumbnail');
-    expect(image).toHaveAttribute('sizes', '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw');
+    expect(image).toHaveAttribute(
+      'sizes',
+      '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
+    );
     expect(image).not.toHaveAttribute('priority');
   });
 

@@ -84,7 +84,11 @@ describe('EnrollmentsService — shared fixtures (#1193)', () => {
       const result = await service.enroll(user.id, course.id);
 
       expect(result).toBe(enrollment);
-      expect(mockPrereqService.enforcePrerequisites).toHaveBeenCalledWith(user.id, course.id, false);
+      expect(mockPrereqService.enforcePrerequisites).toHaveBeenCalledWith(
+        user.id,
+        course.id,
+        false
+      );
       expect(mockEnrollmentsRepository.save).toHaveBeenCalledTimes(1);
     });
 
@@ -152,9 +156,7 @@ describe('EnrollmentsService — shared fixtures (#1193)', () => {
       const course = CourseFactory.create();
 
       mockEnrollmentsRepository.findByUserAndCourse.mockResolvedValue(null);
-      mockPrereqService.enforcePrerequisites.mockRejectedValue(
-        new Error('Prerequisites not met')
-      );
+      mockPrereqService.enforcePrerequisites.mockRejectedValue(new Error('Prerequisites not met'));
 
       await expect(service.enroll(user.id, course.id)).rejects.toThrow('Prerequisites not met');
       expect(mockEnrollmentsRepository.save).not.toHaveBeenCalled();
@@ -239,8 +241,9 @@ describe('EnrollmentsService — shared fixtures (#1193)', () => {
     it('returns all enrollments for a user', async () => {
       const user = UserFactory.create({ role: 'student' });
       const courses = CourseFactory.createMany(3);
-      const enrollments = courses.map((c) =>
-        EnrollmentFactory.create({ userId: user.id, courseId: c.id }) as unknown as Enrollment
+      const enrollments = courses.map(
+        (c) =>
+          EnrollmentFactory.create({ userId: user.id, courseId: c.id }) as unknown as Enrollment
       );
 
       mockEnrollmentsRepository.findByUser.mockResolvedValue(enrollments);

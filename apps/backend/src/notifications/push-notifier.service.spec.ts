@@ -11,10 +11,7 @@ describe('PushNotifierService', () => {
     gateway = { emitToUser: jest.fn() };
 
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        PushNotifierService,
-        { provide: NotificationsGateway, useValue: gateway },
-      ],
+      providers: [PushNotifierService, { provide: NotificationsGateway, useValue: gateway }],
     }).compile();
 
     service = module.get<PushNotifierService>(PushNotifierService);

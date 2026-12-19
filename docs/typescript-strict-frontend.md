@@ -8,14 +8,14 @@ Tracking the incremental rollout of TypeScript strict mode in `apps/frontend`
 `apps/frontend/tsconfig.json` enables the full `strict` family plus two extra
 checks:
 
-| Flag | Status |
-|------|--------|
-| `strict` (includes `strictNullChecks`, `strictFunctionTypes`, `strictBindCallApply`, `strictPropertyInitialization`, `noImplicitAny`, `noImplicitThis`, `alwaysStrict`, `useUnknownInCatchVariables`) | ✅ enabled |
-| `noUncheckedIndexedAccess` | ✅ enabled |
-| `noImplicitOverride` | ✅ enabled |
-| `exactOptionalPropertyTypes` | ⏳ planned |
-| `noUnusedLocals` / `noUnusedParameters` | ⏳ planned (tracked by the ESLint `no-unused-vars` budget) |
-| `noPropertyAccessFromIndexSignature` | ⏳ planned |
+| Flag                                                                                                                                                                                                  | Status                                                     |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `strict` (includes `strictNullChecks`, `strictFunctionTypes`, `strictBindCallApply`, `strictPropertyInitialization`, `noImplicitAny`, `noImplicitThis`, `alwaysStrict`, `useUnknownInCatchVariables`) | ✅ enabled                                                 |
+| `noUncheckedIndexedAccess`                                                                                                                                                                            | ✅ enabled                                                 |
+| `noImplicitOverride`                                                                                                                                                                                  | ✅ enabled                                                 |
+| `exactOptionalPropertyTypes`                                                                                                                                                                          | ⏳ planned                                                 |
+| `noUnusedLocals` / `noUnusedParameters`                                                                                                                                                               | ⏳ planned (tracked by the ESLint `no-unused-vars` budget) |
+| `noPropertyAccessFromIndexSignature`                                                                                                                                                                  | ⏳ planned                                                 |
 
 Run the check locally with:
 
@@ -31,11 +31,11 @@ Measured on the branch that introduced this document with:
 cd apps/frontend && npx tsc --noEmit
 ```
 
-| Metric | Count |
-|--------|------:|
-| Total diagnostics | 476 |
-| Module-resolution diagnostics (`TS2307`) | 30 |
-| Non-module-resolution diagnostics | 446 |
+| Metric                                   | Count |
+| ---------------------------------------- | ----: |
+| Total diagnostics                        |   476 |
+| Module-resolution diagnostics (`TS2307`) |    30 |
+| Non-module-resolution diagnostics        |   446 |
 
 The baseline is dominated by two groups:
 

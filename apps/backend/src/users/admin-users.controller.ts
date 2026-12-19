@@ -37,7 +37,7 @@ import { UsersService } from './users.service';
 export class AdminUsersController {
   constructor(
     private readonly usersService: UsersService,
-    private readonly accountService: AccountService,
+    private readonly accountService: AccountService
   ) {}
 
   @Get()

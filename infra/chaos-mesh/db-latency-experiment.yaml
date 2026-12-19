@@ -16,7 +16,7 @@ metadata:
   namespace: default
   labels:
     experiment: db-latency
-    issue: "1194"
+    issue: '1194'
 spec:
   action: delay
   mode: all
@@ -41,7 +41,7 @@ spec:
     correlation: '75'
   duration: 2m
   scheduler:
-    cron: '@manually'  # manual trigger only — do not run on a timer in CI
+    cron: '@manually' # manual trigger only — do not run on a timer in CI
 ---
 ##############################################################################
 # Redis unavailability experiment
@@ -57,7 +57,7 @@ metadata:
   namespace: default
   labels:
     experiment: redis-kill
-    issue: "1194"
+    issue: '1194'
 spec:
   action: pod-kill
   mode: one
@@ -84,7 +84,7 @@ metadata:
   namespace: default
   labels:
     experiment: stellar-partition
-    issue: "1194"
+    issue: '1194'
 spec:
   action: loss
   mode: all

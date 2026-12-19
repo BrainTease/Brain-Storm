@@ -36,7 +36,9 @@ function parseEditorConfig(text) {
 }
 
 test('repo has exactly one root Prettier config and no nested overrides', () => {
-  const prettierConfigs = readdirSync(root).filter((name) => /^\.prettierrc(\..+)?$|^prettier\.config\./.test(name));
+  const prettierConfigs = readdirSync(root).filter((name) =>
+    /^\.prettierrc(\..+)?$|^prettier\.config\./.test(name)
+  );
   assert.deepEqual(prettierConfigs, ['.prettierrc']);
 });
 

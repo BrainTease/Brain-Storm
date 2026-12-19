@@ -140,7 +140,7 @@ describe('signTransaction', () => {
       signTransaction: jest.fn().mockRejectedValue(new Error('User rejected the request')),
     });
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 
@@ -149,7 +149,7 @@ describe('signTransaction', () => {
       signTransaction: jest.fn().mockRejectedValue(new Error('User cancelled signing')),
     });
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 
@@ -158,7 +158,7 @@ describe('signTransaction', () => {
       signTransaction: jest.fn().mockRejectedValue(new Error('Transaction denied by user')),
     });
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 
@@ -167,9 +167,11 @@ describe('signTransaction', () => {
     const adapter = makeWallet({
       signTransaction: jest.fn().mockRejectedValue(networkError),
     });
-    await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow('Network timeout');
+    await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
+      'Network timeout'
+    );
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.not.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 
@@ -179,14 +181,14 @@ describe('signTransaction', () => {
       signTransaction: jest.fn().mockResolvedValue(SAMPLE_XDR),
     });
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 
   it('throws WalletNotConnectedError when wallet is disconnected', async () => {
     const adapter = makeWallet({ isConnected: jest.fn().mockResolvedValue(false) });
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
-      WalletNotConnectedError,
+      WalletNotConnectedError
     );
   });
 });
@@ -216,7 +218,7 @@ describe('signTransaction — multi-signature edge cases', () => {
       signTransaction: jest.fn().mockRejectedValue(new Error('Co-signer rejected the request')),
     });
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 
@@ -225,7 +227,7 @@ describe('signTransaction — multi-signature edge cases', () => {
       signTransaction: jest.fn().mockRejectedValue(new Error('Co-signer cancelled')),
     });
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 
@@ -234,7 +236,7 @@ describe('signTransaction — multi-signature edge cases', () => {
       signTransaction: jest.fn().mockResolvedValue(''),
     });
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 });
@@ -247,7 +249,7 @@ describe('signTransaction — expired timebounds', () => {
       signTransaction: jest.fn().mockRejectedValue(new Error('Transaction timebounds expired')),
     });
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 
@@ -256,7 +258,7 @@ describe('signTransaction — expired timebounds', () => {
       signTransaction: jest.fn().mockRejectedValue(new Error('tx_too_late')),
     });
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 
@@ -265,10 +267,10 @@ describe('signTransaction — expired timebounds', () => {
       signTransaction: jest.fn().mockRejectedValue(new Error('timebound validation failed')),
     });
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.toThrow(
-      'timebound validation failed',
+      'timebound validation failed'
     );
     await expect(signTransaction(SAMPLE_XDR, 'testnet', adapter)).rejects.not.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 });
@@ -281,7 +283,7 @@ describe('signTransaction — malformed XDR input', () => {
       signTransaction: jest.fn().mockRejectedValue(new Error('Malformed XDR envelope')),
     });
     await expect(signTransaction('not-valid-xdr', 'testnet', adapter)).rejects.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 
@@ -298,7 +300,7 @@ describe('signTransaction — malformed XDR input', () => {
     });
     await expect(signTransaction('@@@', 'testnet', adapter)).rejects.toThrow('XDR decode failure');
     await expect(signTransaction('@@@', 'testnet', adapter)).rejects.not.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 
@@ -308,7 +310,7 @@ describe('signTransaction — malformed XDR input', () => {
       signTransaction: jest.fn().mockResolvedValue(malformed),
     });
     await expect(signTransaction(malformed, 'testnet', adapter)).rejects.toThrow(
-      WalletRejectionError,
+      WalletRejectionError
     );
   });
 });
@@ -335,7 +337,7 @@ describe('submitTransaction', () => {
       submitTransaction: jest.fn().mockResolvedValue({ hash: 'x', status: 'ERROR' }),
     });
     await expect(submitTransaction(SIGNED_XDR, submitAdapter)).rejects.toThrow(
-      TransactionSubmitError,
+      TransactionSubmitError
     );
   });
 
@@ -361,7 +363,7 @@ describe('signAndSubmitTransaction', () => {
     const wallet = makeWallet({ isConnected: jest.fn().mockResolvedValue(false) });
     const submitAdapter = makeSubmit();
     await expect(
-      signAndSubmitTransaction(SAMPLE_XDR, 'testnet', wallet, submitAdapter),
+      signAndSubmitTransaction(SAMPLE_XDR, 'testnet', wallet, submitAdapter)
     ).rejects.toThrow(WalletNotConnectedError);
     expect(submitAdapter.submitTransaction).not.toHaveBeenCalled();
   });
@@ -372,7 +374,7 @@ describe('signAndSubmitTransaction', () => {
     });
     const submitAdapter = makeSubmit();
     await expect(
-      signAndSubmitTransaction(SAMPLE_XDR, 'testnet', wallet, submitAdapter),
+      signAndSubmitTransaction(SAMPLE_XDR, 'testnet', wallet, submitAdapter)
     ).rejects.toThrow(WalletRejectionError);
     expect(submitAdapter.submitTransaction).not.toHaveBeenCalled();
   });
@@ -383,7 +385,7 @@ describe('signAndSubmitTransaction', () => {
       submitTransaction: jest.fn().mockResolvedValue({ hash: 'x', status: 'ERROR' }),
     });
     await expect(
-      signAndSubmitTransaction(SAMPLE_XDR, 'testnet', wallet, submitAdapter),
+      signAndSubmitTransaction(SAMPLE_XDR, 'testnet', wallet, submitAdapter)
     ).rejects.toThrow(TransactionSubmitError);
   });
 });

@@ -141,19 +141,13 @@ export class TransactionBuilderService {
   /**
    * Calculate optimal fee based on operation count
    */
-  calculateFee(
-    operations: Operation[],
-    baseFee: number = this.minFee,
-    maxFee?: number
-  ): number {
+  calculateFee(operations: Operation[], baseFee: number = this.minFee, maxFee?: number): number {
     // Each operation adds to the base fee
     const operationCount = operations.length;
     const calculatedFee = baseFee * (operationCount + 1); // +1 for transaction envelope
 
     if (maxFee && calculatedFee > maxFee) {
-      this.logger.warn(
-        `Calculated fee ${calculatedFee} exceeds max fee ${maxFee}, using max fee`
-      );
+      this.logger.warn(`Calculated fee ${calculatedFee} exceeds max fee ${maxFee}, using max fee`);
       return maxFee;
     }
 
@@ -186,10 +180,7 @@ export class TransactionBuilderService {
   /**
    * Create a ManageData operation for data storage
    */
-  createManageDataOperation(
-    name: string,
-    value: string | null = null
-  ): Operation {
+  createManageDataOperation(name: string, value: string | null = null): Operation {
     return Operation.manageData({
       name,
       value,
@@ -199,10 +190,8 @@ export class TransactionBuilderService {
   /**
    * Create multiple operations in a transaction
    */
-  createBatchOperations(
-    operationBuilders: Array<() => Operation>
-  ): Operation[] {
-    return operationBuilders.map(builder => builder());
+  createBatchOperations(operationBuilders: Array<() => Operation>): Operation[] {
+    return operationBuilders.map((builder) => builder());
   }
 
   /**

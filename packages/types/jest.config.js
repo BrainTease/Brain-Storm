@@ -9,11 +9,7 @@ module.exports = {
   transform: {
     '^.+\\.ts$': ['ts-jest'],
   },
-  collectCoverageFrom: [
-    'src/**/*.ts',
-    '!src/**/*.test.ts',
-    '!src/**/*.d.ts',
-  ],
+  collectCoverageFrom: ['src/**/*.ts', '!src/**/*.test.ts', '!src/**/*.d.ts'],
   coverageThreshold: {
     global: {
       lines: 85,

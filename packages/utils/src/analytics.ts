@@ -82,9 +82,7 @@ export function scrubPII<T extends Record<string, unknown>>(payload: T): T {
   }
   for (const [key, value] of Object.entries(scrubbed)) {
     if (value && typeof value === 'object' && !Array.isArray(value)) {
-      (scrubbed as Record<string, unknown>)[key] = scrubPII(
-        value as Record<string, unknown>
-      );
+      (scrubbed as Record<string, unknown>)[key] = scrubPII(value as Record<string, unknown>);
     }
   }
   return scrubbed;

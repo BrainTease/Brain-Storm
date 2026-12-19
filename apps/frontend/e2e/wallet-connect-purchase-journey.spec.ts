@@ -71,50 +71,53 @@ const MOCK_ENROLLMENT = {
 
 /** Injects a fake JWT session so the app treats the user as logged in. */
 function seedAuthSession(page: Page): Promise<void> {
-  return page.addInitScript(({ user }) => {
-    const fakePayload = btoa(JSON.stringify({ sub: user.id, exp: 9_999_999_999 }));
-    const fakeToken = `header.${fakePayload}.signature`;
+  return page.addInitScript(
+    ({ user }) => {
+      const fakePayload = btoa(JSON.stringify({ sub: user.id, exp: 9_999_999_999 }));
+      const fakeToken = `header.${fakePayload}.signature`;
 
-    // Zustand auth-store shape
-    localStorage.setItem(
-      'auth',
-      JSON.stringify({
-        state: {
-          token: fakeToken,
-          user,
-          hasHydrated: true,
-        },
-        version: 0,
-      }),
-    );
+      // Zustand auth-store shape
+      localStorage.setItem(
+        'auth',
+        JSON.stringify({
+          state: {
+            token: fakeToken,
+            user,
+            hasHydrated: true,
+          },
+          version: 0,
+        })
+      );
 
-    // Cookie-based auth as fallback
-    document.cookie = `token=${fakeToken}; path=/`;
-  }, { user: MOCK_USER });
+      // Cookie-based auth as fallback
+      document.cookie = `token=${fakeToken}; path=/`;
+    },
+    { user: MOCK_USER }
+  );
 }
 
 /** Registers all API route intercepts used across the wallet-purchase journey. */
 async function setupApiRoutes(page: Page): Promise<void> {
   // Auth — profile
   await page.route('**/v1/auth/me', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(MOCK_USER) }),
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(MOCK_USER) })
   );
   await page.route('**/stellar-challenge', (route) =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({ challenge: 'mock-wallet-challenge', message: 'Link test wallet' }),
-    }),
+    })
   );
   await page.route('**/stellar-verify', (route) =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({ verified: true, publicKey: TEST_WALLET.publicKey }),
-    }),
+    })
   );
   await page.route('**/v1/users/**', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(MOCK_USER) }),
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(MOCK_USER) })
   );
 
   // Course catalogue
@@ -123,17 +126,25 @@ async function setupApiRoutes(page: Page): Promise<void> {
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({ data: MOCK_COURSES, total: 1, page: 1, limit: 20 }),
-    }),
+    })
   );
 
   // Single course detail
   await page.route('**/v1/courses/course-stellar-intro', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(MOCK_COURSES[0]) }),
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(MOCK_COURSES[0]),
+    })
   );
 
   // Token / wallet balance
   await page.route('**/v1/users/*/token-balance', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(MOCK_TOKEN_BALANCE) }),
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(MOCK_TOKEN_BALANCE),
+    })
   );
 
   // Stellar balance (Horizon proxy)
@@ -147,24 +158,32 @@ async function setupApiRoutes(page: Page): Promise<void> {
           { asset_type: 'credit_alphanum4', asset_code: 'BST', balance: '500.0000000' },
         ],
       }),
-    }),
+    })
   );
 
   // Order creation (happy-path)
   await page.route('**/v1/orders', (route) =>
-    route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify(MOCK_ORDER_SUCCESS) }),
+    route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify(MOCK_ORDER_SUCCESS),
+    })
   );
 
   // Enrollment confirmation
   await page.route('**/v1/enrollments', (route) =>
-    route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify(MOCK_ENROLLMENT) }),
+    route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify(MOCK_ENROLLMENT),
+    })
   );
   await page.route('**/courses/course-stellar-intro/enroll', (route) =>
     route.fulfill({
       status: 201,
       contentType: 'application/json',
       body: JSON.stringify(MOCK_ENROLLMENT),
-    }),
+    })
   );
 
   // Wallet connection endpoints (if the app calls the backend)
@@ -173,7 +192,7 @@ async function setupApiRoutes(page: Page): Promise<void> {
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({ stellarPublicKey: TEST_WALLET.publicKey }),
-    }),
+    })
   );
 }
 
@@ -196,7 +215,9 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
   // 1. Wallet connect UI smoke test
   // ═══════════════════════════════════════════════════════════════════════════
 
-  test('1 – wallet connect button is visible and responds to click on profile', async ({ page }) => {
+  test('1 – wallet connect button is visible and responds to click on profile', async ({
+    page,
+  }) => {
     await page.goto('/profile');
 
     const connectBtn = page.getByRole('button', { name: /connect wallet/i });
@@ -206,8 +227,9 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
     // After connecting with the mocked Freighter, the UI should update to
     // show the connected public key (truncated) or a "connected" label.
     await expect(
-      page
-        .getByText(new RegExp(`${TEST_WALLET.publicKey.slice(0, 4)}|connected wallet|disconnect`, 'i')),
+      page.getByText(
+        new RegExp(`${TEST_WALLET.publicKey.slice(0, 4)}|connected wallet|disconnect`, 'i')
+      )
     ).toBeVisible({ timeout: 8_000 });
   });
 
@@ -215,7 +237,9 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
   // 2. Full connect-wallet → browse → purchase happy path
   // ═══════════════════════════════════════════════════════════════════════════
 
-  test('2 – full journey: connect wallet → browse marketplace → purchase course → success', async ({ page }) => {
+  test('2 – full journey: connect wallet → browse marketplace → purchase course → success', async ({
+    page,
+  }) => {
     // ── Step 1: Connect wallet ─────────────────────────────────────────────
     await page.goto('/profile');
 
@@ -226,8 +250,10 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
     // Wallet connects; confirm connected state
     await expect(
       page
-        .getByText(new RegExp(`${TEST_WALLET.publicKey.slice(0, 4)}|connected wallet|disconnect wallet`, 'i'))
-        .or(page.getByRole('button', { name: /disconnect/i })),
+        .getByText(
+          new RegExp(`${TEST_WALLET.publicKey.slice(0, 4)}|connected wallet|disconnect wallet`, 'i')
+        )
+        .or(page.getByRole('button', { name: /disconnect/i }))
     ).toBeVisible({ timeout: 8_000 });
 
     // ── Step 2: Navigate to marketplace / course catalogue ─────────────────
@@ -262,14 +288,16 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
     const confirmBtn = page
       .getByRole('button', { name: /confirm|pay|approve|complete purchase|proceed/i })
       .first();
-    
+
     if (await confirmBtn.isVisible({ timeout: 5_000 }).catch(() => false)) {
       await confirmBtn.click();
     }
 
     // ── Step 7: Success state ───────────────────────────────────────────────
     await expect(
-      page.getByText(/success|enrolled|enrollment confirmed|purchase complete|you're enrolled|welcome/i),
+      page.getByText(
+        /success|enrolled|enrollment confirmed|purchase complete|you're enrolled|welcome/i
+      )
     ).toBeVisible({ timeout: 15_000 });
   });
 
@@ -277,7 +305,9 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
   // 3. Freighter not installed — install prompt
   // ═══════════════════════════════════════════════════════════════════════════
 
-  test('3 – shows Freighter install prompt when wallet extension is not available', async ({ page }) => {
+  test('3 – shows Freighter install prompt when wallet extension is not available', async ({
+    page,
+  }) => {
     // Override the wallet mock to simulate Freighter not installed
     await page.addInitScript(() => {
       (window as any).freighter = undefined;
@@ -291,7 +321,7 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
     await connectBtn.click();
 
     await expect(
-      page.getByText(/freighter not found|install freighter|wallet not found|get freighter/i),
+      page.getByText(/freighter not found|install freighter|wallet not found|get freighter/i)
     ).toBeVisible({ timeout: 8_000 });
   });
 
@@ -302,21 +332,29 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
   test('4 – insufficient BST balance prevents purchase completion', async ({ page }) => {
     // Override balance to return 0
     await page.route('**/v1/users/*/token-balance', (route) =>
-      route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ balance: '0' }) }),
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ balance: '0' }),
+      })
     );
     await page.route('**/v1/stellar/balance/**', (route) =>
       route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({ balances: [{ asset_type: 'native', balance: '0.0000000' }] }),
-      }),
+      })
     );
     await page.route('**/v1/orders', (route) =>
       route.fulfill({
         status: 422,
         contentType: 'application/json',
-        body: JSON.stringify({ statusCode: 422, message: 'Insufficient BST balance', error: 'Unprocessable Entity' }),
-      }),
+        body: JSON.stringify({
+          statusCode: 422,
+          message: 'Insufficient BST balance',
+          error: 'Unprocessable Entity',
+        }),
+      })
     );
 
     const courses = new CoursesPage(page);
@@ -328,18 +366,16 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
     if (await purchaseBtn.isVisible({ timeout: 5_000 }).catch(() => false)) {
       await purchaseBtn.click();
 
-      const confirmBtn = page
-        .getByRole('button', { name: /confirm|pay|approve|proceed/i })
-        .first();
+      const confirmBtn = page.getByRole('button', { name: /confirm|pay|approve|proceed/i }).first();
 
       if (await confirmBtn.isVisible({ timeout: 3_000 }).catch(() => false)) {
         await confirmBtn.click();
       }
     }
 
-    await expect(
-      page.getByText(/insufficient|not enough|balance|funds/i),
-    ).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(/insufficient|not enough|balance|funds/i)).toBeVisible({
+      timeout: 10_000,
+    });
   });
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -348,23 +384,26 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
 
   test('5 – shows error message when user rejects wallet signing', async ({ page }) => {
     // Override Freighter signTransaction to simulate user rejection
-    await page.addInitScript(({ pk }) => {
-      (window as any).freighter = {
-        isConnected: () => Promise.resolve(true),
-        getPublicKey: async () => pk,
-        getNetwork: async () => 'TESTNET',
-        getNetworkDetails: async () => ({
-          network: 'TESTNET',
-          networkPassphrase: 'Test SDF Network ; September 2015',
-        }),
-        signTransaction: async () => {
-          throw new Error('User declined transaction');
-        },
-        isAllowed: () => Promise.resolve(true),
-        setAllowed: () => Promise.resolve(),
-        getUserInfo: async () => ({ publicKey: pk }),
-      };
-    }, { pk: TEST_WALLET.publicKey });
+    await page.addInitScript(
+      ({ pk }) => {
+        (window as any).freighter = {
+          isConnected: () => Promise.resolve(true),
+          getPublicKey: async () => pk,
+          getNetwork: async () => 'TESTNET',
+          getNetworkDetails: async () => ({
+            network: 'TESTNET',
+            networkPassphrase: 'Test SDF Network ; September 2015',
+          }),
+          signTransaction: async () => {
+            throw new Error('User declined transaction');
+          },
+          isAllowed: () => Promise.resolve(true),
+          setAllowed: () => Promise.resolve(),
+          getUserInfo: async () => ({ publicKey: pk }),
+        };
+      },
+      { pk: TEST_WALLET.publicKey }
+    );
 
     const courses = new CoursesPage(page);
     await courses.goto();
@@ -375,18 +414,16 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
     if (await purchaseBtn.isVisible({ timeout: 5_000 }).catch(() => false)) {
       await purchaseBtn.click();
 
-      const confirmBtn = page
-        .getByRole('button', { name: /confirm|pay|approve|proceed/i })
-        .first();
+      const confirmBtn = page.getByRole('button', { name: /confirm|pay|approve|proceed/i }).first();
 
       if (await confirmBtn.isVisible({ timeout: 3_000 }).catch(() => false)) {
         await confirmBtn.click();
       }
 
       // Cancellation / rejection error should surface
-      await expect(
-        page.getByText(/declined|rejected|cancelled|failed|try again/i),
-      ).toBeVisible({ timeout: 10_000 });
+      await expect(page.getByText(/declined|rejected|cancelled|failed|try again/i)).toBeVisible({
+        timeout: 10_000,
+      });
     }
   });
 
@@ -400,7 +437,7 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
         status: 500,
         contentType: 'application/json',
         body: JSON.stringify({ statusCode: 500, message: 'Internal server error' }),
-      }),
+      })
     );
 
     const courses = new CoursesPage(page);
@@ -412,17 +449,15 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
     if (await purchaseBtn.isVisible({ timeout: 5_000 }).catch(() => false)) {
       await purchaseBtn.click();
 
-      const confirmBtn = page
-        .getByRole('button', { name: /confirm|pay|approve|proceed/i })
-        .first();
+      const confirmBtn = page.getByRole('button', { name: /confirm|pay|approve|proceed/i }).first();
 
       if (await confirmBtn.isVisible({ timeout: 3_000 }).catch(() => false)) {
         await confirmBtn.click();
       }
 
-      await expect(
-        page.getByText(/error|failed|try again|something went wrong/i),
-      ).toBeVisible({ timeout: 10_000 });
+      await expect(page.getByText(/error|failed|try again|something went wrong/i)).toBeVisible({
+        timeout: 10_000,
+      });
     }
   });
 
@@ -430,7 +465,9 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
   // 7. Dashboard shows connected wallet and BST balance post-purchase
   // ═══════════════════════════════════════════════════════════════════════════
 
-  test('7 – dashboard shows wallet public key and BST token balance after connecting', async ({ page }) => {
+  test('7 – dashboard shows wallet public key and BST token balance after connecting', async ({
+    page,
+  }) => {
     // Connect wallet on profile page first
     await page.goto('/profile');
     const connectBtn = page.getByRole('button', { name: /connect wallet/i });
@@ -446,12 +483,14 @@ test.describe('Wallet-connect → browse → purchase journey (#1020)', () => {
     await expect(page.locator('h1')).toBeVisible({ timeout: 10_000 });
 
     // BST balance section
-    await expect(
-      page.getByText(/bst|token balance|brain-storm token/i),
-    ).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(/bst|token balance|brain-storm token/i)).toBeVisible({
+      timeout: 10_000,
+    });
   });
 
-  test('connects a mocked Stellar wallet and enrolls in a priced course offline', async ({ page }) => {
+  test('connects a mocked Stellar wallet and enrolls in a priced course offline', async ({
+    page,
+  }) => {
     await page.goto('/profile');
     await page.getByRole('button', { name: /connect wallet/i }).click();
     await expect(page.getByText(TEST_WALLET.publicKey)).toBeVisible({ timeout: 8_000 });

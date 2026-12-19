@@ -21,7 +21,11 @@ export const TEST_CREDENTIAL_IDS = {
 } as const;
 
 export function createCredentialIssuanceFixture() {
-  const course = { id: TEST_CREDENTIAL_IDS.course, title: 'Stellar Basics', requiresKyc: false } as Course;
+  const course = {
+    id: TEST_CREDENTIAL_IDS.course,
+    title: 'Stellar Basics',
+    requiresKyc: false,
+  } as Course;
   const records = new Map<string, Credential>();
   const stellarService = createMockStellarService({
     txHash: TEST_CREDENTIAL_IDS.txHash,
@@ -29,10 +33,11 @@ export function createCredentialIssuanceFixture() {
   }).service as unknown as jest.Mocked<StellarService>;
 
   const credentialRepository = {
-    findOne: jest.fn(async ({ where }: { where: Partial<Credential> }) =>
-      [...records.values()].find((record) =>
-        Object.entries(where).every(([key, value]) => record[key as keyof Credential] === value)
-      ) ?? null
+    findOne: jest.fn(
+      async ({ where }: { where: Partial<Credential> }) =>
+        [...records.values()].find((record) =>
+          Object.entries(where).every(([key, value]) => record[key as keyof Credential] === value)
+        ) ?? null
     ),
     create: jest.fn((value: Partial<Credential>) => value as Credential),
     save: jest.fn(async (value: Credential) => {
@@ -54,10 +59,14 @@ export function createCredentialIssuanceFixture() {
     findById: async (id) => records.get(id) ?? null,
     save: async (value) => credentialRepository.save(value as Credential),
     remove: async (value) => value,
-    findByUser: async (userId) => [...records.values()].filter((record) => record.userId === userId),
+    findByUser: async (userId) =>
+      [...records.values()].filter((record) => record.userId === userId),
     findByUserAndCourse: async (userId, courseId) =>
-      [...records.values()].find((record) => record.userId === userId && record.courseId === courseId) ?? null,
-    findByTxHash: async (txHash) => [...records.values()].find((record) => record.txHash === txHash) ?? null,
+      [...records.values()].find(
+        (record) => record.userId === userId && record.courseId === courseId
+      ) ?? null,
+    findByTxHash: async (txHash) =>
+      [...records.values()].find((record) => record.txHash === txHash) ?? null,
     findByIdWithRelations: async (id) => records.get(id) ?? null,
     findByTxHashWithRelations: async (txHash) =>
       [...records.values()].find((record) => record.txHash === txHash) ?? null,
@@ -87,5 +96,13 @@ export function createCredentialIssuanceFixture() {
     cache
   );
 
-  return { cache, controller, credentialsRepository, publicController, records, service, stellarService };
+  return {
+    cache,
+    controller,
+    credentialsRepository,
+    publicController,
+    records,
+    service,
+    stellarService,
+  };
 }

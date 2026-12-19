@@ -347,7 +347,16 @@ jobs:
   quality-gates-summary:
     name: Quality Gates Summary
     runs-on: ubuntu-latest
-    needs: [eslint-frontend, eslint-backend, clippy-contracts, convention-checks, code-coverage, contracts-coverage, complexity-analysis]
+    needs:
+      [
+        eslint-frontend,
+        eslint-backend,
+        clippy-contracts,
+        convention-checks,
+        code-coverage,
+        contracts-coverage,
+        complexity-analysis,
+      ]
     if: always()
 
     steps:
