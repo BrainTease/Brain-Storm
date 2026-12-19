@@ -8,6 +8,8 @@ import fs from 'fs';
 import path from 'path';
 import { threadSchema } from '@/components/forum/CreateThreadModal';
 import { reviewSchema } from '@/components/reviews/ReviewForm';
+import { emailSchema, passwordSchema, tokenRestrictionsSchema } from '@/components/forms/validation';
+import { createFormResolver } from '@/components/forms/validation';
 
 describe('CreateThreadModal schema - Issue #1281', () => {
   const valid = { title: 'How do I stake?', content: 'Some details' };
@@ -67,6 +69,37 @@ describe('ReviewForm schema - Issue #1281', () => {
 
   it('rejects review text over 1000 characters', () => {
     expect(reviewSchema.safeParse({ ...valid, text: 'x'.repeat(1001) }).success).toBe(false);
+  });
+});
+
+describe('shared form validation schemas - Issue #1611', () => {
+  it('normalizes valid email addresses and rejects malformed addresses', () => {
+    expect(emailSchema.parse('  learner@example.com  ')).toBe('learner@example.com');
+    expect(emailSchema.safeParse('learner-at-example.com').success).toBe(false);
+  });
+
+  it('enforces password length without trimming meaningful characters', () => {
+    expect(passwordSchema.safeParse('short').success).toBe(false);
+    expect(passwordSchema.safeParse('long-enough').success).toBe(true);
+  });
+
+  it('trims tokens and rejects whitespace or oversized values', () => {
+    expect(tokenRestrictionsSchema.parse('  token-123  ')).toBe('token-123');
+    expect(tokenRestrictionsSchema.safeParse('two words').success).toBe(false);
+    expect(tokenRestrictionsSchema.safeParse('x'.repeat(257)).success).toBe(false);
+  });
+
+  it('adapts a shared schema to the react-hook-form resolver contract', async () => {
+    const resolver = createFormResolver(emailSchema);
+    const valid = await resolver({ email: 'learner@example.com' }, undefined, {
+      criteriaMode: 'firstError', fields: {}, shouldUseNativeValidation: false,
+    } as never);
+    const invalid = await resolver({ email: 'invalid' }, undefined, {
+      criteriaMode: 'firstError', fields: {}, shouldUseNativeValidation: false,
+    } as never);
+
+    expect(valid.errors).toEqual({});
+    expect(invalid.errors.email?.message).toBe('Enter a valid email address');
   });
 });
 
