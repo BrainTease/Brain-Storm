@@ -8,7 +8,7 @@
     "build": "tsc",
     "type-check": "tsc --noEmit",
     "test": "jest",
-    "test:coverage": "jest --coverage --coverageThreshold='{\"global\":{\"lines\":85}}'",
+    "test:coverage": "jest --coverage --coverageThreshold='{\"global\":{\"lines\":90}}'",
     "test:signing": "jest --testPathPattern=transaction-signing",
     "test:signing:coverage": "jest --testPathPattern=transaction-signing --coverage --collectCoverageFrom=src/transaction-signing.ts --coverageThreshold='{\"src/transaction-signing.ts\":{\"lines\":90,\"statements\":90,\"functions\":90,\"branches\":90}}'",
     "generate": "node ../../scripts/generate-sdk.js",

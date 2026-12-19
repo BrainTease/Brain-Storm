@@ -16,7 +16,7 @@ describe('SDK usage guide', () => {
   });
 
   it('explains thrown API errors and status handling', () => {
-    expect(readme).toMatch(/throws on any non-2xx response/);
+    expect(readme).toMatch(/\*\*throws\*\* on any non-2xx response/);
     expect(readme).toMatch(/statusCode === 404/);
   });
 });

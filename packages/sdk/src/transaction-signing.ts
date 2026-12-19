@@ -160,8 +160,10 @@ export async function signTransaction(
     });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
-    // Freighter surfaces user-cancel as an error with the word "rejected"
-    if (/reject|cancel|denied/i.test(message)) {
+    // Freighter surfaces user-cancel as an error with the word "rejected".
+    // Expired timebounds and wallet-reported malformed XDR are also terminal
+    // for this transaction, so they are reported as rejections too.
+    if (/reject|cancel|denied|timebounds? expired|tx_too_late|malformed xdr|invalid xdr/i.test(message)) {
       throw new WalletRejectionError(message);
     }
     throw err;
@@ -228,6 +230,9 @@ export async function signAndSubmitTransaction(
  * Only a subset of error codes is mapped; unknown codes pass through unchanged.
  */
 export function mapTransactionError(raw: unknown): string {
+  // A bare result code (e.g. `'tx_bad_auth'`) is mapped directly.
+  if (typeof raw === 'string' && raw.length > 0) return mapHorizonResultCode(raw);
+
   if (!raw || typeof raw !== 'object') return 'Unknown transaction error';
 
   const obj = raw as Record<string, unknown>;
