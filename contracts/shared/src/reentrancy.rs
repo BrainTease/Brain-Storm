@@ -160,6 +160,20 @@ mod tests {
     }
 
     #[test]
+    fn test_rejected_nested_guard_preserves_outer_lock_until_release() {
+        let env = Env::default();
+        let outer = ReentrancyGuard::new(&env);
+        let nested = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            let _inner = ReentrancyGuard::new(&env);
+        }));
+        assert!(nested.is_err());
+        assert!(outer.is_active());
+        assert!(is_locked(&env));
+        drop(outer);
+        assert!(!is_locked(&env));
+    }
+
+    #[test]
     fn test_guard_manual_release() {
         let env = Env::default();
         let guard = ReentrancyGuard::new(&env);

@@ -198,6 +198,19 @@ mod tests {
     }
 
     #[test]
+    #[should_panic(expected = "math: i128 addition overflow")]
+    fn test_reserve_addition_overflow_is_rejected() {
+        let (env, client, _) = setup();
+        let provider = generate_address(&env);
+        // The product is below i128::MAX, while the post-deposit reserve sum
+        // overflows once the initially deposited reserve is added.
+        let amount = i128::MAX / 2;
+        client.add_liquidity(&provider, &amount, &2, &0, &0);
+        let second = generate_address(&env);
+        client.add_liquidity(&second, &amount, &2, &0, &0);
+    }
+
+    #[test]
     fn test_remove_liquidity_is_proportional() {
         let (env, client, _) = setup();
         let provider = generate_address(&env);
@@ -226,6 +239,22 @@ mod tests {
         // start_index + limit would wrap u32; the view saturates instead.
         let history = client.get_swap_history(&u32::MAX, &10);
         assert_eq!(history.len(), 0);
+    }
+
+    #[test]
+    fn test_swap_history_pages_are_bounded_and_complete() {
+        let (env, client, _) = setup();
+        let provider = generate_address(&env);
+        client.add_liquidity(&provider, &100_000, &100_000, &0, &0);
+        let user = generate_address(&env);
+        for _ in 0..5 {
+            client.swap(&user, &symbol_short!("bst"), &1_000, &0);
+        }
+
+        assert_eq!(client.get_swap_history(&0, &2).len(), 2);
+        assert_eq!(client.get_swap_history(&2, &2).len(), 2);
+        assert_eq!(client.get_swap_history(&4, &u32::MAX).len(), 1);
+        assert_eq!(client.get_swap_history(&0, &u32::MAX).len(), 5);
     }
 
     // ── Mining rewards (#847) ───────────────────────────────────────────────

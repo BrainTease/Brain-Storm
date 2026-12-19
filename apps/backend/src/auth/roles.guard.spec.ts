@@ -27,6 +27,13 @@ describe('RolesGuard', () => {
     expect(guard.canActivate(context)).toBe(true);
   });
 
+  it('allows access when an empty role list is declared', () => {
+    jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue([]);
+    const context = createMockContext(undefined, jest.fn(), jest.fn());
+
+    expect(guard.canActivate(context)).toBe(true);
+  });
+
   it('should allow access when user has required role', () => {
     jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue(['admin']);
     const context = createMockContext({ role: 'admin' }, jest.fn(), jest.fn());
@@ -45,9 +52,26 @@ describe('RolesGuard', () => {
     expect(guard.canActivate(context)).toBe(false);
   });
 
+  it('denies access when the authenticated user has no role', () => {
+    jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue(['admin']);
+    const context = createMockContext({}, jest.fn(), jest.fn());
+
+    expect(guard.canActivate(context)).toBe(false);
+  });
+
   it('should allow access when user has one of multiple required roles', () => {
     jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue(['admin', 'instructor']);
     const context = createMockContext({ role: 'instructor' }, jest.fn(), jest.fn());
     expect(guard.canActivate(context)).toBe(true);
+  });
+
+  it('checks handler and class metadata together for an override', () => {
+    const handler = jest.fn();
+    const controller = jest.fn();
+    const getRoles = jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue(['instructor']);
+    const context = createMockContext({ role: 'instructor' }, handler, controller);
+
+    expect(guard.canActivate(context)).toBe(true);
+    expect(getRoles).toHaveBeenCalledWith('roles', [handler, controller]);
   });
 });

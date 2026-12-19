@@ -77,6 +77,27 @@ fn test_create_escrow_emits_event() {
     assert_eq!(topic, ESCROW_CREATED);
 }
 
+#[test]
+fn test_escrow_state_change_events_include_expected_payloads() {
+    let (env, client) = setup();
+    let payer = Address::generate(&env);
+    let agent = Address::generate(&env);
+    let id = client.create_escrow(&payer, &agent, &1_000).unwrap();
+    client.fund_escrow(&id, &payer, &1_000).unwrap();
+    client.release_escrow(&id, &agent).unwrap();
+
+    let events = env.events().all();
+    assert_eq!(events.len(), 3);
+    let expected = [ESCROW_CREATED, ESCROW_FUNDED, ESCROW_RELEASED];
+    for (index, expected_topic) in expected.iter().enumerate() {
+        let event = events.get(index as u32).unwrap();
+        assert_eq!(
+            soroban_sdk::Symbol::from_val(&env, &event.1.get(0).unwrap()),
+            *expected_topic
+        );
+    }
+}
+
 // ── fund_escrow ─────────────────────────────────────────────────────────────
 
 #[test]
@@ -210,6 +231,21 @@ fn test_release_escrow_emits_event() {
     let last = events.get(events.len() - 1).unwrap();
     let topic = soroban_sdk::Symbol::from_val(&env, &last.1.get(0).unwrap());
     assert_eq!(topic, ESCROW_RELEASED);
+}
+
+// Issue #1662: failed release attempts must not emit a release event.
+#[test]
+fn test_release_before_funding_does_not_emit_release_event() {
+    let (env, client) = setup();
+    let payer = Address::generate(&env);
+    let agent = Address::generate(&env);
+    let id = client.create_escrow(&payer, &agent, &700).unwrap();
+
+    let event_count = env.events().all().len();
+    let err = client.release_escrow(&id, &payer).unwrap_err();
+
+    assert_eq!(err, EscrowError::MilestoneNotApproved);
+    assert_eq!(env.events().all().len(), event_count);
 }
 
 // ── property / fuzz tests ───────────────────────────────────────────────────

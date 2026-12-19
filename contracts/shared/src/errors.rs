@@ -149,3 +149,59 @@ impl SharedError {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::SharedError;
+
+    #[test]
+    fn shared_error_codes_are_unique_and_stable() {
+        let errors = [
+            SharedError::Unauthorized,
+            SharedError::InvalidSignature,
+            SharedError::InsufficientRole,
+            SharedError::InvalidInput,
+            SharedError::InvalidAmount,
+            SharedError::InvalidAddress,
+            SharedError::InvalidDuration,
+            SharedError::InvalidState,
+            SharedError::InvalidAsset,
+            SharedError::NotFound,
+            SharedError::AlreadyExists,
+            SharedError::UnexpectedState,
+            SharedError::InsufficientBalance,
+            SharedError::InsufficientFunds,
+            SharedError::BalanceLimitExceeded,
+            SharedError::OperationFailed,
+            SharedError::Timeout,
+            SharedError::UnsupportedOperation,
+            SharedError::Paused,
+            SharedError::ArithmeticOverflow,
+            SharedError::AccessDenied,
+            SharedError::Locked,
+            SharedError::Frozen,
+            SharedError::InternalError,
+            SharedError::NotInitialized,
+            SharedError::AlreadyInitialized,
+        ];
+        let codes: std::vec::Vec<_> = errors.iter().map(SharedError::code).collect();
+        for (index, code) in codes.iter().enumerate() {
+            assert!(!codes[..index].contains(code), "duplicate error code: {code}");
+            assert!(!code.is_empty());
+        }
+        assert_eq!(SharedError::Unauthorized.code(), "UNAUTHORIZED");
+        assert_eq!(SharedError::AlreadyInitialized.code(), "ALREADY_INITIALIZED");
+    }
+
+    #[test]
+    fn shared_error_categories_are_exclusive_to_their_domain() {
+        assert!(SharedError::InvalidInput.is_validation_error());
+        assert!(!SharedError::InvalidInput.is_existence_error());
+        assert!(SharedError::NotFound.is_existence_error());
+        assert!(!SharedError::NotFound.is_balance_error());
+        assert!(SharedError::InsufficientFunds.is_balance_error());
+        assert!(!SharedError::InsufficientFunds.is_system_error());
+        assert!(SharedError::InternalError.is_system_error());
+        assert!(!SharedError::InternalError.is_validation_error());
+    }
+}

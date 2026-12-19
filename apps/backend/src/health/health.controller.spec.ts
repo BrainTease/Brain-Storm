@@ -1,3 +1,6 @@
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import { ConfigService } from '@nestjs/config';
+import { HealthCheckService, TypeOrmHealthIndicator, MemoryHealthIndicator, HttpHealthIndicator } from '@nestjs/terminus';
 /**
  * Unit tests for HealthController — issue #995
  *
@@ -10,12 +13,9 @@
  * Redis, or HTTP connections are required.
  */
 import { Test, TestingModule } from '@nestjs/testing';
-import { HealthController } from './health.controller';
-import { HealthCheckService, TypeOrmHealthIndicator, MemoryHealthIndicator, HttpHealthIndicator } from '@nestjs/terminus';
-import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { WINSTON_MODULE_PROVIDER } from 'nest-winston';
-import { ConfigService } from '@nestjs/config';
 
+import { HealthController } from './health.controller';
 // ── Shared mock builders ──────────────────────────────────────────────────────
 
 function mockLogger() {
@@ -277,6 +277,16 @@ describe('HealthController', () => {
   });
 
   // ── /health (full check) ───────────────────────────────────────────────────
+  describe('metrics endpoint registration', () => {
+    it('registers Prometheus metrics independently of the health routes', () => {
+      const { MetricsModule } = require('../metrics/metrics.module');
+      const source = require('fs').readFileSync(require('path').join(__dirname, '../metrics/metrics.module.ts'), 'utf8');
+
+      expect(MetricsModule).toBeDefined();
+      expect(source).toMatch(/path:\s*['"]\/metrics['"]/);
+    });
+  });
+
 
   describe('check() — full health check', () => {
     it('returns status ok when all dependencies are healthy', async () => {

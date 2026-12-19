@@ -45,6 +45,18 @@ fn test_non_admin_cannot_assign_role() {
     client.assign_role(&rando, &target, &Role::Instructor);
 }
 
+#[test]
+#[should_panic(expected = "Unauthorized: admin required")]
+fn test_admin_operation_rejects_authorized_non_admin() {
+    let (env, admin, client) = setup();
+    let non_admin = generate_address(&env);
+    let target = generate_address(&env);
+    client.assign_role(&admin, &target, &Role::Student);
+    // Auth is mocked for both addresses; rejection must come from the stored
+    // authority check, not merely from a missing authorization proof.
+    client.assign_role(&non_admin, &target, &Role::Instructor);
+}
+
 // ── has_permission — Admin ────────────────────────────────────────────────────
 
 #[test]
