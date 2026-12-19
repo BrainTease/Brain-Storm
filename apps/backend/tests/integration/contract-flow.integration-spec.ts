@@ -17,10 +17,16 @@
  *   npx jest --config jest-integration.config.js contract-flow
  */
 
+import { randomBytes } from 'crypto';
 import { Test, TestingModule } from '@nestjs/testing';
+import { Keypair } from '@stellar/stellar-sdk';
 import { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as request from 'supertest';
+
+// Generated per run so no secret literal is committed (#1705).
+const TEST_STELLAR_SECRET = Keypair.random().secret();
+const TEST_JWT_SECRET = randomBytes(32).toString('hex');
 
 // ─── Mock the SorobanRpcClientService before AppModule loads ─────────────────
 
@@ -111,7 +117,7 @@ describe('Backend-to-contract integration flows (#1019)', () => {
         get: jest.fn().mockImplementation((key: string) => {
           const config: Record<string, string> = {
             'stellar.network': 'testnet',
-            'stellar.secretKey': 'SBZVVF23OMMMKCTC2KEZQMKHQCVHCYABKUUZMXUAXW3WKWJPCHFKVIQQ',
+            'stellar.secretKey': TEST_STELLAR_SECRET,
             'stellar.contractId': 'CCONTRACTID00000000000000000000000000000000000000000000001',
             'stellar.analyticsContractId':
               'CANALYTICSCONTRACTID0000000000000000000000000000000000000001',
@@ -123,8 +129,8 @@ describe('Backend-to-contract integration flows (#1019)', () => {
             'database.name': process.env.DATABASE_NAME ?? 'brain-storm-test',
             'database.username': process.env.DATABASE_USERNAME ?? 'postgres',
             'database.password': process.env.DATABASE_PASSWORD ?? 'postgres',
-            JWT_SECRET: 'test-integration-jwt-secret',
-            'jwt.secret': 'test-integration-jwt-secret',
+            JWT_SECRET: TEST_JWT_SECRET,
+            'jwt.secret': TEST_JWT_SECRET,
             'jwt.expiresIn': '1h',
           };
           return config[key] ?? null;

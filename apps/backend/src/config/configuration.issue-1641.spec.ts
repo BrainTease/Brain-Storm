@@ -1,5 +1,9 @@
+import { randomBytes } from 'crypto';
 import configuration from './configuration';
 import { validationSchema } from './validation.schema';
+
+// Generated per run so no JWT secret literal is committed (#1705).
+const TEST_JWT_SECRET = randomBytes(32).toString('hex');
 
 describe('typed configuration validation (#1641)', () => {
   it('maps validated environment values into typed nested configuration', () => {

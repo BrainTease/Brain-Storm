@@ -53,7 +53,7 @@ github_repo = "Brain-Storm"
 
 # ─── Secrets (use environment variables or a .tfvars file NOT committed to git)
 # TF_VAR_db_password, TF_VAR_jwt_secret, TF_VAR_stellar_secret_key
-jwt_secret         = "CHANGE_ME_generate_with_openssl_rand_hex_64"
+jwt_secret         = "<generate with: openssl rand -hex 64>"
 stellar_secret_key = "CHANGE_ME_your_stellar_secret_key"
 
 # ─── Observability ────────────────────────────────────────────────────────────

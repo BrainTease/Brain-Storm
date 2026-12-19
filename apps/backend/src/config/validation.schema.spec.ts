@@ -1,3 +1,4 @@
+import { randomBytes } from 'crypto';
 /**
  * Unit tests for src/config/validation.schema.ts
  *
@@ -9,6 +10,9 @@
 
 import { validationSchema } from './validation.schema';
 
+// Generated per run so no JWT secret literal is committed (#1705).
+const TEST_JWT_SECRET = randomBytes(32).toString('hex');
+
 /**
  * Minimal set of required environment variables needed to pass schema validation.
  */
@@ -17,7 +21,7 @@ const REQUIRED_ENV: Record<string, string> = {
   DATABASE_USER: 'test_user',
   DATABASE_PASSWORD: 'test_pass',
   DATABASE_NAME: 'test_db',
-  JWT_SECRET: 'a-secret-longer-than-sixteen-chars',
+  JWT_SECRET: TEST_JWT_SECRET,
   REDIS_URL: 'redis://localhost:6379',
   STELLAR_SECRET_KEY: 'SXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
   EMAIL_HOST: 'smtp.example.com',

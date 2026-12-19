@@ -6,7 +6,9 @@
  * listed in `apps/frontend/src/config/public-env.json` so the host app inlines
  * them for this package too.
  */
-export type StellarNetworkName = 'testnet' | 'mainnet';
+import type { StellarNetworkName } from '@brain-storm/types';
+
+export type { StellarNetworkName };
 
 const VALID_NETWORKS: readonly StellarNetworkName[] = ['testnet', 'mainnet'];
 
