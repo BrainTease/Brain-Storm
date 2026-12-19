@@ -57,11 +57,11 @@ describe('globals.css - CSS cleanup', () => {
 
   it('keeps global CSS color declarations on custom properties or explicit accessibility colors', () => {
     const colorDeclarations = cssContent.match(/(?:^|[;{])\s*(?:color|background(?:-color)?|border(?:-[a-z]+)?-color)\s*:\s*([^;}]+)/g) ?? [];
-    const un-tokenized = colorDeclarations.filter((declaration) => {
+    const untokenized = colorDeclarations.filter((declaration) => {
       const value = declaration.split(':').slice(1).join(':').trim();
       return !value.includes('var(--') && !/^#(?:1d4ed8|ffffff|2563eb)$/i.test(value);
     });
 
-    expect(un-tokenized).toEqual([]);
+    expect(untokenized).toEqual([]);
   });
 });
