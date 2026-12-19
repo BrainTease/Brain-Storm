@@ -60,19 +60,20 @@ describe('TransactionModal', () => {
   });
 });
 
-
 describe('TransactionModal timeout handling - issue #1621', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockImplementation((url: string) =>
-        Promise.resolve(
-          url.endsWith('/transactions')
-            ? { ok: true, json: async () => ({ hash: 'tx-hash' }) }
-            : { ok: false, json: async () => ({}) }
+      vi
+        .fn()
+        .mockImplementation((url: string) =>
+          Promise.resolve(
+            url.endsWith('/transactions')
+              ? { ok: true, json: async () => ({ hash: 'tx-hash' }) }
+              : { ok: false, json: async () => ({}) }
+          )
         )
-      )
     );
   });
 
@@ -97,7 +98,9 @@ describe('TransactionModal timeout handling - issue #1621', () => {
     }
 
     await waitFor(() => {
-      expect(screen.getByText('Confirmation timeout. Check explorer for status.')).toBeInTheDocument();
+      expect(
+        screen.getByText('Confirmation timeout. Check explorer for status.')
+      ).toBeInTheDocument();
     });
     expect(screen.getByText('Failed')).toBeInTheDocument();
     expect(toast.error).toHaveBeenCalledWith('Confirmation timeout. Check explorer for status.');

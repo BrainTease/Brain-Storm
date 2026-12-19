@@ -56,7 +56,7 @@ export class StellarIndexerService implements OnModuleInit, OnModuleDestroy {
     private sdk: StellarSdkService = new StellarSdkService()
   ) {
     this.sorobanServer = this.sdk.createSorobanServer(
-      this.configService.get<string>('stellar.sorobanRpcUrl') ?? '',
+      this.configService.get<string>('stellar.sorobanRpcUrl') ?? ''
     );
     this.analyticsContractId = this.configService.get<string>('stellar.analyticsContractId') ?? '';
     this.tokenContractId = this.configService.get<string>('stellar.tokenContractId') ?? '';
@@ -123,10 +123,7 @@ export class StellarIndexerService implements OnModuleInit, OnModuleDestroy {
         limit: MAX_EVENTS_PER_POLL,
       } as any);
 
-      const eventList: rpc.Api.EventResponse[] = (events ?? []).slice(
-        0,
-        MAX_EVENTS_PER_POLL
-      );
+      const eventList: rpc.Api.EventResponse[] = (events ?? []).slice(0, MAX_EVENTS_PER_POLL);
 
       // ── Batched processing ───────────────────────────────────────────────
       for (let i = 0; i < eventList.length; i += BATCH_CONCURRENCY) {

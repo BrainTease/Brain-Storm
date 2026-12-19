@@ -5,6 +5,7 @@ This repository enforces a conservative dependency policy for security-sensitive
 ## Scope
 
 This policy applies to:
+
 - runtime libraries with security and wallet/chain implications
 - build and lint tooling used by CI and local validation
 - transitive dependencies that are known to cause version skew or peer conflicts
@@ -34,6 +35,7 @@ The following direct dependencies are expected to remain explicit in the relevan
 ## Review expectations
 
 Before merging dependency updates:
+
 - inspect the dependency diff for peer or transitive changes,
 - verify the relevant lint/test commands still pass,
 - confirm no broad auto-fix churn is introduced,

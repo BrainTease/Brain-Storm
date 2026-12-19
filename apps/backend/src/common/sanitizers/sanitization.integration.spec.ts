@@ -15,20 +15,52 @@ describe('Sanitization integration — #1036', () => {
 
   const xssPayloads = [
     { label: 'basic script tag', input: '<script>alert("xss")</script>', expected: '' },
-    { label: 'nested script tag', input: '<scr<script>ipt>alert(1)</scr</script>ipt>', expected: 'ipt&gt;alert(1)ipt&gt;' },
-    { label: 'script with src', input: '<script src="https://evil.com/payload.js"></script>', expected: '' },
-    { label: 'event handler on div', input: '<div onmouseover="alert(1)">hover me</div>', expected: 'hover me' },
+    {
+      label: 'nested script tag',
+      input: '<scr<script>ipt>alert(1)</scr</script>ipt>',
+      expected: 'ipt&gt;alert(1)ipt&gt;',
+    },
+    {
+      label: 'script with src',
+      input: '<script src="https://evil.com/payload.js"></script>',
+      expected: '',
+    },
+    {
+      label: 'event handler on div',
+      input: '<div onmouseover="alert(1)">hover me</div>',
+      expected: 'hover me',
+    },
     { label: 'img onerror', input: '<img src=x onerror="alert(1)"/>', expected: '' },
     { label: 'svg onload', input: '<svg onload="alert(1)"/>', expected: '' },
-    { label: 'javascript URL', input: '<a href="javascript:alert(1)">click</a>', expected: 'click' },
-    { label: 'data URI script', input: '<a href="data:text/html,<script>alert(1)</script>">link</a>', expected: 'link' },
+    {
+      label: 'javascript URL',
+      input: '<a href="javascript:alert(1)">click</a>',
+      expected: 'click',
+    },
+    {
+      label: 'data URI script',
+      input: '<a href="data:text/html,<script>alert(1)</script>">link</a>',
+      expected: 'link',
+    },
     { label: 'iframe injection', input: '<iframe src="https://evil.com"></iframe>', expected: '' },
     { label: 'body onload', input: '<body onload="alert(1)">', expected: '' },
     { label: 'input onfocus', input: '<input onfocus="alert(1)" autofocus>', expected: '' },
-    { label: 'details ontoggle', input: '<details ontoggle="alert(1)"><summary>click</summary></details>', expected: 'click' },
-    { label: 'expression in style', input: '<div style="background:expression(alert(1))">test</div>', expected: 'test' },
+    {
+      label: 'details ontoggle',
+      input: '<details ontoggle="alert(1)"><summary>click</summary></details>',
+      expected: 'click',
+    },
+    {
+      label: 'expression in style',
+      input: '<div style="background:expression(alert(1))">test</div>',
+      expected: 'test',
+    },
     { label: 'malformed markup', input: '<div<div>nested</div', expected: 'nested' },
-    { label: 'encoded script', input: '&lt;script&gt;alert(1)&lt;/script&gt;', expected: '&lt;script&gt;alert(1)&lt;/script&gt;' },
+    {
+      label: 'encoded script',
+      input: '&lt;script&gt;alert(1)&lt;/script&gt;',
+      expected: '&lt;script&gt;alert(1)&lt;/script&gt;',
+    },
   ];
 
   // ── Grant fields ─────────────────────────────────────────────────────────
@@ -180,7 +212,8 @@ describe('Sanitization integration — #1036', () => {
     });
 
     it('handles mixed legitimate and malicious content', () => {
-      const input = 'Hello world <script>alert(1)</script> this is safe content <img onerror="alert(2)"> end';
+      const input =
+        'Hello world <script>alert(1)</script> this is safe content <img onerror="alert(2)"> end';
       expect(sanitizer.sanitize(input)).toBe('Hello world  this is safe content  end');
     });
   });

@@ -1,9 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import {
-  CredentialsService,
-  Credential,
-  EncryptionService,
-} from '../services/CredentialsService';
+import { CredentialsService, Credential, EncryptionService } from '../services/CredentialsService';
 
 describe('CredentialsService', () => {
   let credentialsService: CredentialsService;
@@ -38,12 +34,7 @@ describe('CredentialsService', () => {
     });
 
     it('should encrypt the secret when creating credential', () => {
-      credentialsService.createCredential(
-        'user-1',
-        'Test API Key',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Test API Key', 'api_key', 'secret123456');
 
       expect(mockEncryptionService.encrypt).toHaveBeenCalledWith('secret123456');
     });
@@ -88,12 +79,7 @@ describe('CredentialsService', () => {
     });
 
     it('should fail if name is missing', () => {
-      const result = credentialsService.createCredential(
-        'user-1',
-        '',
-        'api_key',
-        'secret123456'
-      );
+      const result = credentialsService.createCredential('user-1', '', 'api_key', 'secret123456');
 
       expect(result.success).toBe(false);
       expect(result.error).toContain('User ID');
@@ -112,12 +98,7 @@ describe('CredentialsService', () => {
     });
 
     it('should fail if secret is missing', () => {
-      const result = credentialsService.createCredential(
-        'user-1',
-        'Test API Key',
-        'api_key',
-        ''
-      );
+      const result = credentialsService.createCredential('user-1', 'Test API Key', 'api_key', '');
 
       expect(result.success).toBe(false);
       expect(result.error).toContain('User ID');
@@ -161,12 +142,7 @@ describe('CredentialsService', () => {
     });
 
     it('should fail if duplicate name exists for same user', () => {
-      credentialsService.createCredential(
-        'user-1',
-        'Test API Key',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Test API Key', 'api_key', 'secret123456');
 
       const result = credentialsService.createCredential(
         'user-1',
@@ -180,12 +156,7 @@ describe('CredentialsService', () => {
     });
 
     it('should allow same name for different users', () => {
-      credentialsService.createCredential(
-        'user-1',
-        'Test API Key',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Test API Key', 'api_key', 'secret123456');
 
       const result = credentialsService.createCredential(
         'user-2',
@@ -221,18 +192,11 @@ describe('CredentialsService', () => {
 
   describe('getCredential', () => {
     beforeEach(() => {
-      credentialsService.createCredential(
-        'user-1',
-        'Test API Key',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Test API Key', 'api_key', 'secret123456');
     });
 
     it('should retrieve credential by ID without decrypting secret', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
 
       const result = credentialsService.getCredential(credentialId, false);
@@ -243,9 +207,7 @@ describe('CredentialsService', () => {
     });
 
     it('should retrieve and decrypt credential secret when requested', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
 
       const result = credentialsService.getCredential(credentialId, true);
@@ -279,12 +241,8 @@ describe('CredentialsService', () => {
         expiredDate
       );
 
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const expiredId = credentials.find(
-        (c: any) => c.name === 'Expired Key'
-      )?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const expiredId = credentials.find((c: any) => c.name === 'Expired Key')?.id;
 
       const result = credentialsService.getCredential(expiredId, false);
 
@@ -295,18 +253,8 @@ describe('CredentialsService', () => {
 
   describe('getUserCredentials', () => {
     it('should retrieve all credentials for a user', () => {
-      credentialsService.createCredential(
-        'user-1',
-        'API Key 1',
-        'api_key',
-        'secret123456'
-      );
-      credentialsService.createCredential(
-        'user-1',
-        'Token 1',
-        'token',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'API Key 1', 'api_key', 'secret123456');
+      credentialsService.createCredential('user-1', 'Token 1', 'token', 'secret123456');
 
       const result = credentialsService.getUserCredentials('user-1');
 
@@ -321,18 +269,11 @@ describe('CredentialsService', () => {
 
       expect(result.success).toBe(true);
       expect(result.credentials?.length).toBeGreaterThan(0);
-      expect(
-        result.credentials?.some((c) => c.name === 'Production API Key')
-      ).toBe(true);
+      expect(result.credentials?.some((c) => c.name === 'Production API Key')).toBe(true);
     });
 
     it('should not include secrets in list responses', () => {
-      credentialsService.createCredential(
-        'user-1',
-        'API Key 1',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'API Key 1', 'api_key', 'secret123456');
 
       const result = credentialsService.getUserCredentials('user-1');
 
@@ -349,19 +290,14 @@ describe('CredentialsService', () => {
         'secret123456'
       );
 
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Test Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Test Key')?.id;
 
       credentialsService.revokeCredential(credentialId);
 
       const result = credentialsService.getUserCredentials('user-1', false);
 
-      expect(
-        result.credentials?.some((c) => c.name === 'Test Key')
-      ).toBe(false);
+      expect(result.credentials?.some((c) => c.name === 'Test Key')).toBe(false);
     });
 
     it('should include inactive credentials when requested', () => {
@@ -372,11 +308,8 @@ describe('CredentialsService', () => {
         'secret123456'
       );
 
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Test Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Test Key')?.id;
 
       credentialsService.revokeCredential(credentialId);
 
@@ -386,19 +319,12 @@ describe('CredentialsService', () => {
     });
 
     it('should not retrieve credentials for other users', () => {
-      credentialsService.createCredential(
-        'user-1',
-        'API Key 1',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'API Key 1', 'api_key', 'secret123456');
 
       const result = credentialsService.getUserCredentials('user-2');
 
       expect(result.success).toBe(true);
-      expect(
-        result.credentials?.some((c) => c.name === 'API Key 1')
-      ).toBe(false);
+      expect(result.credentials?.some((c) => c.name === 'API Key 1')).toBe(false);
     });
 
     it('should fail if user ID is missing', () => {
@@ -411,49 +337,31 @@ describe('CredentialsService', () => {
 
   describe('updateCredential', () => {
     beforeEach(() => {
-      credentialsService.createCredential(
-        'user-1',
-        'Test API Key',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Test API Key', 'api_key', 'secret123456');
     });
 
     it('should update credential name', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
 
-      const result = credentialsService.updateCredential(
-        credentialId,
-        'Updated Name'
-      );
+      const result = credentialsService.updateCredential(credentialId, 'Updated Name');
 
       expect(result.success).toBe(true);
       expect(result.credential?.name).toBe('Updated Name');
     });
 
     it('should update credential active status', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
 
-      const result = credentialsService.updateCredential(
-        credentialId,
-        undefined,
-        false
-      );
+      const result = credentialsService.updateCredential(credentialId, undefined, false);
 
       expect(result.success).toBe(true);
       expect(result.credential?.isActive).toBe(false);
     });
 
     it('should update credential expiration date', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
       const newExpiry = new Date('2025-12-31');
 
@@ -469,9 +377,7 @@ describe('CredentialsService', () => {
     });
 
     it('should update multiple fields at once', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
       const newExpiry = new Date('2025-12-31');
 
@@ -496,78 +402,50 @@ describe('CredentialsService', () => {
     });
 
     it('should fail if credential not found', () => {
-      const result = credentialsService.updateCredential(
-        'non-existent',
-        'New Name'
-      );
+      const result = credentialsService.updateCredential('non-existent', 'New Name');
 
       expect(result.success).toBe(false);
       expect(result.error).toContain('not found');
     });
 
     it('should fail if name is too short', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
 
-      const result = credentialsService.updateCredential(
-        credentialId,
-        ''
-      );
+      const result = credentialsService.updateCredential(credentialId, '');
 
       expect(result.success).toBe(false);
       expect(result.error).toContain('between 1 and 100 characters');
     });
 
     it('should fail if name is too long', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
       const longName = 'a'.repeat(101);
 
-      const result = credentialsService.updateCredential(
-        credentialId,
-        longName
-      );
+      const result = credentialsService.updateCredential(credentialId, longName);
 
       expect(result.success).toBe(false);
       expect(result.error).toContain('between 1 and 100 characters');
     });
 
     it('should fail if updating to duplicate name', () => {
-      credentialsService.createCredential(
-        'user-1',
-        'Another Key',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Another Key', 'api_key', 'secret123456');
 
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
 
-      const result = credentialsService.updateCredential(
-        credentialId,
-        'Another Key'
-      );
+      const result = credentialsService.updateCredential(credentialId, 'Another Key');
 
       expect(result.success).toBe(false);
       expect(result.error).toContain('already exists');
     });
 
     it('should not mask secret in update response', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
 
-      const result = credentialsService.updateCredential(
-        credentialId,
-        'Updated Name'
-      );
+      const result = credentialsService.updateCredential(credentialId, 'Updated Name');
 
       expect(result.credential?.secret).toBe('***');
     });
@@ -575,20 +453,12 @@ describe('CredentialsService', () => {
 
   describe('deleteCredential', () => {
     beforeEach(() => {
-      credentialsService.createCredential(
-        'user-1',
-        'Test API Key',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Test API Key', 'api_key', 'secret123456');
     });
 
     it('should delete credential successfully', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
       const deleteResult = credentialsService.deleteCredential(credentialId);
 
@@ -613,11 +483,8 @@ describe('CredentialsService', () => {
     });
 
     it('should return credential data before deletion', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
       const result = credentialsService.deleteCredential(credentialId);
 
@@ -628,18 +495,11 @@ describe('CredentialsService', () => {
 
   describe('revokeCredential', () => {
     beforeEach(() => {
-      credentialsService.createCredential(
-        'user-1',
-        'Test API Key',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Test API Key', 'api_key', 'secret123456');
     });
 
     it('should revoke credential successfully', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
 
       const result = credentialsService.revokeCredential(credentialId);
@@ -663,9 +523,8 @@ describe('CredentialsService', () => {
     });
 
     it('should fail if credential already revoked', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1', true) as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1', true) as any)
+        .credentials;
       const credentialId = credentials[0].id;
 
       credentialsService.revokeCredential(credentialId);
@@ -676,82 +535,52 @@ describe('CredentialsService', () => {
     });
 
     it('should not include revoked credentials in active list', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
       const credentialId = credentials[0].id;
 
       credentialsService.revokeCredential(credentialId);
       const result = credentialsService.getUserCredentials('user-1', false);
 
-      expect(
-        result.credentials?.some((c) => c.name === 'Test API Key')
-      ).toBe(false);
+      expect(result.credentials?.some((c) => c.name === 'Test API Key')).toBe(false);
     });
   });
 
   describe('verifyCredential', () => {
     beforeEach(() => {
-      credentialsService.createCredential(
-        'user-1',
-        'Test API Key',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Test API Key', 'api_key', 'secret123456');
     });
 
     it('should verify correct credential secret', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
-      const isValid = credentialsService.verifyCredential(
-        credentialId,
-        'secret123456'
-      );
+      const isValid = credentialsService.verifyCredential(credentialId, 'secret123456');
 
       expect(isValid).toBe(true);
     });
 
     it('should fail with incorrect secret', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
-      const isValid = credentialsService.verifyCredential(
-        credentialId,
-        'wrong_secret'
-      );
+      const isValid = credentialsService.verifyCredential(credentialId, 'wrong_secret');
 
       expect(isValid).toBe(false);
     });
 
     it('should fail if credential not found', () => {
-      const isValid = credentialsService.verifyCredential(
-        'non-existent',
-        'secret123456'
-      );
+      const isValid = credentialsService.verifyCredential('non-existent', 'secret123456');
 
       expect(isValid).toBe(false);
     });
 
     it('should fail if credential is revoked', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
       credentialsService.revokeCredential(credentialId);
 
-      const isValid = credentialsService.verifyCredential(
-        credentialId,
-        'secret123456'
-      );
+      const isValid = credentialsService.verifyCredential(credentialId, 'secret123456');
 
       expect(isValid).toBe(false);
     });
@@ -766,35 +595,24 @@ describe('CredentialsService', () => {
         expiredDate
       );
 
-      const credentials = (
-        credentialsService.getUserCredentials('user-1', true) as any
-      ).credentials;
-      const expiredId = credentials.find((c: any) => c.name === 'Expired Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1', true) as any)
+        .credentials;
+      const expiredId = credentials.find((c: any) => c.name === 'Expired Key')?.id;
 
-      const isValid = credentialsService.verifyCredential(
-        expiredId,
-        'secret123456'
-      );
+      const isValid = credentialsService.verifyCredential(expiredId, 'secret123456');
 
       expect(isValid).toBe(false);
     });
 
     it('should handle decryption errors gracefully', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
       (mockEncryptionService.decrypt as any).mockImplementationOnce(() => {
         throw new Error('Decryption failed');
       });
 
-      const isValid = credentialsService.verifyCredential(
-        credentialId,
-        'secret123456'
-      );
+      const isValid = credentialsService.verifyCredential(credentialId, 'secret123456');
 
       expect(isValid).toBe(false);
     });
@@ -802,18 +620,10 @@ describe('CredentialsService', () => {
 
   describe('isExpired', () => {
     it('should return false for non-expiring credentials', () => {
-      credentialsService.createCredential(
-        'user-1',
-        'Test API Key',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Test API Key', 'api_key', 'secret123456');
 
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
       const isExpired = credentialsService.isExpired(credentialId);
 
@@ -830,11 +640,8 @@ describe('CredentialsService', () => {
         futureDate
       );
 
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Future Expiry')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Future Expiry')?.id;
 
       const isExpired = credentialsService.isExpired(credentialId);
 
@@ -851,11 +658,9 @@ describe('CredentialsService', () => {
         pastDate
       );
 
-      const credentials = (
-        credentialsService.getUserCredentials('user-1', true) as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Past Expiry')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1', true) as any)
+        .credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Past Expiry')?.id;
 
       const isExpired = credentialsService.isExpired(credentialId);
 
@@ -871,9 +676,7 @@ describe('CredentialsService', () => {
 
   describe('getExpiringCredentials', () => {
     it('should return credentials expiring within threshold', () => {
-      const withinThreshold = new Date(
-        Date.now() + 20 * 24 * 60 * 60 * 1000
-      );
+      const withinThreshold = new Date(Date.now() + 20 * 24 * 60 * 60 * 1000);
       credentialsService.createCredential(
         'user-1',
         'Expiring Soon',
@@ -882,19 +685,14 @@ describe('CredentialsService', () => {
         withinThreshold
       );
 
-      const result = credentialsService.getExpiringCredentials(
-        'user-1',
-        30
-      );
+      const result = credentialsService.getExpiringCredentials('user-1', 30);
 
       expect(result.length).toBeGreaterThan(0);
       expect(result.some((c) => c.name === 'Expiring Soon')).toBe(true);
     });
 
     it('should not return credentials expiring beyond threshold', () => {
-      const beyondThreshold = new Date(
-        Date.now() + 60 * 24 * 60 * 60 * 1000
-      );
+      const beyondThreshold = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000);
       credentialsService.createCredential(
         'user-1',
         'Far Future',
@@ -903,10 +701,7 @@ describe('CredentialsService', () => {
         beyondThreshold
       );
 
-      const result = credentialsService.getExpiringCredentials(
-        'user-1',
-        30
-      );
+      const result = credentialsService.getExpiringCredentials('user-1', 30);
 
       expect(result.some((c) => c.name === 'Far Future')).toBe(false);
     });
@@ -921,18 +716,13 @@ describe('CredentialsService', () => {
         pastDate
       );
 
-      const result = credentialsService.getExpiringCredentials(
-        'user-1',
-        30
-      );
+      const result = credentialsService.getExpiringCredentials('user-1', 30);
 
       expect(result.some((c) => c.name === 'Already Expired')).toBe(false);
     });
 
     it('should return only active credentials', () => {
-      const withinThreshold = new Date(
-        Date.now() + 20 * 24 * 60 * 60 * 1000
-      );
+      const withinThreshold = new Date(Date.now() + 20 * 24 * 60 * 60 * 1000);
       const createResult = credentialsService.createCredential(
         'user-1',
         'Will Revoke',
@@ -941,18 +731,12 @@ describe('CredentialsService', () => {
         withinThreshold
       );
 
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Will Revoke')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Will Revoke')?.id;
 
       credentialsService.revokeCredential(credentialId);
 
-      const result = credentialsService.getExpiringCredentials(
-        'user-1',
-        30
-      );
+      const result = credentialsService.getExpiringCredentials('user-1', 30);
 
       expect(result.some((c) => c.name === 'Will Revoke')).toBe(false);
     });
@@ -976,10 +760,7 @@ describe('CredentialsService', () => {
         date1
       );
 
-      const result = credentialsService.getExpiringCredentials(
-        'user-1',
-        30
-      );
+      const result = credentialsService.getExpiringCredentials('user-1', 30);
 
       const names = result.map((c) => c.name);
       const secondExpiryIndex = names.indexOf('Second Expiry');
@@ -1006,9 +787,7 @@ describe('CredentialsService', () => {
     });
 
     it('should not return secrets in results', () => {
-      const withinThreshold = new Date(
-        Date.now() + 20 * 24 * 60 * 60 * 1000
-      );
+      const withinThreshold = new Date(Date.now() + 20 * 24 * 60 * 60 * 1000);
       credentialsService.createCredential(
         'user-1',
         'Secret Check',
@@ -1017,10 +796,7 @@ describe('CredentialsService', () => {
         withinThreshold
       );
 
-      const result = credentialsService.getExpiringCredentials(
-        'user-1',
-        30
-      );
+      const result = credentialsService.getExpiringCredentials('user-1', 30);
 
       result.forEach((c) => {
         expect(c.secret).toBe('***');
@@ -1041,88 +817,55 @@ describe('CredentialsService', () => {
     });
 
     it('should rotate credential successfully', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const oldCredentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const oldCredentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
-      const result = credentialsService.rotateCredential(
-        oldCredentialId,
-        'newsecret123'
-      );
+      const result = credentialsService.rotateCredential(oldCredentialId, 'newsecret123');
 
       expect(result.success).toBe(true);
       expect(result.credential?.name).toContain('rotated');
     });
 
     it('should revoke old credential when rotating', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const oldCredentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const oldCredentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
       credentialsService.rotateCredential(oldCredentialId, 'newsecret123');
 
-      const oldCredential = credentialsService.getCredential(
-        oldCredentialId,
-        false
-      );
+      const oldCredential = credentialsService.getCredential(oldCredentialId, false);
       expect(oldCredential.error).toContain('expired');
     });
 
     it('should preserve expiration date during rotation', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const oldCredentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const oldCredentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
-      const result = credentialsService.rotateCredential(
-        oldCredentialId,
-        'newsecret123'
-      );
+      const result = credentialsService.rotateCredential(oldCredentialId, 'newsecret123');
 
       expect(result.credential?.expiresAt).toEqual(new Date('2025-12-31'));
     });
 
     it('should preserve metadata during rotation', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const oldCredentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const oldCredentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
-      const result = credentialsService.rotateCredential(
-        oldCredentialId,
-        'newsecret123'
-      );
+      const result = credentialsService.rotateCredential(oldCredentialId, 'newsecret123');
 
       expect(result.credential?.metadata).toEqual({ env: 'production' });
     });
 
     it('should fail if credential not found', () => {
-      const result = credentialsService.rotateCredential(
-        'non-existent',
-        'newsecret123'
-      );
+      const result = credentialsService.rotateCredential('non-existent', 'newsecret123');
 
       expect(result.success).toBe(false);
       expect(result.error).toContain('not found');
     });
 
     it('should validate new secret', () => {
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const oldCredentialId = credentials.find((c: any) => c.name === 'Test API Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const oldCredentialId = credentials.find((c: any) => c.name === 'Test API Key')?.id;
 
-      const result = credentialsService.rotateCredential(
-        oldCredentialId,
-        'short'
-      );
+      const result = credentialsService.rotateCredential(oldCredentialId, 'short');
 
       expect(result.success).toBe(false);
       expect(result.error).toContain('at least 8 characters');
@@ -1131,24 +874,9 @@ describe('CredentialsService', () => {
 
   describe('countCredentialsByType', () => {
     it('should count credentials by type', () => {
-      credentialsService.createCredential(
-        'user-1',
-        'API Key 1',
-        'api_key',
-        'secret123456'
-      );
-      credentialsService.createCredential(
-        'user-1',
-        'API Key 2',
-        'api_key',
-        'secret123456'
-      );
-      credentialsService.createCredential(
-        'user-1',
-        'Token 1',
-        'token',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'API Key 1', 'api_key', 'secret123456');
+      credentialsService.createCredential('user-1', 'API Key 2', 'api_key', 'secret123456');
+      credentialsService.createCredential('user-1', 'Token 1', 'token', 'secret123456');
 
       const counts = credentialsService.countCredentialsByType('user-1');
 
@@ -1157,18 +885,10 @@ describe('CredentialsService', () => {
     });
 
     it('should not count inactive credentials', () => {
-      credentialsService.createCredential(
-        'user-1',
-        'Test Key',
-        'api_key',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Test Key', 'api_key', 'secret123456');
 
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Test Key')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Test Key')?.id;
 
       credentialsService.revokeCredential(credentialId);
 
@@ -1179,9 +899,7 @@ describe('CredentialsService', () => {
     });
 
     it('should return zero counts if no credentials exist', () => {
-      const counts = credentialsService.countCredentialsByType(
-        'non-existent-user'
-      );
+      const counts = credentialsService.countCredentialsByType('non-existent-user');
 
       expect(counts.api_key).toBe(0);
       expect(counts.token).toBe(0);
@@ -1190,30 +908,10 @@ describe('CredentialsService', () => {
     });
 
     it('should handle all credential types', () => {
-      credentialsService.createCredential(
-        'user-1',
-        'Api Key',
-        'api_key',
-        'secret123456'
-      );
-      credentialsService.createCredential(
-        'user-1',
-        'Token',
-        'token',
-        'secret123456'
-      );
-      credentialsService.createCredential(
-        'user-1',
-        'OAuth',
-        'oauth',
-        'secret123456'
-      );
-      credentialsService.createCredential(
-        'user-1',
-        'Cert',
-        'certificate',
-        'secret123456'
-      );
+      credentialsService.createCredential('user-1', 'Api Key', 'api_key', 'secret123456');
+      credentialsService.createCredential('user-1', 'Token', 'token', 'secret123456');
+      credentialsService.createCredential('user-1', 'OAuth', 'oauth', 'secret123456');
+      credentialsService.createCredential('user-1', 'Cert', 'certificate', 'secret123456');
 
       const counts = credentialsService.countCredentialsByType('user-1');
 
@@ -1238,18 +936,11 @@ describe('CredentialsService', () => {
       expect(createResult.success).toBe(true);
 
       // Retrieve
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find(
-        (c: any) => c.name === 'Integration Test'
-      )?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Integration Test')?.id;
 
       // Verify
-      const isValid = credentialsService.verifyCredential(
-        credentialId,
-        'secret123456'
-      );
+      const isValid = credentialsService.verifyCredential(credentialId, 'secret123456');
       expect(isValid).toBe(true);
 
       // Update
@@ -1260,24 +951,16 @@ describe('CredentialsService', () => {
       expect(updateResult.success).toBe(true);
 
       // Rotate
-      const rotateResult = credentialsService.rotateCredential(
-        credentialId,
-        'newsecret123456'
-      );
+      const rotateResult = credentialsService.rotateCredential(credentialId, 'newsecret123456');
       expect(rotateResult.success).toBe(true);
 
       // Verify old secret fails
-      const oldSecretValid = credentialsService.verifyCredential(
-        credentialId,
-        'secret123456'
-      );
+      const oldSecretValid = credentialsService.verifyCredential(credentialId, 'secret123456');
       expect(oldSecretValid).toBe(false);
     });
 
     it('should track expiring credentials throughout lifecycle', () => {
-      const withinThreshold = new Date(
-        Date.now() + 20 * 24 * 60 * 60 * 1000
-      );
+      const withinThreshold = new Date(Date.now() + 20 * 24 * 60 * 60 * 1000);
 
       credentialsService.createCredential(
         'user-1',
@@ -1287,26 +970,17 @@ describe('CredentialsService', () => {
         withinThreshold
       );
 
-      let expiringCredentials =
-        credentialsService.getExpiringCredentials('user-1', 30);
-      expect(expiringCredentials.some((c) => c.name === 'Track Expiry')).toBe(
-        true
-      );
+      let expiringCredentials = credentialsService.getExpiringCredentials('user-1', 30);
+      expect(expiringCredentials.some((c) => c.name === 'Track Expiry')).toBe(true);
 
       // After revoke, should not appear in expiring
-      const credentials = (
-        credentialsService.getUserCredentials('user-1') as any
-      ).credentials;
-      const credentialId = credentials.find((c: any) => c.name === 'Track Expiry')
-        ?.id;
+      const credentials = (credentialsService.getUserCredentials('user-1') as any).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'Track Expiry')?.id;
 
       credentialsService.revokeCredential(credentialId);
 
-      expiringCredentials =
-        credentialsService.getExpiringCredentials('user-1', 30);
-      expect(expiringCredentials.some((c) => c.name === 'Track Expiry')).toBe(
-        false
-      );
+      expiringCredentials = credentialsService.getExpiringCredentials('user-1', 30);
+      expect(expiringCredentials.some((c) => c.name === 'Track Expiry')).toBe(false);
     });
   });
 });

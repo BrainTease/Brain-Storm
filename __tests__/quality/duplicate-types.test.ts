@@ -88,11 +88,7 @@ describe('Canonical Domain Types (Listing, Dispute, Grant)', () => {
     'MarketplaceTx',
   ];
 
-  const workspaces = [
-    './apps/frontend/src',
-    './apps/backend/src',
-    './packages/sdk/src',
-  ];
+  const workspaces = ['./apps/frontend/src', './apps/backend/src', './packages/sdk/src'];
 
   it('defines each canonical domain type in packages/types', () => {
     const index = fs.existsSync(path.join(packagesTypes, 'src/index.ts'))
@@ -127,9 +123,7 @@ describe('Canonical Domain Types (Listing, Dispute, Grant)', () => {
             );
             if (matches) {
               for (const match of matches) {
-                const name = match
-                  .replace(/^(export )?(interface|type|enum) /, '')
-                  .trim();
+                const name = match.replace(/^(export )?(interface|type|enum) /, '').trim();
                 if (canonicalNames.includes(name)) {
                   const list = found.get(name) ?? [];
                   list.push(`${dir.replace('./', '')}/${file}`);
@@ -151,9 +145,7 @@ describe('Canonical Domain Types (Listing, Dispute, Grant)', () => {
       if (definitions.size > 0) {
         anyDefinitions = true;
         for (const [name, files] of definitions) {
-          console.log(
-            `❌ "${name}" redefined outside packages/types in: ${files.join(', ')}`
-          );
+          console.log(`❌ "${name}" redefined outside packages/types in: ${files.join(', ')}`);
         }
       }
     }

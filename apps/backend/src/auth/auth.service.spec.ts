@@ -294,7 +294,7 @@ describe('AuthService', () => {
       mockAuthRepository.findPasswordResetToken.mockResolvedValue(null);
 
       await expect(service.resetPassword('bad', 'newPassword123')).rejects.toThrow(
-        BadRequestException,
+        BadRequestException
       );
       expect(mockUsersService.update).not.toHaveBeenCalled();
     });
@@ -309,7 +309,7 @@ describe('AuthService', () => {
       expect(result).toHaveProperty('secret');
       expect(mockAuthRepository.updateUserMfaSecret).toHaveBeenCalledWith(
         'uuid',
-        expect.any(String),
+        expect.any(String)
       );
     });
 
@@ -370,7 +370,7 @@ describe('AuthService', () => {
       jest.spyOn(service as any, 'verifyTotp').mockReturnValue(false);
 
       await expect(service.verifyMfaLogin('mfa_token', '000000')).rejects.toThrow(
-        UnauthorizedException,
+        UnauthorizedException
       );
       expect(mockAuthRepository.createRefreshToken).not.toHaveBeenCalled();
     });
@@ -386,7 +386,7 @@ describe('AuthService', () => {
       expect(mockAuthRepository.createApiKey).toHaveBeenCalledWith(
         'uuid',
         'my key',
-        expect.any(String),
+        expect.any(String)
       );
     });
 
@@ -434,7 +434,7 @@ describe('AuthService', () => {
       expect(result).toHaveProperty('challenge');
       expect(mockAuthRepository.saveStellarChallenge).toHaveBeenCalledWith(
         'GADDRESS',
-        expect.any(String),
+        expect.any(String)
       );
     });
 
@@ -464,7 +464,7 @@ describe('AuthService', () => {
       });
 
       await expect(service.verifyStellarChallenge('GADDRESS', 'signature')).rejects.toThrow(
-        UnauthorizedException,
+        UnauthorizedException
       );
     });
 
@@ -477,7 +477,7 @@ describe('AuthService', () => {
       jest.spyOn(service as any, 'verifyStellarSignature').mockReturnValue(false);
 
       await expect(service.verifyStellarChallenge('GADDRESS', 'signature')).rejects.toThrow(
-        UnauthorizedException,
+        UnauthorizedException
       );
     });
   });

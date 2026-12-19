@@ -4,17 +4,17 @@ This directory provides shared test factory helpers for the Brain-Storm monorepo
 
 ## Available Factories
 
-| Factory | Interface | Purpose |
-|---------|-----------|---------|
-| `UserFactory` | `TestUser` | Create test user objects with role, email, name |
-| `CourseFactory` | `TestCourse` | Create test course objects with status, instructor |
-| `EnrollmentFactory` | `TestEnrollment` | Create test enrollment objects with progress, status |
-| `QuizFactory` | `TestQuiz` | Create test quiz objects with questions, passing score |
-| `CredentialFactory` | `TestCredential` | Create test credential/certificate objects with txHash |
-| `ProgressFactory` | `TestProgress` | Create test progress objects with completion percentage |
-| `PaymentFactory` | `TestPayment` | Create test payment objects with amount, provider, status |
-| `StellarBalanceFactory` | `StellarBalance` | Create Stellar account balance fixtures |
-| `OnChainCredentialFactory` | `OnChainCredential` | Create on-chain credential fixtures |
+| Factory                    | Interface           | Purpose                                                   |
+| -------------------------- | ------------------- | --------------------------------------------------------- |
+| `UserFactory`              | `TestUser`          | Create test user objects with role, email, name           |
+| `CourseFactory`            | `TestCourse`        | Create test course objects with status, instructor        |
+| `EnrollmentFactory`        | `TestEnrollment`    | Create test enrollment objects with progress, status      |
+| `QuizFactory`              | `TestQuiz`          | Create test quiz objects with questions, passing score    |
+| `CredentialFactory`        | `TestCredential`    | Create test credential/certificate objects with txHash    |
+| `ProgressFactory`          | `TestProgress`      | Create test progress objects with completion percentage   |
+| `PaymentFactory`           | `TestPayment`       | Create test payment objects with amount, provider, status |
+| `StellarBalanceFactory`    | `StellarBalance`    | Create Stellar account balance fixtures                   |
+| `OnChainCredentialFactory` | `OnChainCredential` | Create on-chain credential fixtures                       |
 
 ## Usage
 
@@ -90,13 +90,13 @@ try {
 }
 ```
 
-| Helper | Purpose |
-|--------|---------|
-| `FakeClock` | Manually advanced clock (`now`, `advance`, `set`, `toDate`) |
-| `installFrozenDate` / `withFakeClock` | Freeze `Date` and `Date.now` |
-| `SeededRandom` | Seedable `next`, `int`, `bool`, `pick`, `shuffle`, `fork` |
-| `installSeededRandom` / `withSeededRandom` | Seed `Math.random` |
-| `installDeterminism` / `withDeterminism` | Both at once, with a single `restore()` |
+| Helper                                     | Purpose                                                     |
+| ------------------------------------------ | ----------------------------------------------------------- |
+| `FakeClock`                                | Manually advanced clock (`now`, `advance`, `set`, `toDate`) |
+| `installFrozenDate` / `withFakeClock`      | Freeze `Date` and `Date.now`                                |
+| `SeededRandom`                             | Seedable `next`, `int`, `bool`, `pick`, `shuffle`, `fork`   |
+| `installSeededRandom` / `withSeededRandom` | Seed `Math.random`                                          |
+| `installDeterminism` / `withDeterminism`   | Both at once, with a single `restore()`                     |
 
 Playwright uses `apps/frontend/e2e/fixtures/determinism.ts`; Soroban contract
 tests use `contracts/integration/tests/determinism.rs`. See the "Deterministic

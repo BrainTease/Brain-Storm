@@ -79,7 +79,7 @@ describe('GrantsController', () => {
       (service.reject as jest.Mock).mockResolvedValue(rejected);
 
       await expect(controller.reject(grantId, { reason: 'incomplete' } as any)).resolves.toEqual(
-        rejected,
+        rejected
       );
       expect(service.reject).toHaveBeenCalledWith(grantId, { reason: 'incomplete' });
     });
@@ -91,7 +91,7 @@ describe('GrantsController', () => {
       (service.disburse as jest.Mock).mockResolvedValue(disbursed);
 
       await expect(controller.disburse(grantId, { amount: 500 } as any)).resolves.toEqual(
-        disbursed,
+        disbursed
       );
       expect(service.disburse).toHaveBeenCalledWith(grantId, { amount: 500 });
     });
@@ -110,7 +110,7 @@ describe('GrantsController', () => {
       (service.confirmOnChain as jest.Mock).mockResolvedValue(confirmed);
 
       await expect(controller.confirmOnChain(grantId, { txHash: '0xabc' } as any)).resolves.toEqual(
-        confirmed,
+        confirmed
       );
       expect(service.confirmOnChain).toHaveBeenCalledWith(grantId, { txHash: '0xabc' });
     });
@@ -118,9 +118,9 @@ describe('GrantsController', () => {
     it('propagates on-chain confirmation failure', async () => {
       (service.confirmOnChain as jest.Mock).mockRejectedValue(new Error('tx failed'));
 
-      await expect(
-        controller.confirmOnChain(grantId, { txHash: '0xdead' } as any),
-      ).rejects.toThrow('tx failed');
+      await expect(controller.confirmOnChain(grantId, { txHash: '0xdead' } as any)).rejects.toThrow(
+        'tx failed'
+      );
     });
   });
 });

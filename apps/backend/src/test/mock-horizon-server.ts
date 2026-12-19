@@ -109,7 +109,11 @@ export class FakeHorizonServer {
           balances: fixture.balances,
           signers: fixture.signers ?? [],
           data: fixture.data ?? {},
-          thresholds: fixture.thresholds ?? { low_threshold: 0, med_threshold: 0, high_threshold: 0 },
+          thresholds: fixture.thresholds ?? {
+            low_threshold: 0,
+            med_threshold: 0,
+            high_threshold: 0,
+          },
         };
       }),
 

@@ -34,10 +34,7 @@ describe('GracefulShutdownService Integration Tests', () => {
     }
 
     app = await Test.createTestingModule({
-      providers: [
-        GracefulShutdownService,
-        { provide: ConfigService, useClass: MockConfigService },
-      ],
+      providers: [GracefulShutdownService, { provide: ConfigService, useClass: MockConfigService }],
     }).compile();
 
     shutdownService = app.get<GracefulShutdownService>(GracefulShutdownService);

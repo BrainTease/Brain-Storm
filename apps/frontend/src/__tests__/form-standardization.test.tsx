@@ -72,17 +72,13 @@ describe('Form Setup with react-hook-form', () => {
 
     it('should use field-level error messages from Zod', () => {
       const schema = z.object({
-        password: z
-          .string()
-          .min(8, 'Password must be at least 8 characters'),
+        password: z.string().min(8, 'Password must be at least 8 characters'),
       });
 
       try {
         schema.parse({ password: 'short' });
       } catch (error: any) {
-        expect(error.errors[0].message).toBe(
-          'Password must be at least 8 characters'
-        );
+        expect(error.errors[0].message).toBe('Password must be at least 8 characters');
       }
     });
 
@@ -92,11 +88,9 @@ describe('Form Setup with react-hook-form', () => {
           accountType: z.enum(['personal', 'business']),
           businessName: z.string().optional(),
         })
-        .refine(
-          data =>
-            data.accountType !== 'business' || data.businessName,
-          { message: 'Business name required for business accounts' }
-        );
+        .refine((data) => data.accountType !== 'business' || data.businessName, {
+          message: 'Business name required for business accounts',
+        });
 
       const businessData = {
         accountType: 'business' as const,
@@ -149,8 +143,7 @@ describe('Form State Management', () => {
 describe('Form Integration Tests', () => {
   describe('GrantApplicationForm integration', () => {
     it('should use react-hook-form internally', () => {
-      const formImport = () =>
-        import('@/components/forms/GrantApplicationForm');
+      const formImport = () => import('@/components/forms/GrantApplicationForm');
       expect(formImport).toBeDefined();
     });
 
@@ -173,8 +166,7 @@ describe('Form Integration Tests', () => {
 
   describe('ScholarshipApplicationForm integration', () => {
     it('should use react-hook-form internally', () => {
-      const formImport = () =>
-        import('@/components/forms/ScholarshipApplicationForm');
+      const formImport = () => import('@/components/forms/ScholarshipApplicationForm');
       expect(formImport).toBeDefined();
     });
 
@@ -193,15 +185,9 @@ describe('Form Integration Tests', () => {
           scholarshipType: z.enum(['merit', 'need-based']),
           financialInfo: z.string().optional(),
         })
-        .refine(
-          data =>
-            data.scholarshipType !== 'need-based' ||
-            data.financialInfo,
-          {
-            message:
-              'Financial information required for need-based scholarships',
-          }
-        );
+        .refine((data) => data.scholarshipType !== 'need-based' || data.financialInfo, {
+          message: 'Financial information required for need-based scholarships',
+        });
 
       const needBasedData = {
         scholarshipType: 'need-based' as const,
@@ -265,10 +251,7 @@ describe('Form Submission and Errors', () => {
 
     it('should display all validation errors at once', () => {
       const schema = z.object({
-        password: z
-          .string()
-          .min(8, 'Must be 8+ chars')
-          .regex(/[A-Z]/, 'Must contain uppercase'),
+        password: z.string().min(8, 'Must be 8+ chars').regex(/[A-Z]/, 'Must contain uppercase'),
       });
 
       try {

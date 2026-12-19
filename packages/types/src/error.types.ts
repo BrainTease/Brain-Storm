@@ -60,7 +60,7 @@ export function toErrorResponse(
   code: string,
   message: string,
   details?: unknown,
-  requestId?: string,
+  requestId?: string
 ): ErrorResponse {
   const out: ErrorResponse = { code, message };
   if (details !== undefined) out.details = details;

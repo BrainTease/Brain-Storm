@@ -14,36 +14,28 @@ export class AuthRepository {
     @InjectRepository(RefreshToken)
     private readonly refreshTokenRepository: Repository<RefreshToken>,
     @InjectRepository(ApiKey)
-    private readonly apiKeyRepository: Repository<ApiKey>,
+    private readonly apiKeyRepository: Repository<ApiKey>
   ) {}
 
   // ---------------------------------------------------------------------------
   // PasswordResetToken
   // ---------------------------------------------------------------------------
 
-  createPasswordResetToken(
-    data: Partial<PasswordResetToken>,
-  ): PasswordResetToken {
+  createPasswordResetToken(data: Partial<PasswordResetToken>): PasswordResetToken {
     return this.passwordResetTokenRepository.create(data);
   }
 
-  async savePasswordResetToken(
-    token: PasswordResetToken,
-  ): Promise<PasswordResetToken> {
+  async savePasswordResetToken(token: PasswordResetToken): Promise<PasswordResetToken> {
     return this.passwordResetTokenRepository.save(token);
   }
 
-  async findPasswordResetTokenByHash(
-    tokenHash: string,
-  ): Promise<PasswordResetToken | null> {
+  async findPasswordResetTokenByHash(tokenHash: string): Promise<PasswordResetToken | null> {
     return this.passwordResetTokenRepository.findOne({
       where: { tokenHash },
     });
   }
 
-  async findPasswordResetTokensByUserId(
-    userId: string,
-  ): Promise<PasswordResetToken[]> {
+  async findPasswordResetTokensByUserId(userId: string): Promise<PasswordResetToken[]> {
     return this.passwordResetTokenRepository.find({
       where: { userId },
     });
@@ -69,9 +61,7 @@ export class AuthRepository {
     return this.refreshTokenRepository.save(token);
   }
 
-  async findRefreshTokenByHash(
-    tokenHash: string,
-  ): Promise<RefreshToken | null> {
+  async findRefreshTokenByHash(tokenHash: string): Promise<RefreshToken | null> {
     return this.refreshTokenRepository.findOne({
       where: { tokenHash },
     });

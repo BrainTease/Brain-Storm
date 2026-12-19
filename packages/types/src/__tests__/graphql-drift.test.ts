@@ -33,7 +33,11 @@ function exportedNames(file: string): Set<string> {
   }
   for (const m of src.matchAll(/export\s+\{([^}]+)\}/g)) {
     for (const part of m[1].split(',')) {
-      const clean = part.trim().split(/\s+as\s+/).pop()?.trim();
+      const clean = part
+        .trim()
+        .split(/\s+as\s+/)
+        .pop()
+        ?.trim();
       if (clean) names.add(clean);
     }
   }
@@ -48,7 +52,7 @@ describe('packages/types <-> generated GraphQL drift (#1214)', () => {
     if (generated.length === 0) {
       console.warn(
         '[graphql-drift] No generated GraphQL types found. ' +
-        'Run the codegen script (see docs/TYPE_SYNC.md) before this test.',
+          'Run the codegen script (see docs/TYPE_SYNC.md) before this test.'
       );
     }
     expect(true).toBe(true);
@@ -78,7 +82,7 @@ describe('packages/types <-> generated GraphQL drift (#1214)', () => {
       for (const f of ownFiles) for (const n of exportedNames(f)) ownExports.add(n);
 
       const collisions = [...ownExports].filter(
-        (n) => generatedExports.has(n) && /^[A-Z]/.test(n) && !n.startsWith('I'),
+        (n) => generatedExports.has(n) && /^[A-Z]/.test(n) && !n.startsWith('I')
       );
 
       // Names appearing in both are OK if they are intentionally shared, but

@@ -65,16 +65,13 @@ export class ErrorContextMiddleware implements NestMiddleware {
       // Log request completion with error count
       res.on('finish', () => {
         if (context.errorCount > 0) {
-          this.logger.warn(
-            `Request ${requestId} completed with ${context.errorCount} error(s)`,
-            {
-              path: context.path,
-              method: context.method,
-              statusCode: res.statusCode,
-              userId: context.userId,
-              errorCount: context.errorCount,
-            }
-          );
+          this.logger.warn(`Request ${requestId} completed with ${context.errorCount} error(s)`, {
+            path: context.path,
+            method: context.method,
+            statusCode: res.statusCode,
+            userId: context.userId,
+            errorCount: context.errorCount,
+          });
         }
       });
 

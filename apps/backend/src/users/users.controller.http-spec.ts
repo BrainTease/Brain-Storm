@@ -2,7 +2,7 @@ import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 /**
  * HTTP Integration Tests for Users Controller
- * 
+ *
  * Tests users endpoints via HTTP layer using supertest with real test database.
  * Tests authorization, profile CRUD, and role-based access control.
  */
@@ -11,15 +11,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import * as request from 'supertest';
 
 import { StellarService } from '../stellar/stellar.service';
-import {
-  testUsers,
-  generateTestUser,
-  testProfileUpdates,
-} from '../test/http-fixtures';
-import {
-  getTestDatabaseConfig,
-  getTestDataSource,
-} from '../test/http-integration-setup';
+import { testUsers, generateTestUser, testProfileUpdates } from '../test/http-fixtures';
+import { getTestDatabaseConfig, getTestDataSource } from '../test/http-integration-setup';
 import {
   registerUser,
   getCurrentUser,
@@ -91,9 +84,7 @@ describe('UsersController (HTTP Integration)', () => {
     });
 
     it('should reject request without authentication', async () => {
-      await request(app.getHttpServer())
-        .get('/users/me')
-        .expect(401);
+      await request(app.getHttpServer()).get('/users/me').expect(401);
     });
 
     it('should reject request with invalid token', async () => {
@@ -155,9 +146,7 @@ describe('UsersController (HTTP Integration)', () => {
     });
 
     it('should reject request without authentication', async () => {
-      await request(app.getHttpServer())
-        .get('/users/some-id')
-        .expect(401);
+      await request(app.getHttpServer()).get('/users/some-id').expect(401);
     });
   });
 
@@ -296,9 +285,7 @@ describe('UsersController (HTTP Integration)', () => {
     });
 
     it('should reject request without authentication', async () => {
-      await request(app.getHttpServer())
-        .get('/users/some-id/token-balance')
-        .expect(401);
+      await request(app.getHttpServer()).get('/users/some-id/token-balance').expect(401);
     });
   });
 
@@ -330,9 +317,7 @@ describe('UsersController (HTTP Integration)', () => {
     });
 
     it('should reject request without authentication', async () => {
-      await request(app.getHttpServer())
-        .get('/users/some-id/referrals')
-        .expect(401);
+      await request(app.getHttpServer()).get('/users/some-id/referrals').expect(401);
     });
   });
 
@@ -343,9 +328,7 @@ describe('UsersController (HTTP Integration)', () => {
     });
 
     it('should reject upload without authentication', async () => {
-      await request(app.getHttpServer())
-        .post('/users/avatar')
-        .expect(401);
+      await request(app.getHttpServer()).post('/users/avatar').expect(401);
     });
 
     it('should reject upload with invalid file type', async () => {
@@ -355,7 +338,10 @@ describe('UsersController (HTTP Integration)', () => {
       await request(app.getHttpServer())
         .post('/users/avatar')
         .set('Authorization', `Bearer ${accessToken}`)
-        .attach('file', Buffer.from('not an image'), { filename: 'avatar.txt', contentType: 'text/plain' })
+        .attach('file', Buffer.from('not an image'), {
+          filename: 'avatar.txt',
+          contentType: 'text/plain',
+        })
         .expect(400);
     });
 
@@ -366,7 +352,10 @@ describe('UsersController (HTTP Integration)', () => {
       await request(app.getHttpServer())
         .post('/users/avatar')
         .set('Authorization', `Bearer ${accessToken}`)
-        .attach('file', Buffer.alloc(5 * 1024 * 1024 + 1), { filename: 'avatar.png', contentType: 'image/png' })
+        .attach('file', Buffer.alloc(5 * 1024 * 1024 + 1), {
+          filename: 'avatar.png',
+          contentType: 'image/png',
+        })
         .expect(413);
     });
   });

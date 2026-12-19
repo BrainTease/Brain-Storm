@@ -1,6 +1,6 @@
 /**
  * Unit tests for QuickStats component
- * 
+ *
  * Tests the quick stats summary row with completed, in-progress,
  * hours studied, and token balance stats.
  */

@@ -20,9 +20,6 @@ export function getCorrelationId(): string | undefined {
 }
 
 /** Run `fn` with the given correlation ID bound to the current async scope. */
-export function runWithCorrelationId<T>(
-  correlationId: string,
-  fn: () => T,
-): T {
+export function runWithCorrelationId<T>(correlationId: string, fn: () => T): T {
   return correlationStorage.run({ correlationId }, fn);
 }

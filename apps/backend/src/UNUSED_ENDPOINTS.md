@@ -3,6 +3,7 @@
 This document lists endpoints that have been identified as unused or orphaned and scheduled for removal.
 
 This is a living document that should be updated as unused endpoints are identified through:
+
 - Code audits
 - Usage metrics analysis
 - Frontend/mobile app dependency scanning
@@ -19,6 +20,7 @@ This is a living document that should be updated as unused endpoints are identif
 ## Deprecated API Versions
 
 ### /v0 API (Deprecated)
+
 **Status**: Deprecated - migrate to /v1
 **Location**: `apps/backend/src/main.ts`
 **Reason**: Superseded by /v1 API with better structure
@@ -52,16 +54,19 @@ This is a living document that should be updated as unused endpoints are identif
 ## Endpoints Marked for Removal
 
 ### Low Priority (Safe to Remove):
+
 - Legacy API endpoints replaced by GraphQL queries
 - Debug/diagnostics endpoints not exposed in public API
 - Test-only endpoints (e.g., seed data endpoints)
 
 ### Medium Priority (Check Frontend/Mobile First):
+
 - Admin-only endpoints with single caller
 - Endpoints with no associated tests
 - Endpoints not referenced in API documentation
 
 ### High Priority (High Risk):
+
 - Endpoints used by multiple clients
 - Endpoints used by critical workflows
 - Endpoints with data dependencies

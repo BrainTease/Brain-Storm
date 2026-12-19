@@ -16,13 +16,7 @@ module.exports = {
     node: true,
     jest: true,
   },
-  ignorePatterns: [
-    '.eslintrc.js',
-    'dist',
-    'coverage',
-    'node_modules',
-    '*.d.ts',
-  ],
+  ignorePatterns: ['.eslintrc.js', 'dist', 'coverage', 'node_modules', '*.d.ts'],
   settings: {
     'import/resolver': {
       typescript: { project: './tsconfig.json' },
@@ -37,10 +31,7 @@ module.exports = {
     '@typescript-eslint/explicit-function-return-type': 'off',
     '@typescript-eslint/explicit-module-boundary-types': 'off',
     '@typescript-eslint/no-explicit-any': 'error',
-    '@typescript-eslint/no-unused-vars': [
-      'error',
-      { argsIgnorePattern: '^_' },
-    ],
+    '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     'import/order': [
       'error',
       {
@@ -51,11 +42,7 @@ module.exports = {
     ],
     'import/no-cycle': ['warn', { maxDepth: 3, ignoreExternal: true }],
     'import/no-duplicates': 'error',
-    'filenames/match-regex': [
-      'error',
-      '^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.(?:d|spec|test))?$',
-      true,
-    ],
+    'filenames/match-regex': ['error', '^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.(?:d|spec|test))?$', true],
     complexity: ['error', { max: 15 }],
     'no-console': 'error',
     'max-lines-per-function': [

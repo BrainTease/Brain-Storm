@@ -72,7 +72,6 @@ describe('Centralized Formatting Utilities - Issue #1123', () => {
   });
 });
 
-
 describe('formatting edge cases - issue #1624', () => {
   it.each([
     [0, '0:00'],

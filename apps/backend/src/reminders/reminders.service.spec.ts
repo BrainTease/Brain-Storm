@@ -397,8 +397,16 @@ describe('RemindersService', () => {
         await service.sendInactiveReminders();
 
         expect(mockMailService.sendReminderEmail).toHaveBeenCalledTimes(2);
-        expect(mockMailService.sendReminderEmail).toHaveBeenCalledWith('a@x.com', 'alice', expect.any(String));
-        expect(mockMailService.sendReminderEmail).toHaveBeenCalledWith('b@x.com', 'bob', expect.any(String));
+        expect(mockMailService.sendReminderEmail).toHaveBeenCalledWith(
+          'a@x.com',
+          'alice',
+          expect.any(String)
+        );
+        expect(mockMailService.sendReminderEmail).toHaveBeenCalledWith(
+          'b@x.com',
+          'bob',
+          expect.any(String)
+        );
       });
 
       it('does not send to second user when first user is within frequency window', async () => {
@@ -425,7 +433,11 @@ describe('RemindersService', () => {
         await service.sendInactiveReminders();
 
         expect(mockMailService.sendReminderEmail).toHaveBeenCalledTimes(1);
-        expect(mockMailService.sendReminderEmail).toHaveBeenCalledWith('b@x.com', 'bob', expect.any(String));
+        expect(mockMailService.sendReminderEmail).toHaveBeenCalledWith(
+          'b@x.com',
+          'bob',
+          expect.any(String)
+        );
       });
     });
 

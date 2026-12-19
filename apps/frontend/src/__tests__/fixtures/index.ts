@@ -1,6 +1,6 @@
 /**
  * Shared test fixtures for frontend unit tests
- * 
+ *
  * Centralized mock data for API responses, users, courses, etc.
  * to maintain consistency across all test files.
  */

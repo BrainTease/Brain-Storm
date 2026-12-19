@@ -103,13 +103,11 @@ describe('TODO/FIXME markers are tracked (#1379)', () => {
     const violations = collectViolations();
 
     if (violations.length > 0) {
-      const msg = violations
-        .map((v) => `  ${v.file}:${v.line}  →  ${v.text}`)
-        .join('\n');
+      const msg = violations.map((v) => `  ${v.file}:${v.line}  →  ${v.text}`).join('\n');
       throw new Error(
         `Found ${violations.length} unlinked TODO/FIXME marker(s).\n` +
           `Add an issue reference, e.g. "TODO(#123):", or delete the comment.\n\n` +
-          msg,
+          msg
       );
     }
 

@@ -23,7 +23,10 @@ export interface FreighterAdapter {
    * Presents the XDR to the user for approval and returns the signed XDR
    * when approved.
    */
-  signTransaction(xdr: string, opts?: { network?: string; networkPassphrase?: string }): Promise<string>;
+  signTransaction(
+    xdr: string,
+    opts?: { network?: string; networkPassphrase?: string }
+  ): Promise<string>;
   /** Returns true when Freighter is installed and the user has connected. */
   isConnected(): Promise<boolean>;
 }
@@ -52,7 +55,7 @@ export class TransactionSubmitError extends Error {
   constructor(
     message: string,
     /** Raw error body returned by Horizon / Soroban RPC, if available. */
-    public readonly raw?: unknown,
+    public readonly raw?: unknown
   ) {
     super(message);
     this.name = 'TransactionSubmitError';
@@ -145,7 +148,7 @@ export async function getWalletPublicKey(adapter: FreighterAdapter): Promise<str
 export async function signTransaction(
   xdr: string,
   network: StellarNetwork,
-  adapter: FreighterAdapter,
+  adapter: FreighterAdapter
 ): Promise<string> {
   assertValidTransactionXdr(xdr);
   await requireWalletConnected(adapter);
@@ -185,7 +188,7 @@ export async function signTransaction(
  */
 export async function submitTransaction(
   signedXdr: string,
-  submitAdapter: StellarSubmitAdapter,
+  submitAdapter: StellarSubmitAdapter
 ): Promise<TransactionResult> {
   if (!signedXdr) {
     throw new TransactionSubmitError('signedXdr must not be empty');
@@ -194,10 +197,7 @@ export async function submitTransaction(
   const result = await submitAdapter.submitTransaction(signedXdr);
 
   if (result.status !== 'SUCCESS') {
-    throw new TransactionSubmitError(
-      `Transaction failed with status: ${result.status}`,
-      result,
-    );
+    throw new TransactionSubmitError(`Transaction failed with status: ${result.status}`, result);
   }
 
   return result;
@@ -218,7 +218,7 @@ export async function signAndSubmitTransaction(
   xdr: string,
   network: StellarNetwork,
   walletAdapter: FreighterAdapter,
-  submitAdapter: StellarSubmitAdapter,
+  submitAdapter: StellarSubmitAdapter
 ): Promise<TransactionResult> {
   const signedXdr = await signTransaction(xdr, network, walletAdapter);
   return submitTransaction(signedXdr, submitAdapter);

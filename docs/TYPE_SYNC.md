@@ -18,5 +18,6 @@ threshold, and it confirms the generated file is non-empty and parseable.
   `packages/types`.
   ```bash
   npx vitest run packages/types/src/__tests__/graphql-drift.test.ts
-CI_FILE=$(ls .github/workflows/*backend* .github/workflows/*test* 2>/dev/null | head -1)
-echo "CI file: $CI_FILE"
+  CI_FILE=$(ls .github/workflows/*backend* .github/workflows/*test* 2>/dev/null | head -1)
+  echo "CI file: $CI_FILE"
+  ```

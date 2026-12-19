@@ -15,7 +15,7 @@ export class JobsJobRunnerAdapter implements OnModuleInit {
 
   constructor(
     private readonly jobRunner: JobRunnerService,
-    private readonly jobsService: JobsService,
+    private readonly jobsService: JobsService
   ) {}
 
   onModuleInit(): void {
@@ -28,7 +28,7 @@ export class JobsJobRunnerAdapter implements OnModuleInit {
         } catch (err) {
           this.logger.error(
             'Failed to expire old job postings',
-            err instanceof Error ? err.stack : String(err),
+            err instanceof Error ? err.stack : String(err)
           );
           return {
             success: false,
@@ -48,9 +48,7 @@ export class JobsJobRunnerAdapter implements OnModuleInit {
     });
 
     if (!result.success) {
-      this.logger.error(
-        `jobs-expire-old exhausted retries: ${result.error}`,
-      );
+      this.logger.error(`jobs-expire-old exhausted retries: ${result.error}`);
     }
   }
 }

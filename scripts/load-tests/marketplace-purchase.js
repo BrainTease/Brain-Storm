@@ -255,8 +255,11 @@ export function handleSummary(data) {
   };
 
   const results = {};
-  results[`load-test-results/marketplace-purchase-${profile}-${Date.now()}.json`] =
-    JSON.stringify(summary, null, 2);
+  results[`load-test-results/marketplace-purchase-${profile}-${Date.now()}.json`] = JSON.stringify(
+    summary,
+    null,
+    2
+  );
   results['stdout'] = formatSummary(summary);
 
   return results;

@@ -52,10 +52,10 @@ results with `scripts/quality-budget.json`.
 
 ## Recorded baseline (2026-11-21)
 
-| Project | TS diagnostics counted | TS2307 (excluded) | `no-explicit-any` | `no-unused-vars` |
-|---------|-----------------------:|------------------:|------------------:|-----------------:|
-| Frontend | 446 | 30 | 71 | 78 |
-| Backend | 359 | 1055 | 708 | 124 |
+| Project  | TS diagnostics counted | TS2307 (excluded) | `no-explicit-any` | `no-unused-vars` |
+| -------- | ---------------------: | ----------------: | ----------------: | ---------------: |
+| Frontend |                    446 |                30 |                71 |               78 |
+| Backend  |                    359 |              1055 |               708 |              124 |
 
 `no-explicit-any` and `no-unused-vars` counts are for `src/` only, matching the
 lint scripts in each application.

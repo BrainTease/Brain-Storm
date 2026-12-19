@@ -12,7 +12,7 @@
 
 The Brain-Storm monorepo ships a TypeScript/JavaScript surface alongside the Soroban contracts described in [ADR-0001](./0001-contract-module-boundaries.md) and [ADR-006](./ADR-006-contract-per-domain-architecture.md). Those ADRs govern `contracts/`; this ADR governs the npm workspace under `packages/` and `apps/`.
 
-Historically the JavaScript side of the repo grew in two directions at once: a *mobile* code path and a *mobile-app* code path. `packages/mobile` was extracted as a reusable React Native SDK (secure storage, offline cache, wallet, notifications), while `packages/mobile-app` was created as the Expo application that renders screens and navigation. The two were never registered in the root `package.json` `workspaces` array, so `@brain-storm/mobile` could not be resolved by `@brain-storm/mobile-app` even though the latter declared it as a dependency, and `packages/app` shipped source files with no `package.json` at all.
+Historically the JavaScript side of the repo grew in two directions at once: a _mobile_ code path and a _mobile-app_ code path. `packages/mobile` was extracted as a reusable React Native SDK (secure storage, offline cache, wallet, notifications), while `packages/mobile-app` was created as the Expo application that renders screens and navigation. The two were never registered in the root `package.json` `workspaces` array, so `@brain-storm/mobile` could not be resolved by `@brain-storm/mobile-app` even though the latter declared it as a dependency, and `packages/app` shipped source files with no `package.json` at all.
 
 The consequences were concrete:
 
@@ -31,14 +31,14 @@ We establish an explicit boundary model for the JavaScript monorepo. Every packa
 
 ### 1. Package Responsibilities
 
-| Package                | npm name                | Responsibility                                                                                     | Layer    |
-| ---------------------- | ----------------------- | -------------------------------------------------------------------------------------------------- | -------- |
-| `packages/types`       | `@brain-storm/types`    | Shared TypeScript types and Zod schemas. No runtime I/O, no framework dependency.                     | Layer 0  |
-| `packages/sdk`         | `@brain-storm/sdk`      | Generated TypeScript client for the backend OpenAPI spec. Transport only.                            | Layer 1  |
-| `packages/api`         | `@brain-storm/api`      | Express API service — response envelope and user routes.                                              | Layer 2  |
-| `packages/app`         | `@brain-storm/app`      | Shared application logic: Stellar transaction parsing and payment UI components.                     | Layer 1  |
-| `packages/mobile`      | `@brain-storm/mobile`   | Reusable React Native SDK: secure auth, offline cache, wallet, notifications. Library, not an app.    | Layer 1  |
-| `packages/mobile-app`  | `@brain-storm/mobile-app` | Expo application: navigation, screens, app shell. Consumes `mobile` and `types`.                   | Layer 2  |
+| Package               | npm name                  | Responsibility                                                                                     | Layer   |
+| --------------------- | ------------------------- | -------------------------------------------------------------------------------------------------- | ------- |
+| `packages/types`      | `@brain-storm/types`      | Shared TypeScript types and Zod schemas. No runtime I/O, no framework dependency.                  | Layer 0 |
+| `packages/sdk`        | `@brain-storm/sdk`        | Generated TypeScript client for the backend OpenAPI spec. Transport only.                          | Layer 1 |
+| `packages/api`        | `@brain-storm/api`        | Express API service — response envelope and user routes.                                           | Layer 2 |
+| `packages/app`        | `@brain-storm/app`        | Shared application logic: Stellar transaction parsing and payment UI components.                   | Layer 1 |
+| `packages/mobile`     | `@brain-storm/mobile`     | Reusable React Native SDK: secure auth, offline cache, wallet, notifications. Library, not an app. | Layer 1 |
+| `packages/mobile-app` | `@brain-storm/mobile-app` | Expo application: navigation, screens, app shell. Consumes `mobile` and `types`.                   | Layer 2 |
 
 ### 2. `mobile` vs `mobile-app` — The Distinction
 
@@ -128,13 +128,13 @@ registered workspace is treated as drift and must be regenerated rather than han
 
 ## Alternatives Considered
 
-| Alternative                                     | Evaluation                                                                         | Why Rejected                                                                                |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| **Merge `mobile` into `mobile-app`**           | One mobile package instead of two.                                                  | **Deprecated.** Destroys the reusable SDK for non-Expo hosts and forces the Expo toolchain on every consumer. |
-| **Keep both packages out of the workspace**     | No manifest or lock file churn.                                                     | The packages stay unresolvable, unauditable, and invisible — the drift this ADR removes.  |
-| **A single `packages/client` for all clients**  | One shared client package for web, mobile, and backend.                             | The web and mobile runtimes have incompatible dependency trees (DOM vs React Native); a merged package would drag both into every consumer. |
-| **Nx for workspace orchestration**             | Better caching and task graph than raw npm workspaces.                              | Adds a toolchain and a second source of truth for the package graph without addressing the import rules. npm workspaces plus ESLint boundary rules cover the problem at a fraction of the cost. |
-| **Enforce boundaries in review only**          | No lint configuration to maintain.                                                  | Documentation that is not machine-checked regresses silently; the import rules must fail the build. |
+| Alternative                                    | Evaluation                                              | Why Rejected                                                                                                                                                                                    |
+| ---------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Merge `mobile` into `mobile-app`**           | One mobile package instead of two.                      | **Deprecated.** Destroys the reusable SDK for non-Expo hosts and forces the Expo toolchain on every consumer.                                                                                   |
+| **Keep both packages out of the workspace**    | No manifest or lock file churn.                         | The packages stay unresolvable, unauditable, and invisible — the drift this ADR removes.                                                                                                        |
+| **A single `packages/client` for all clients** | One shared client package for web, mobile, and backend. | The web and mobile runtimes have incompatible dependency trees (DOM vs React Native); a merged package would drag both into every consumer.                                                     |
+| **Nx for workspace orchestration**             | Better caching and task graph than raw npm workspaces.  | Adds a toolchain and a second source of truth for the package graph without addressing the import rules. npm workspaces plus ESLint boundary rules cover the problem at a fraction of the cost. |
+| **Enforce boundaries in review only**          | No lint configuration to maintain.                      | Documentation that is not machine-checked regresses silently; the import rules must fail the build.                                                                                             |
 
 ---
 

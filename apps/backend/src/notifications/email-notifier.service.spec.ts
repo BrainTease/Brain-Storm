@@ -13,10 +13,7 @@ describe('EmailNotifierService', () => {
     mailService = { sendMail: jest.fn() };
 
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        EmailNotifierService,
-        { provide: MailService, useValue: mailService },
-      ],
+      providers: [EmailNotifierService, { provide: MailService, useValue: mailService }],
     }).compile();
 
     service = module.get<EmailNotifierService>(EmailNotifierService);

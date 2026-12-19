@@ -6,7 +6,11 @@ import { Course, CourseStatus } from '../course.entity';
  * Asserts that internal operational fields are stripped before a course
  * response reaches the client.
  */
-import { CourseResponseDto, toCourseResponseDto, toCourseResponseDtos } from './course-response.dto';
+import {
+  CourseResponseDto,
+  toCourseResponseDto,
+  toCourseResponseDtos,
+} from './course-response.dto';
 /** Build a fully-populated Course entity including all internal fields. */
 
 function buildCourse(overrides: Partial<Course> = {}): Course {
@@ -28,7 +32,7 @@ function buildCourse(overrides: Partial<Course> = {}): Course {
   // Internal-only fields — must never leave the API
   course.isDeleted = false;
   course.deletedAt = null;
-  course.isPublished = true;   // deprecated internal flag
+  course.isPublished = true; // deprecated internal flag
   course.createdBy = 'admin-uuid';
   course.updatedBy = 'admin-uuid';
 

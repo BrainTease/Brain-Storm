@@ -201,17 +201,13 @@ describe('QueryService', () => {
     });
   });
 
-;
-
   describe('queryAnalyticsWithFilters', () => {
     it('should filter analytics by completion rate', async () => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const qb: any = {
         where: jest.fn().mockReturnThis(),
         andWhere: jest.fn().mockReturnThis(),
-        getMany: jest.fn().mockResolvedValue([
-          { courseId: 'course-1', completionRate: 75 },
-        ]),
+        getMany: jest.fn().mockResolvedValue([{ courseId: 'course-1', completionRate: 75 }]),
       };
 
       const analyticsRepo = makeRepo({
@@ -232,9 +228,7 @@ describe('QueryService', () => {
       const qb: any = {
         where: jest.fn().mockReturnThis(),
         andWhere: jest.fn().mockReturnThis(),
-        getMany: jest.fn().mockResolvedValue([
-          { courseId: 'course-1', totalEnrollments: 100 },
-        ]),
+        getMany: jest.fn().mockResolvedValue([{ courseId: 'course-1', totalEnrollments: 100 }]),
       };
 
       const analyticsRepo = makeRepo({

@@ -18,8 +18,7 @@ let failures = 0;
 
 for (let run = 1; run <= runCount; run += 1) {
   const startedAt = Date.now();
-  const executable =
-    process.platform === 'win32' && command[0] === 'npm' ? 'npm.cmd' : command[0];
+  const executable = process.platform === 'win32' && command[0] === 'npm' ? 'npm.cmd' : command[0];
   const result = spawnSync(executable, command.slice(1), {
     cwd: resolve(process.cwd()),
     env: process.env,
@@ -56,7 +55,7 @@ const report = {
 
 writeFileSync(
   resolve(reportDirectory, 'rerun-report.json'),
-  `${JSON.stringify(report, null, 2)}\n`,
+  `${JSON.stringify(report, null, 2)}\n`
 );
 
 const markdown = [
@@ -70,8 +69,9 @@ const markdown = [
   '',
   '| Run | Result | Exit code | Duration (ms) |',
   '| ---: | :---: | ---: | ---: |',
-  ...runs.map((item) =>
-    `| ${item.run} | ${item.passed ? 'PASS' : 'FAIL'} | ${item.exitCode ?? 'null'} | ${item.durationMs} |`,
+  ...runs.map(
+    (item) =>
+      `| ${item.run} | ${item.passed ? 'PASS' : 'FAIL'} | ${item.exitCode ?? 'null'} | ${item.durationMs} |`
   ),
   '',
 ].join('\n');

@@ -1,6 +1,6 @@
 /**
  * Unit tests for CourseProgressList component
- * 
+ *
  * Tests the course progress list with circular progress indicators,
  * loading states, and empty states.
  */
@@ -81,9 +81,7 @@ describe('CourseProgressList', () => {
     it('should set correct width for progress bars', () => {
       const { container } = render(<CourseProgressList courses={mockCourses} />);
 
-      const progressBars = container.querySelectorAll(
-        '.h-full.rounded-full.bg-blue-500'
-      );
+      const progressBars = container.querySelectorAll('.h-full.rounded-full.bg-blue-500');
 
       expect(progressBars[0]).toHaveStyle({ width: '45%' });
       expect(progressBars[1]).toHaveStyle({ width: '75%' });
@@ -95,9 +93,7 @@ describe('CourseProgressList', () => {
     it('should display empty message when no courses', () => {
       render(<CourseProgressList courses={[]} />);
 
-      expect(
-        screen.getByText('You have not enrolled in any courses yet.')
-      ).toBeInTheDocument();
+      expect(screen.getByText('You have not enrolled in any courses yet.')).toBeInTheDocument();
     });
 
     it('should not render course cards when empty', () => {

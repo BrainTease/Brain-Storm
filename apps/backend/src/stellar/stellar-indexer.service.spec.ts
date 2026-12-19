@@ -83,8 +83,12 @@ describe('StellarIndexerService — unit (#1677)', () => {
 
     mockCacheManager = {
       get: jest.fn(async (key: string) => cacheStore.get(key)),
-      set: jest.fn(async (key: string, value: unknown) => { cacheStore.set(key, value); }),
-      del: jest.fn(async (key: string) => { cacheStore.delete(key); }),
+      set: jest.fn(async (key: string, value: unknown) => {
+        cacheStore.set(key, value);
+      }),
+      del: jest.fn(async (key: string) => {
+        cacheStore.delete(key);
+      }),
     };
 
     mockGetEvents.mockReset();
@@ -169,11 +173,7 @@ describe('StellarIndexerService — unit (#1677)', () => {
 
       await (service as any).poll();
 
-      expect(mockCacheManager.set).toHaveBeenCalledWith(
-        'indexer:lag_ledgers',
-        10,
-        300
-      );
+      expect(mockCacheManager.set).toHaveBeenCalledWith('indexer:lag_ledgers', 10, 300);
     });
   });
 
@@ -274,9 +274,7 @@ describe('StellarIndexerService — unit (#1677)', () => {
     });
 
     it('calls handleTokenTransfer for token:transfer events', async () => {
-      const spy = jest
-        .spyOn(service as any, 'handleTokenTransfer')
-        .mockResolvedValue(undefined);
+      const spy = jest.spyOn(service as any, 'handleTokenTransfer').mockResolvedValue(undefined);
 
       mockGetEvents.mockResolvedValue({ events: [makeTransferEvent()], latestLedger: 5 });
       await (service as any).poll();
@@ -361,9 +359,7 @@ describe('StellarIndexerService — unit (#1677)', () => {
 
   describe('MAX_EVENTS_PER_POLL cap', () => {
     it('processes at most 500 events per poll even if more are returned', async () => {
-      const spy = jest
-        .spyOn(service as any, 'handleEvent')
-        .mockResolvedValue(undefined);
+      const spy = jest.spyOn(service as any, 'handleEvent').mockResolvedValue(undefined);
 
       const events = Array.from({ length: 600 }, () => makeTransferEvent());
       mockGetEvents.mockResolvedValue({ events, latestLedger: 50 });
@@ -385,17 +381,12 @@ describe('StellarIndexerService — unit (#1677)', () => {
 
       await (service as any).poll();
 
-      expect(mockCacheManager.del).toHaveBeenCalledWith(
-        'token_balance:GXYZ456RECIPIENT'
-      );
+      expect(mockCacheManager.del).toHaveBeenCalledWith('token_balance:GXYZ456RECIPIENT');
     });
 
     it('skips cache deletion when to-address is missing', async () => {
       const noToEvent = {
-        topic: [
-          { value: { toString: () => 'token' } },
-          { value: { toString: () => 'transfer' } },
-        ],
+        topic: [{ value: { toString: () => 'token' } }, { value: { toString: () => 'transfer' } }],
         value: { value: () => ({}) }, // no `to` field
       };
 

@@ -48,9 +48,7 @@ export const passwordSchema = z
  *
  *   const form = useForm({ resolver: createFormResolver(loginSchema) });
  */
-export function createFormResolver<TSchema extends z.ZodTypeAny>(
-  schema: TSchema
-) {
+export function createFormResolver<TSchema extends z.ZodTypeAny>(schema: TSchema) {
   return zodResolver(schema);
 }
 

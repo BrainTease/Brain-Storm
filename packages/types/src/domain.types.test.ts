@@ -186,12 +186,7 @@ describe('Listing domain types', () => {
   });
 
   it('exposes marketplace transaction status values and shapes', () => {
-    const statuses: MarketplaceTransactionStatus[] = [
-      'completed',
-      'pending',
-      'refunded',
-      'failed',
-    ];
+    const statuses: MarketplaceTransactionStatus[] = ['completed', 'pending', 'refunded', 'failed'];
     expect(statuses).toHaveLength(4);
 
     const tx: MarketplaceTx = {

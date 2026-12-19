@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 /**
  * Unit tests for forumApi.ts
- * 
+ *
  * Tests the forum API module covering posts, replies, and moderation
  * with comprehensive error handling and ApiResult validation.
  */
@@ -35,7 +35,7 @@ describe('forumApi - Posts', () => {
           const url = new URL(request.url);
           const page = url.searchParams.get('page');
           const limit = url.searchParams.get('limit');
-          
+
           return HttpResponse.json({
             ...mockPaginatedPosts,
             page: Number(page),
@@ -61,7 +61,7 @@ describe('forumApi - Posts', () => {
           const url = new URL(request.url);
           const page = url.searchParams.get('page');
           const limit = url.searchParams.get('limit');
-          
+
           return HttpResponse.json({
             ...mockPaginatedPosts,
             page: Number(page) || 1,
@@ -106,10 +106,7 @@ describe('forumApi - Posts', () => {
     it('should handle 404 when course not found', async () => {
       server.use(
         http.get(`${BASE_URL}/courses/nonexistent/posts`, () => {
-          return HttpResponse.json(
-            { message: 'Course not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Course not found' }, { status: 404 });
         })
       );
 
@@ -124,10 +121,7 @@ describe('forumApi - Posts', () => {
     it('should handle unauthorized access', async () => {
       server.use(
         http.get(`${BASE_URL}/courses/private-course/posts`, () => {
-          return HttpResponse.json(
-            { message: 'Unauthorized' },
-            { status: 401 }
-          );
+          return HttpResponse.json({ message: 'Unauthorized' }, { status: 401 });
         })
       );
 
@@ -164,10 +158,7 @@ describe('forumApi - Posts', () => {
     it('should handle post not found', async () => {
       server.use(
         http.get(`${BASE_URL}/posts/nonexistent`, () => {
-          return HttpResponse.json(
-            { message: 'Post not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Post not found' }, { status: 404 });
         })
       );
 
@@ -265,10 +256,7 @@ describe('forumApi - Posts', () => {
     it('should handle validation errors', async () => {
       server.use(
         http.post(`${BASE_URL}/courses/course-1/posts`, () => {
-          return HttpResponse.json(
-            { message: 'Title is required' },
-            { status: 400 }
-          );
+          return HttpResponse.json({ message: 'Title is required' }, { status: 400 });
         })
       );
 
@@ -286,10 +274,7 @@ describe('forumApi - Posts', () => {
     it('should handle unauthorized post creation', async () => {
       server.use(
         http.post(`${BASE_URL}/courses/course-1/posts`, () => {
-          return HttpResponse.json(
-            { message: 'Must be enrolled to post' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Must be enrolled to post' }, { status: 403 });
         })
       );
 
@@ -357,10 +342,7 @@ describe('forumApi - Posts', () => {
     it('should handle 403 when user cannot edit post', async () => {
       server.use(
         http.patch(`${BASE_URL}/posts/post-1`, () => {
-          return HttpResponse.json(
-            { message: 'Cannot edit another users post' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Cannot edit another users post' }, { status: 403 });
         })
       );
 
@@ -375,10 +357,7 @@ describe('forumApi - Posts', () => {
     it('should handle post not found', async () => {
       server.use(
         http.patch(`${BASE_URL}/posts/nonexistent`, () => {
-          return HttpResponse.json(
-            { message: 'Post not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Post not found' }, { status: 404 });
         })
       );
 
@@ -425,10 +404,7 @@ describe('forumApi - Posts', () => {
     it('should handle post not found', async () => {
       server.use(
         http.delete(`${BASE_URL}/posts/nonexistent`, () => {
-          return HttpResponse.json(
-            { message: 'Post not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Post not found' }, { status: 404 });
         })
       );
 
@@ -505,10 +481,7 @@ describe('forumApi - Replies', () => {
     it('should handle validation errors', async () => {
       server.use(
         http.post(`${BASE_URL}/posts/post-1/replies`, () => {
-          return HttpResponse.json(
-            { message: 'Content cannot be empty' },
-            { status: 400 }
-          );
+          return HttpResponse.json({ message: 'Content cannot be empty' }, { status: 400 });
         })
       );
 
@@ -523,10 +496,7 @@ describe('forumApi - Replies', () => {
     it('should handle post not found', async () => {
       server.use(
         http.post(`${BASE_URL}/posts/nonexistent/replies`, () => {
-          return HttpResponse.json(
-            { message: 'Post not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Post not found' }, { status: 404 });
         })
       );
 
@@ -566,10 +536,7 @@ describe('forumApi - Replies', () => {
     it('should handle 403 when user cannot edit reply', async () => {
       server.use(
         http.patch(`${BASE_URL}/replies/reply-1`, () => {
-          return HttpResponse.json(
-            { message: 'Cannot edit another users reply' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Cannot edit another users reply' }, { status: 403 });
         })
       );
 
@@ -584,10 +551,7 @@ describe('forumApi - Replies', () => {
     it('should handle reply not found', async () => {
       server.use(
         http.patch(`${BASE_URL}/replies/nonexistent`, () => {
-          return HttpResponse.json(
-            { message: 'Reply not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Reply not found' }, { status: 404 });
         })
       );
 
@@ -634,10 +598,7 @@ describe('forumApi - Replies', () => {
     it('should handle reply not found', async () => {
       server.use(
         http.delete(`${BASE_URL}/replies/nonexistent`, () => {
-          return HttpResponse.json(
-            { message: 'Reply not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Reply not found' }, { status: 404 });
         })
       );
 
@@ -690,10 +651,7 @@ describe('forumApi - Replies', () => {
     it('should handle reply not found', async () => {
       server.use(
         http.post(`${BASE_URL}/replies/nonexistent/mark-answer`, () => {
-          return HttpResponse.json(
-            { message: 'Reply not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Reply not found' }, { status: 404 });
         })
       );
 
@@ -794,10 +752,7 @@ describe('forumApi - Moderation', () => {
     it('should handle validation errors', async () => {
       server.use(
         http.post(`${BASE_URL}/moderation/flag`, () => {
-          return HttpResponse.json(
-            { message: 'Invalid content type' },
-            { status: 400 }
-          );
+          return HttpResponse.json({ message: 'Invalid content type' }, { status: 400 });
         })
       );
 
@@ -812,10 +767,7 @@ describe('forumApi - Moderation', () => {
     it('should handle content not found', async () => {
       server.use(
         http.post(`${BASE_URL}/moderation/flag`, () => {
-          return HttpResponse.json(
-            { message: 'Content not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Content not found' }, { status: 404 });
         })
       );
 
@@ -830,10 +782,7 @@ describe('forumApi - Moderation', () => {
     it('should handle duplicate flag attempts', async () => {
       server.use(
         http.post(`${BASE_URL}/moderation/flag`, () => {
-          return HttpResponse.json(
-            { message: 'Already flagged by this user' },
-            { status: 409 }
-          );
+          return HttpResponse.json({ message: 'Already flagged by this user' }, { status: 409 });
         })
       );
 
