@@ -1,4 +1,4 @@
-import { UserProfile } from './user.types';
+import { UserProfile, UserRole } from './user.types';
 
 export interface AuthResponse {
   accessToken: string;
@@ -78,4 +78,3 @@ export interface ApiKeyResponse {
   lastUsedAt?: Date;
 }
 
-export type UserRole = 'student' | 'instructor' | 'admin';

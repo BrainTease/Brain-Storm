@@ -15,6 +15,9 @@
  *   const users = UserFactory.createMany(5);
  */
 
+import type { UserRole } from '../user.types';
+import type { CourseStatus } from '../course.types';
+
 export * from './determinism';
 export * from './stellar';
 
@@ -83,9 +86,7 @@ function randomRecent(): Date {
 // Type definitions matching the canonical shapes in packages/types/src
 // ---------------------------------------------------------------------------
 
-export type UserRole = 'student' | 'instructor' | 'admin';
 export type EnrollmentStatus = 'active' | 'completed' | 'dropped';
-export type CourseStatus = 'draft' | 'scheduled' | 'published';
 
 /**
  * Canonical test User shape.
