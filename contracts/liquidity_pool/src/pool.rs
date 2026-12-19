@@ -1,5 +1,10 @@
 // Liquidity Pool Module (Issue #1002)
 // Handles pool initialization, liquidity provision, and reserve management
+//
+// Rounding Direction (Issue #1665):
+// - Liquidity calculations use floor division (checked_mul_div_i128) 
+// - Reserve calculations round conservatively to protect LP positions
+// - Swap outputs always round down to prevent over-distribution
 
 use brain_storm_shared::math::{
     checked_add_i128, checked_mul_div_i128, checked_mul_i128, checked_sub_i128,
@@ -163,7 +168,13 @@ pub fn add_liquidity(
     liquidity_minted
 }
 
-pub fn remove_liquidity(env: &Env, provider: Address, liquidity: i128) -> (i128, i128) {
+pub fn remove_liquidity(
+    env: &Env,
+    provider: Address,
+    liquidity: i128,
+    amount_a_min: i128,
+    amount_b_min: i128,
+) -> (i128, i128) {
     let _guard = ReentrancyGuard::enter(env, &DataKey::ReentrancyGuard);
     provider.require_auth();
 
@@ -173,6 +184,10 @@ pub fn remove_liquidity(env: &Env, provider: Address, liquidity: i128) -> (i128,
         "Removing liquidity is disabled"
     );
     assert!(liquidity > 0, "Liquidity must be positive");
+    assert!(
+        amount_a_min >= 0 && amount_b_min >= 0,
+        "Minimum amounts must be non-negative"
+    );
 
     let liquidity_key = DataKey::Liquidity(provider.clone());
     let user_liquidity: i128 = env
@@ -200,10 +215,15 @@ pub fn remove_liquidity(env: &Env, provider: Address, liquidity: i128) -> (i128,
 
     assert!(total_liquidity > 0, "Pool has no liquidity");
 
+    // Apply rounding down (floor) for conservative slippage calculations (issue #1665)
     let amount_a = checked_mul_div_i128(liquidity, reserve_a, total_liquidity);
     let amount_b = checked_mul_div_i128(liquidity, reserve_b, total_liquidity);
 
     assert!(amount_a > 0 && amount_b > 0, "Insufficient amounts");
+    
+    // Enforce minimum output amounts (issue #1665)
+    assert!(amount_a >= amount_a_min, "Insufficient A amount");
+    assert!(amount_b >= amount_b_min, "Insufficient B amount");
 
     env.storage()
         .persistent()

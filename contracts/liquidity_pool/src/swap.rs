@@ -1,5 +1,10 @@
 // Swap Module (Issue #1002)
 // Handles constant-product AMM swaps and swap history tracking
+// 
+// Rounding Direction (Issue #1665):
+// - Output amounts are rounded down (floor) to conservative calculate min-out requirements
+// - This protects liquidity providers and users from unexpected slippage
+// - The checked_div_i128 function implements floor division by default
 
 use brain_storm_shared::math::{
     checked_add_i128, checked_add_u32, checked_div_i128, checked_mul_div_i128, checked_mul_i128,

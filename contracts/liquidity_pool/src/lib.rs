@@ -44,8 +44,14 @@ impl LiquidityPoolContract {
     }
 
     /// Remove liquidity from the pool (delegated to pool module)
-    pub fn remove_liquidity(env: Env, provider: Address, liquidity: i128) -> (i128, i128) {
-        pool::remove_liquidity(&env, provider, liquidity)
+    pub fn remove_liquidity(
+        env: Env,
+        provider: Address,
+        liquidity: i128,
+        amount_a_min: i128,
+        amount_b_min: i128,
+    ) -> (i128, i128) {
+        pool::remove_liquidity(&env, provider, liquidity, amount_a_min, amount_b_min)
     }
 
     /// Execute a swap (delegated to swap module)
