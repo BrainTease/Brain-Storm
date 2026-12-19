@@ -1,8 +1,12 @@
+import { randomBytes } from 'crypto';
 import { Module, ValidationPipe } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { Test } from '@nestjs/testing';
 import { validationSchema } from './validation.schema';
 import configuration from './configuration';
+
+// Generated per run so no JWT secret literal is committed (#1705).
+const TEST_JWT_SECRET = randomBytes(32).toString('hex');
 
 describe('Configuration Module — Fail-Fast Startup Validation', () => {
   it('should succeed with all required environment variables', async () => {
@@ -10,7 +14,7 @@ describe('Configuration Module — Fail-Fast Startup Validation', () => {
     process.env.DATABASE_USER = 'test';
     process.env.DATABASE_PASSWORD = 'test';
     process.env.DATABASE_NAME = 'test';
-    process.env.JWT_SECRET = 'test-secret-that-is-long-enough';
+    process.env.JWT_SECRET = TEST_JWT_SECRET;
     process.env.REDIS_URL = 'redis://localhost:6379';
     process.env.EMAIL_HOST = 'smtp.example.com';
     process.env.EMAIL_USER = 'test@example.com';
@@ -42,7 +46,7 @@ describe('Configuration Module — Fail-Fast Startup Validation', () => {
     process.env.DATABASE_USER = 'test';
     process.env.DATABASE_PASSWORD = 'test';
     process.env.DATABASE_NAME = 'test';
-    process.env.JWT_SECRET = 'test-secret-that-is-long-enough';
+    process.env.JWT_SECRET = TEST_JWT_SECRET;
     process.env.REDIS_URL = 'redis://localhost:6379';
     process.env.EMAIL_HOST = 'smtp.example.com';
     process.env.EMAIL_USER = 'test@example.com';
@@ -104,7 +108,7 @@ describe('Configuration Module — Fail-Fast Startup Validation', () => {
     process.env.DATABASE_USER = 'test';
     process.env.DATABASE_PASSWORD = 'test';
     process.env.DATABASE_NAME = 'test';
-    process.env.JWT_SECRET = 'test-secret-that-is-long-enough';
+    process.env.JWT_SECRET = TEST_JWT_SECRET;
     process.env.REDIS_URL = 'redis://localhost:6379';
     process.env.EMAIL_HOST = 'smtp.example.com';
     process.env.EMAIL_USER = 'test@example.com';
@@ -143,7 +147,7 @@ describe('Configuration Module — Fail-Fast Startup Validation', () => {
     process.env.DATABASE_USER = 'test';
     process.env.DATABASE_PASSWORD = 'test';
     process.env.DATABASE_NAME = 'test';
-    process.env.JWT_SECRET = 'test-secret-that-is-long-enough';
+    process.env.JWT_SECRET = TEST_JWT_SECRET;
     process.env.REDIS_URL = 'redis://localhost:6379';
     process.env.EMAIL_HOST = 'smtp.example.com';
     process.env.EMAIL_USER = 'test@example.com';

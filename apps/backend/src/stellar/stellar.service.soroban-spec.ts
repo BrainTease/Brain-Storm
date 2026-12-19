@@ -1,11 +1,15 @@
 import { execSync } from 'child_process';
 import * as path from 'path';
-
 import { CacheModule } from '@nestjs/cache-manager';
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
+import { Keypair } from '@stellar/stellar-sdk';
 
 import { StellarService } from './stellar.service';
+
+// Fallback signer for the spec only; generated per run, never committed (#1705).
+const FALLBACK_TEST_STELLAR_SECRET = Keypair.random().secret();
+
 /**
  * Soroban Testnet Integration Tests
  *
@@ -63,7 +67,7 @@ describe('StellarService - Soroban Testnet (Integration)', () => {
                 'stellar.sorobanRpcUrl': 'http://localhost:8000',
                 'stellar.secretKey':
                   process.env.STELLAR_SECRET_KEY ||
-                  'SAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+                  FALLBACK_TEST_STELLAR_SECRET,
                 'stellar.contractId': process.env.ANALYTICS_CONTRACT_ID || '',
               };
               return config[key];

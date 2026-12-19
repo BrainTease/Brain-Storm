@@ -1,5 +1,9 @@
+import { randomBytes } from 'crypto';
 import configuration from './configuration';
 import { validationSchema } from './validation.schema';
+
+// Generated per run so no JWT secret literal is committed (#1705).
+const TEST_JWT_SECRET = randomBytes(32).toString('hex');
 
 describe('typed configuration validation (#1641)', () => {
   it('maps validated environment values into typed nested configuration', () => {
@@ -8,7 +12,7 @@ describe('typed configuration validation (#1641)', () => {
       DATABASE_USER: 'app',
       DATABASE_PASSWORD: 'secret',
       DATABASE_NAME: 'brainstorm',
-      JWT_SECRET: 'this-is-a-long-enough-secret',
+      JWT_SECRET: TEST_JWT_SECRET,
       REDIS_URL: 'redis://cache:6379',
       STELLAR_SECRET_KEY: 'SXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
       EMAIL_HOST: 'smtp.example.com',
@@ -42,7 +46,7 @@ describe('typed configuration validation (#1641)', () => {
   it('rejects malformed typed settings before configuration is consumed', () => {
     const { error } = validationSchema.validate({
       DATABASE_HOST: 'localhost', DATABASE_USER: 'app', DATABASE_PASSWORD: 'secret',
-      DATABASE_NAME: 'db', JWT_SECRET: 'this-is-a-long-enough-secret',
+      DATABASE_NAME: 'db', JWT_SECRET: TEST_JWT_SECRET,
       REDIS_URL: 'redis://localhost:6379', STELLAR_SECRET_KEY: 'SXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
       EMAIL_HOST: 'smtp.example.com', EMAIL_USER: 'mailer@example.com', EMAIL_PASS: 'secret',
       PORT: 'not-a-port',
