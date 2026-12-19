@@ -20,6 +20,7 @@ pub mod oracle;
 pub mod pagination;
 pub mod pausable;
 pub mod reentrancy;
+pub mod storage_helpers;
 pub mod ttl;
 pub mod upgrade;
 pub mod validation;

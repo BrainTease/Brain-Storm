@@ -18,6 +18,7 @@ pub enum DataKey {
     Revocation(u64),                     // id → RevocationRecord
     Transferable(u64),                   // id → bool (opt-in transferability)
     CertificateMetadata(u64),            // id → CertificateMetadata (extended metadata)
+    IssuanceRecord(Address, Symbol),     // (recipient, course_id) → bool (prevents duplicate issuance, issue #1666)
 }
 
 // =============================================================================
