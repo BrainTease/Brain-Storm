@@ -428,3 +428,11 @@ export class PaymentFactory {
     return Array.from({ length: count }, () => this.create(overrides));
   }
 }
+
+// ---------------------------------------------------------------------------
+// Shared auth, API-call and custom-matcher helpers (issue #1695)
+// ---------------------------------------------------------------------------
+
+export * from './auth';
+export * from './api';
+export * from './matchers';

@@ -26,7 +26,7 @@ describe('Stellar test factories', () => {
       courseId: 'course-fixed',
       issuedAt: 1_704_067_200,
     });
-    expect(first.credentialId).not.toBe(second.credentialId);
-    expect(first.txHash).not.toBe(second.txHash);
+    expect(first?.credentialId).not.toBe(second?.credentialId);
+    expect(first?.txHash).not.toBe(second?.txHash);
   });
 });
