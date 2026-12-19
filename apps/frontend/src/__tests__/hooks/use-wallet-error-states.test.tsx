@@ -10,8 +10,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useWallet, createWalletService, type WalletAdapter } from '@/hooks/useWallet';
 import * as walletModule from '@/lib/wallet';
 
+type CoreValue = ReturnType<typeof walletModule.useWallet>;
+
 vi.mock('@/lib/wallet', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/lib/wallet')>();
+  const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, useWallet: vi.fn() };
 });
 
@@ -46,12 +48,15 @@ function makeAdapter(overrides: Partial<WalletAdapter> = {}): WalletAdapter {
 
 describe('useWallet (#1689) error states', () => {
   beforeEach(() => {
-    vi.mocked(walletModule.useWallet).mockReturnValue({ ...baseCore } as any);
+    vi.mocked(walletModule.useWallet).mockReturnValue({ ...baseCore } as unknown as CoreValue);
   });
 
   it('surfaces a core wallet error unchanged', () => {
     const coreError = new Error('Freighter not installed');
-    vi.mocked(walletModule.useWallet).mockReturnValue({ ...baseCore, error: coreError } as any);
+    vi.mocked(walletModule.useWallet).mockReturnValue({
+      ...baseCore,
+      error: coreError,
+    } as unknown as CoreValue);
 
     const { result } = renderHook(() => useWallet({ adapter: makeAdapter() }));
 

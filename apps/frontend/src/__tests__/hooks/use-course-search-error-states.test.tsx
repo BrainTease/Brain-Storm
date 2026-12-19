@@ -51,7 +51,13 @@ describe('useCourseSearch (#1689) error states and paging', () => {
     setSize.mockClear();
     capturedKey = undefined;
     capturedFetcher = undefined;
-    swrState = { data: undefined, error: undefined, isLoading: false, isValidating: false, size: 1 };
+    swrState = {
+      data: undefined,
+      error: undefined,
+      isLoading: false,
+      isValidating: false,
+      size: 1,
+    };
   });
 
   afterEach(() => {
@@ -86,6 +92,22 @@ describe('useCourseSearch (#1689) error states and paging', () => {
     renderHook(() => useCourseSearch());
 
     await expect(capturedFetcher!('/courses?page=1')).rejects.toThrow('Network down');
+  });
+});
+
+describe('useCourseSearch (#1689) request keys and paging', () => {
+  beforeEach(() => {
+    push.mockClear();
+    setSize.mockClear();
+    capturedKey = undefined;
+    capturedFetcher = undefined;
+    swrState = {
+      data: undefined,
+      error: undefined,
+      isLoading: false,
+      isValidating: false,
+      size: 1,
+    };
   });
 
   it('builds a null key once a previous page comes back empty (stops paging)', () => {
