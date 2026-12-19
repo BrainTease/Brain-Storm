@@ -27,6 +27,9 @@ pub mod validation;
 #[cfg(any(test, feature = "testutils"))]
 pub mod test_helpers;
 
+#[cfg(test)]
+mod wasm_size_tests;
+
 // Re-export commonly used items
 pub use constants::{BASIS_POINTS_DENOMINATOR, PRECISION_SCALE_12};
 pub use errors::SharedError;

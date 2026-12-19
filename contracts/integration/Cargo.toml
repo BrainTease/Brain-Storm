@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dev-dependencies]
-soroban-sdk = { version = "21.0.0", features = ["testutils"] }
+soroban-sdk = { workspace = true, features = ["testutils"] }
 brain-storm-analytics = { path = "../analytics" }
 brain-storm-grants = { path = "../grants" }
 brain-storm-token = { path = "../token" }

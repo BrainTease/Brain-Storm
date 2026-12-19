@@ -68,6 +68,21 @@ pub const STORAGE_TTL_THRESHOLD: u32 = 100;
 /// [`STORAGE_TTL_THRESHOLD`].
 pub const STORAGE_TTL_EXTEND_TO: u32 = 500;
 
+// ── Issue #1669: Consistent TTL Extension Strategy ──────────────────────────
+/// Alias for [`STORAGE_TTL_THRESHOLD`] for use in TTL extension helpers.
+///
+/// This constant defines the minimum remaining TTL (in ledgers) at which an
+/// entry will be automatically extended. When an entry's remaining TTL falls
+/// below this threshold, it is bumped to [`TTL_EXTEND_TO`].
+pub const TTL_THRESHOLD: u32 = STORAGE_TTL_THRESHOLD;
+
+/// Alias for [`STORAGE_TTL_EXTEND_TO`] for use in TTL extension helpers.
+///
+/// This constant defines the target TTL (in ledgers) that entries are extended to
+/// once they fall below [`TTL_THRESHOLD`]. Provides a consistent, centralized
+/// policy for TTL extension across all contracts in the workspace.
+pub const TTL_EXTEND_TO: u32 = STORAGE_TTL_EXTEND_TO;
+
 #[cfg(test)]
 mod tests {
     use super::*;
