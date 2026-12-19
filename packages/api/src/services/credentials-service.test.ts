@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { CredentialsService, Credential, EncryptionService } from './CredentialsService'
+import { CredentialsService, Credential, EncryptionService } from './credentials-service'
 
 describe('CredentialsService', () => {
   let mockEncryptionService: EncryptionService

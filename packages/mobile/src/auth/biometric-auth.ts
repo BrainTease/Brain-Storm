@@ -4,7 +4,7 @@
  */
 
 import * as LocalAuthentication from 'expo-local-authentication';
-import { setSecureItem, getSecureItem, KEYS } from './secureStorage';
+import { setSecureItem, getSecureItem, KEYS } from './secure-storage';
 
 export interface BiometricResult {
   success: boolean;

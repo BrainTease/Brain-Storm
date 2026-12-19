@@ -12,7 +12,7 @@ jest.mock('expo-linking', () => require('../../__mocks__/expo-linking'));
 jest.mock('expo-secure-store', () => require('../../__mocks__/expo-secure-store'));
 
 import { renderHook, act } from '@testing-library/react-hooks';
-import { useWallet } from '../../../wallet/useWallet';
+import { useWallet } from '../../../wallet/use-wallet';
 
 describe('useWallet hook', () => {
   beforeEach(() => {

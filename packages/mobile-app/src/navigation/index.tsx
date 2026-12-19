@@ -2,9 +2,9 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { DiscoveryScreen } from '../screens/DiscoveryScreen';
-import { CourseDetailScreen } from '../screens/CourseDetailScreen';
-import { ProfileScreen } from '../screens/ProfileScreen';
+import { DiscoveryScreen } from '../screens/discovery-screen';
+import { CourseDetailScreen } from '../screens/course-detail-screen';
+import { ProfileScreen } from '../screens/profile-screen';
 
 import type { MainTabParamList, RootStackParamList } from './types';
 

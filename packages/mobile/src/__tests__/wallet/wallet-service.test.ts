@@ -14,7 +14,7 @@ jest.mock('expo-linking', () => require('../__mocks__/expo-linking'));
 jest.mock('expo-secure-store', () => require('../__mocks__/expo-secure-store'));
 
 // Import after mocks are set up
-import { MobileWalletService } from '../../wallet/walletService';
+import { MobileWalletService } from '../../wallet/wallet-service';
 
 describe('MobileWalletService', () => {
   let service: MobileWalletService;

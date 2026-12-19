@@ -5,7 +5,7 @@ import {
   CourseEnrollment,
   CourseRepository,
   EnrollmentRepository,
-} from '../services/CoursesService';
+} from '../services/courses-service';
 
 describe('CoursesService', () => {
   let coursesService: CoursesService;

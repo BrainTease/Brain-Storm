@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { AuthService, AuthCredentials, AuthResult } from '../services/AuthService';
+import { AuthService, AuthCredentials, AuthResult } from '../services/auth-service';
 
 describe('AuthService', () => {
   let authService: AuthService;

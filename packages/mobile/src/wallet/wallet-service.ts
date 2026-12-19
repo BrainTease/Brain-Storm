@@ -1,5 +1,5 @@
 import * as Linking from 'expo-linking';
-import { setSecureItem, getSecureItem, deleteSecureItem } from '../auth/secureStorage';
+import { setSecureItem, getSecureItem, deleteSecureItem } from '../auth/secure-storage';
 
 export interface WalletConnection {
   publicKey: string;

@@ -5,7 +5,7 @@
  * coverage on runtime-emitting code in packages/types.
  */
 
-import { ErrorCode } from './error.types';
+import { ErrorCode } from './error-types';
 
 describe('ErrorCode enum', () => {
   it('has VALIDATION_ERROR', () => {

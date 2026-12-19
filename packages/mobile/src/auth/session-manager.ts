@@ -3,7 +3,7 @@
  * Handles session lifecycle, timeout, and lock functionality
  */
 
-import { storeTokens, clearTokens, getTokens, hasValidTokens } from './secureStorage';
+import { storeTokens, clearTokens, getTokens, hasValidTokens } from './secure-storage';
 import {
   authenticateWithBiometrics,
   checkBiometricAvailability,
@@ -14,7 +14,7 @@ import {
   unlockSession,
   isSessionLocked,
   unlockWithBiometrics,
-} from './biometricAuth';
+} from './biometric-auth';
 
 const DEFAULT_SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutes
 
@@ -133,7 +133,7 @@ function clearSessionTimer(): void {
  * Set user ID in storage
  */
 async function setUserId(userId: string): Promise<void> {
-  const { setSecureItem, KEYS } = await import('./secureStorage');
+  const { setSecureItem, KEYS } = await import('./secure-storage');
   await setSecureItem(KEYS.USER_ID, userId);
 }
 

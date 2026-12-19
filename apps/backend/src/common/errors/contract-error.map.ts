@@ -7,7 +7,7 @@ import {
   ErrorResponse,
   ErrorCodes,
   toErrorResponse,
-} from '@brain-storm/types/src/error.types';
+} from '@brain-storm/types/src/error-types';
 
 /**
  * Numeric codes mirror the on-chain enum variants 1:1.

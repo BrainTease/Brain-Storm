@@ -3,7 +3,7 @@ import {
   CredentialsService,
   Credential,
   EncryptionService,
-} from '../services/CredentialsService';
+} from '../services/credentials-service';
 
 describe('CredentialsService', () => {
   let credentialsService: CredentialsService;
