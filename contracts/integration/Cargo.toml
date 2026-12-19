@@ -11,6 +11,8 @@ brain-storm-token = { path = "../token" }
 brain-storm-shared = { path = "../shared" }
 brain-storm-escrow = { path = "../escrow" }
 market = { path = "../market" }
+brain-storm-certificate = { path = "../certificate" }
+registry = { path = "../registry" }
 
 [lints]
 workspace = true
