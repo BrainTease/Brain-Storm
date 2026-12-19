@@ -57,6 +57,19 @@ For multi-step features, break them into smaller issues or create a GitHub proje
 
 Branch names must be lowercase and use hyphens, not underscores.
 
+## File and Naming Conventions
+
+These conventions are enforced by `npm run lint:naming` (`scripts/check-naming.sh`) and the root ESLint config (`filenames/match-regex`).
+
+- **Source files** (`.ts`, `.tsx`) use **kebab-case**: `auth-service.ts`, `use-wallet.ts`, `course-detail-screen.tsx`.
+- **Test files** keep the source base name with a `.test` or `.spec` suffix: `auth-service.test.ts`.
+- **Dotted suffixes are not used** for type modules. Use `error-types.ts`, not `error.types.ts`.
+- **React components and hooks** are named in PascalCase / camelCase *inside* the file; only the filename is kebab-case.
+- **Framework special files** (for example `App.tsx`, `vitest.config.ts`) follow the tool's required name and are exempt; they are listed in `scripts/check-naming.sh`.
+- Keep directory names kebab-case as well.
+
+To add a new exemption, update `scripts/check-naming.sh` and document the reason in the PR. Do not add new exemptions for convenience.
+
 ## Commit Message Format (Conventional Commits)
 
 We enforce [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) via `commitlint`. Every commit message must follow this structure:
