@@ -19,6 +19,7 @@ use soroban_sdk::{contract, contractimpl, Address, Env, Symbol, Vec};
 use brain_storm_shared::access;
 use brain_storm_shared::events;
 use brain_storm_shared::pagination::{paginate, MAX_PAGE_SIZE};
+use brain_storm_shared::storage_helpers;
 
 mod types;
 pub use types::*;
@@ -114,18 +115,12 @@ impl RegistryContract {
         setter.require_auth();
         Self::assert_admin_or_curator(&env, &setter);
 
-        let mut skills: Vec<Symbol> = env
-            .storage()
-            .persistent()
-            .get(&DataKey::CertifiedSkills(user.clone()))
-            .unwrap_or_else(|| Vec::new(&env));
-
-        if !skills.iter().any(|s| s == skill) {
-            skills.push_back(skill.clone());
-            env.storage()
-                .persistent()
-                .set(&DataKey::CertifiedSkills(user.clone()), &skills);
-        }
+        // Use shared storage helper to add skill (issue #1667)
+        storage_helpers::add_symbol_to_list(
+            &env,
+            &DataKey::CertifiedSkills(user.clone()),
+            &skill,
+        );
 
         env.storage()
             .persistent()
@@ -140,21 +135,12 @@ impl RegistryContract {
         setter.require_auth();
         Self::assert_admin_or_curator(&env, &setter);
 
-        let skills: Vec<Symbol> = env
-            .storage()
-            .persistent()
-            .get(&DataKey::CertifiedSkills(user.clone()))
-            .unwrap_or_else(|| Vec::new(&env));
-
-        let mut updated = Vec::new(&env);
-        for s in skills.iter() {
-            if s != skill {
-                updated.push_back(s);
-            }
-        }
-        env.storage()
-            .persistent()
-            .set(&DataKey::CertifiedSkills(user.clone()), &updated);
+        // Use shared storage helper to remove skill (issue #1667)
+        storage_helpers::remove_symbol_from_list(
+            &env,
+            &DataKey::CertifiedSkills(user.clone()),
+            &skill,
+        );
         env.storage()
             .persistent()
             .remove(&DataKey::SkillExpiry(user.clone(), skill.clone()));

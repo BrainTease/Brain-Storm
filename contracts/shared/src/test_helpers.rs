@@ -1,4 +1,4 @@
-//! Shared test setup for contract test suites (#102).
+//! Shared test setup for contract test suites (#102, #1668).
 //!
 //! Every contract test used to repeat the same three lines:
 //!
@@ -11,6 +11,12 @@
 //! [`TestContext`] bundles that setup so tests only declare the accounts and
 //! contracts they actually care about. This module is only compiled for tests
 //! or when the `testutils` feature is enabled, so it never ships in wasm.
+//!
+//! Issue #1668 expanded this module with:
+//! - `accounts()` helper to create multiple test accounts
+//! - `contract_setup` module with common initialization patterns
+//! - Standardized multi-account and multi-admin setup helpers
+//! - Reduction of per-crate boilerplate
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
 
@@ -55,11 +61,82 @@ impl TestContext {
     pub fn account(&self) -> Address {
         generate_address(&self.env)
     }
+    
+    /// Create multiple accounts at once (issue #1668).
+    pub fn accounts(&self, count: usize) -> Vec<Address> {
+        let mut accounts = Vec::new();
+        for _ in 0..count {
+            accounts.push(generate_address(&self.env));
+        }
+        accounts
+    }
 }
 
 impl Default for TestContext {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+/// Contract initialization helpers for common patterns (issue #1668).
+pub mod contract_setup {
+    use super::*;
+    
+    /// Helper for initializing a contract with admin.
+    /// 
+    /// Usage:
+    /// ```ignore
+    /// let ctx = TestContext::new();
+    /// let (env, admin) = contract_setup::basic_setup();
+    /// ```
+    pub fn basic_setup() -> (Env, Address) {
+        let ctx = TestContext::new();
+        (ctx.env, ctx.admin)
+    }
+    
+    /// Helper for multi-admin or multi-account setup (issue #1668).
+    pub fn multi_account_setup(admin_count: usize, user_count: usize) -> (Env, Vec<Address>, Vec<Address>) {
+        let env = setup_env();
+        let mut admins = Vec::new();
+        let mut users = Vec::new();
+        
+        for _ in 0..admin_count {
+            admins.push(generate_address(&env));
+        }
+        for _ in 0..user_count {
+            users.push(generate_address(&env));
+        }
+        
+        (env, admins, users)
+    }
+}
+
+/// Common test assertions and invariants (issue #1668).
+pub mod assertions {
+    use super::*;
+    
+    /// Assert that an operation preserves invariants (non-negative balances, conservation).
+    pub fn assert_invariants_preserved(balances_before: &[i128], balances_after: &[i128]) {
+        // All balances must remain non-negative
+        for balance in balances_after {
+            assert!(*balance >= 0, "negative balance detected: {}", balance);
+        }
+        
+        // Total must be conserved
+        let total_before: i128 = balances_before.iter().sum();
+        let total_after: i128 = balances_after.iter().sum();
+        assert_eq!(total_before, total_after, "value creation/destruction detected");
+    }
+    
+    /// Assert that all addresses in a list are distinct (no duplicates).
+    pub fn assert_no_duplicates(addresses: &[Address]) {
+        for (i, addr_i) in addresses.iter().enumerate() {
+            for (j, addr_j) in addresses.iter().enumerate() {
+                if i != j {
+                    assert_ne!(addr_i, addr_j, "duplicate address at indices {} and {}", i, j);
+                }
+            }
+        }
     }
 }
 

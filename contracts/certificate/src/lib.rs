@@ -4,7 +4,7 @@ use soroban_sdk::{contract, contractimpl, Address, Env, String, Symbol};
 mod types;
 pub use types::*;
 
-use brain_storm_shared::{access, events, upgrade};
+use brain_storm_shared::{access, events, upgrade, validation};
 
 // =============================================================================
 // Contract
@@ -46,6 +46,16 @@ impl CertificateContract {
         metadata_url: String,
     ) -> u64 {
         access::require_admin(&env, &admin, &DataKey::Admin);
+        
+        // Input validation (issue #1666)
+        validation::require_valid_metadata_uri(&metadata_url);
+        
+        // Prevent duplicate issuance (issue #1666)
+        let issuance_key = DataKey::IssuanceRecord(recipient.clone(), course_id.clone());
+        assert!(
+            !env.storage().persistent().has(&issuance_key),
+            "Certificate already issued for this recipient and course"
+        );
 
         let id: u64 = env.storage().instance().get(&DataKey::NextId).unwrap();
         let cert = CertificateRecord {
@@ -69,6 +79,9 @@ impl CertificateContract {
             .unwrap_or_else(|| soroban_sdk::vec![&env]);
         certs.push_back(id);
         env.storage().persistent().set(&owner_key, &certs);
+
+        // Record issuance to prevent duplicate (issue #1666)
+        env.storage().persistent().set(&issuance_key, &true);
 
         // Increment counter
         env.storage()
@@ -243,6 +256,11 @@ impl CertificateContract {
             env.storage().persistent().has(&DataKey::Certificate(cert_id)),
             "Certificate not found"
         );
+
+        // Input validation (issue #1666)
+        validation::require_non_empty_string(&issuer_name);
+        validation::require_reasonable_metadata_size(&skills, 500); // skills field max 500 bytes
+        validation::require_valid_grade(&grade);
 
         let metadata = CertificateMetadata {
             certificate_id: cert_id,
