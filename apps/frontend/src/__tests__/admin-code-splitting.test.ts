@@ -18,14 +18,12 @@ describe('Admin Routes Code Splitting', () => {
     });
 
     it('should dynamically import CourseApprovalList component', () => {
-      const CourseApprovalList = () =>
-        import('@/components/admin/CourseApprovalList');
+      const CourseApprovalList = () => import('@/components/admin/CourseApprovalList');
       expect(CourseApprovalList).toBeDefined();
     });
 
     it('should dynamically import ModerationQueue component', () => {
-      const ModerationQueue = () =>
-        import('@/components/admin/ModerationQueue');
+      const ModerationQueue = () => import('@/components/admin/ModerationQueue');
       expect(ModerationQueue).toBeDefined();
     });
 
@@ -54,11 +52,11 @@ describe('Admin Routes Code Splitting', () => {
       const mainChunkDeps = ['react', 'next', 'react-dom'];
       const adminOnlyDeps = ['admin-component-1'];
 
-      mainChunkDeps.forEach(dep => {
+      mainChunkDeps.forEach((dep) => {
         expect(mainChunkDeps).toContain(dep);
       });
 
-      adminOnlyDeps.forEach(dep => {
+      adminOnlyDeps.forEach((dep) => {
         expect(mainChunkDeps).not.toContain(dep);
       });
     });
@@ -109,9 +107,7 @@ describe('Admin API and Performance', () => {
 describe('Admin Error Handling and Protection', () => {
   describe('error handling for missing admin chunk', () => {
     it('should handle chunk load failure', async () => {
-      const loadAdminChunk = jest
-        .fn()
-        .mockRejectedValue(new Error('Chunk load failed'));
+      const loadAdminChunk = jest.fn().mockRejectedValue(new Error('Chunk load failed'));
 
       await expect(loadAdminChunk()).rejects.toThrow('Chunk load failed');
     });

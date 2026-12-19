@@ -234,9 +234,7 @@ export class AuthService {
       }
 
       // Decode payload
-      const payload: TokenPayload = JSON.parse(
-        Buffer.from(payloadBase64, 'base64').toString()
-      );
+      const payload: TokenPayload = JSON.parse(Buffer.from(payloadBase64, 'base64').toString());
 
       // Check expiration
       const now = Math.floor(Date.now() / 1000);

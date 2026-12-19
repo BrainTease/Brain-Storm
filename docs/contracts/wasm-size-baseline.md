@@ -31,27 +31,27 @@ contract grew by more than the threshold or changed status.
 
 ## Results
 
-| Contract | Package | Status | Size (bytes) | Size (KiB) | SHA256 |
-|---|---|---|---:|---:|---|
-| analytics | brain-storm-analytics | ok | 49877 | 48.7 | `8d4e38223b77cc09` |
-| badges | badges | failed | — | — | — |
-| buyback | buyback | failed | — | — | — |
-| certificate | brain-storm-certificate | ok | 37188 | 36.3 | `ec2203581cf45769` |
-| credential_metadata | credential_metadata | failed | — | — | — |
-| dispute | dispute | failed | — | — | — |
-| governance | brain-storm-governance | ok | 71382 | 69.7 | `52d6e887cc703291` |
-| grants | brain-storm-grants | ok | 39901 | 39.0 | `60b17b36cda9651b` |
-| integration | brain-storm-integration | skip | — | — | — |
-| liquidity_pool | liquidity_pool | failed | — | — | — |
-| market | market | failed | — | — | — |
-| nft | brain-storm-nft | ok | 44133 | 43.1 | `d8c56964b255dbf6` |
-| registry | registry | failed | — | — | — |
-| reputation | reputation | failed | — | — | — |
-| royalty_distribution | royalty_distribution | ok | 35411 | 34.6 | `5d0497a394dc5dd5` |
-| scholarship_fund | scholarship_fund | ok | 36940 | 36.1 | `6a2a70c61eee3066` |
-| shared | brain-storm-shared | ok | 49465 | 48.3 | `a0c29e235b7fa9a2` |
-| token | brain-storm-token | ok | 36643 | 35.8 | `80afc5768d943c93` |
-| token_restrictions | token_restrictions | ok | 33920 | 33.1 | `b62098898b1cfb07` |
+| Contract             | Package                 | Status | Size (bytes) | Size (KiB) | SHA256             |
+| -------------------- | ----------------------- | ------ | -----------: | ---------: | ------------------ |
+| analytics            | brain-storm-analytics   | ok     |        49877 |       48.7 | `8d4e38223b77cc09` |
+| badges               | badges                  | failed |            — |          — | —                  |
+| buyback              | buyback                 | failed |            — |          — | —                  |
+| certificate          | brain-storm-certificate | ok     |        37188 |       36.3 | `ec2203581cf45769` |
+| credential_metadata  | credential_metadata     | failed |            — |          — | —                  |
+| dispute              | dispute                 | failed |            — |          — | —                  |
+| governance           | brain-storm-governance  | ok     |        71382 |       69.7 | `52d6e887cc703291` |
+| grants               | brain-storm-grants      | ok     |        39901 |       39.0 | `60b17b36cda9651b` |
+| integration          | brain-storm-integration | skip   |            — |          — | —                  |
+| liquidity_pool       | liquidity_pool          | failed |            — |          — | —                  |
+| market               | market                  | failed |            — |          — | —                  |
+| nft                  | brain-storm-nft         | ok     |        44133 |       43.1 | `d8c56964b255dbf6` |
+| registry             | registry                | failed |            — |          — | —                  |
+| reputation           | reputation              | failed |            — |          — | —                  |
+| royalty_distribution | royalty_distribution    | ok     |        35411 |       34.6 | `5d0497a394dc5dd5` |
+| scholarship_fund     | scholarship_fund        | ok     |        36940 |       36.1 | `6a2a70c61eee3066` |
+| shared               | brain-storm-shared      | ok     |        49465 |       48.3 | `a0c29e235b7fa9a2` |
+| token                | brain-storm-token       | ok     |        36643 |       35.8 | `80afc5768d943c93` |
+| token_restrictions   | token_restrictions      | ok     |        33920 |       33.1 | `b62098898b1cfb07` |
 
 ### Build failures
 

@@ -20,7 +20,11 @@ describe('ProtectedRoute redirects - Issue #1618', () => {
   it('waits for auth hydration before showing content or redirecting', () => {
     mockAuth.mockReturnValue({ isLoading: true, token: null });
 
-    render(<ProtectedRoute><div>Private content</div></ProtectedRoute>);
+    render(
+      <ProtectedRoute>
+        <div>Private content</div>
+      </ProtectedRoute>
+    );
 
     expect(screen.getByText('Loading...')).toBeTruthy();
     expect(screen.queryByText('Private content')).toBeNull();
@@ -30,7 +34,11 @@ describe('ProtectedRoute redirects - Issue #1618', () => {
   it('redirects unauthenticated users to login and hides protected content', () => {
     mockAuth.mockReturnValue({ isLoading: false, token: null });
 
-    render(<ProtectedRoute><div>Private content</div></ProtectedRoute>);
+    render(
+      <ProtectedRoute>
+        <div>Private content</div>
+      </ProtectedRoute>
+    );
 
     expect(screen.queryByText('Private content')).toBeNull();
     expect(mockPush).toHaveBeenCalledWith('/auth/login');
@@ -39,7 +47,11 @@ describe('ProtectedRoute redirects - Issue #1618', () => {
   it('renders protected content for authenticated users without redirecting', () => {
     mockAuth.mockReturnValue({ isLoading: false, token: 'session-token' });
 
-    render(<ProtectedRoute><div>Private content</div></ProtectedRoute>);
+    render(
+      <ProtectedRoute>
+        <div>Private content</div>
+      </ProtectedRoute>
+    );
 
     expect(screen.getByText('Private content')).toBeTruthy();
     expect(mockPush).not.toHaveBeenCalled();

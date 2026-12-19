@@ -239,7 +239,7 @@ On-chain proposal voting and contract upgrade governance.
 | `has_voted(proposal_id, voter)`                             | —        | Check if address voted                            |
 | `propose_upgrade(proposer, new_wasm_hash, description)`     | proposer | Propose contract upgrade                          |
 | `vote_upgrade(voter, upgrade_id, support)`                  | voter    | Vote on upgrade proposal                          |
-| `approve_upgrade(admin, upgrade_id)`                         | admin    | Admin approval gate                               |
+| `approve_upgrade(admin, upgrade_id)`                        | admin    | Admin approval gate                               |
 | `execute_upgrade(upgrade_id)`                               | —        | Execute approved upgrade                          |
 | `get_upgrade_proposal(upgrade_id)`                          | —        | Read upgrade proposal                             |
 

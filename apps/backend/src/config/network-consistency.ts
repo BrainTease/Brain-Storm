@@ -22,7 +22,7 @@ export function assertNetworkConsistency(inputs: NetworkInputs): void {
   const network = (inputs.network ?? 'testnet') as StellarNetwork;
   if (network !== 'testnet' && network !== 'mainnet') {
     throw new Error(
-      `[network] Unknown STELLAR_NETWORK="${network}". Expected "testnet" or "mainnet".`,
+      `[network] Unknown STELLAR_NETWORK="${network}". Expected "testnet" or "mainnet".`
     );
   }
 
@@ -31,26 +31,30 @@ export function assertNetworkConsistency(inputs: NetworkInputs): void {
   if (inputs.passphrase && inputs.passphrase !== shared.passphrase) {
     throw new Error(
       `[network] Passphrase mismatch for ${network}. ` +
-        `Configured="${inputs.passphrase}" expected="${shared.passphrase}".`,
+        `Configured="${inputs.passphrase}" expected="${shared.passphrase}".`
     );
   }
 
   const hostOf = (u: string | null | undefined): string => {
     if (!u) return '';
-    try { return new URL(u).host; } catch { return u; }
+    try {
+      return new URL(u).host;
+    } catch {
+      return u;
+    }
   };
 
   if (inputs.horizonUrl && hostOf(inputs.horizonUrl) !== hostOf(shared.horizonUrl)) {
     throw new Error(
       `[network] Horizon URL mismatch for ${network}. ` +
-        `Configured=${hostOf(inputs.horizonUrl)} expected=${hostOf(shared.horizonUrl)}.`,
+        `Configured=${hostOf(inputs.horizonUrl)} expected=${hostOf(shared.horizonUrl)}.`
     );
   }
 
   if (inputs.sorobanRpcUrl && hostOf(inputs.sorobanRpcUrl) !== hostOf(shared.sorobanRpcUrl)) {
     throw new Error(
       `[network] Soroban RPC URL mismatch for ${network}. ` +
-        `Configured=${hostOf(inputs.sorobanRpcUrl)} expected=${hostOf(shared.sorobanRpcUrl)}.`,
+        `Configured=${hostOf(inputs.sorobanRpcUrl)} expected=${hostOf(shared.sorobanRpcUrl)}.`
     );
   }
 }

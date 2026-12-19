@@ -38,12 +38,8 @@ export class RegisterPage {
   readonly errorMessage: Locator;
 
   constructor(readonly page: Page) {
-    this.email = page
-      .getByTestId('register-email')
-      .or(page.getByLabel(/email/i));
-    this.password = page
-      .getByTestId('register-password')
-      .or(page.getByLabel(/^password$/i));
+    this.email = page.getByTestId('register-email').or(page.getByLabel(/email/i));
+    this.password = page.getByTestId('register-password').or(page.getByLabel(/^password$/i));
     this.confirmPassword = page
       .getByTestId('register-confirm-password')
       .or(page.getByLabel(/confirm password/i));
@@ -88,12 +84,8 @@ export class LoginPage {
   readonly logoutButton: Locator;
 
   constructor(readonly page: Page) {
-    this.email = page
-      .getByTestId('login-email')
-      .or(page.getByLabel(/email/i));
-    this.password = page
-      .getByTestId('login-password')
-      .or(page.getByLabel(/^password$/i));
+    this.email = page.getByTestId('login-email').or(page.getByLabel(/email/i));
+    this.password = page.getByTestId('login-password').or(page.getByLabel(/^password$/i));
     this.submitButton = page
       .getByTestId('login-submit')
       .or(page.getByRole('button', { name: /log in|sign in/i }));

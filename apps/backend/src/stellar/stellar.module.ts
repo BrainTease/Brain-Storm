@@ -51,10 +51,23 @@ import { TransactionBuilderService } from './transaction-builder.service';
         dispatcher.register(tokenHandler);
         return new StellarIndexerService(configService, cacheManager, dispatcher, sdk);
       },
-      inject: ['ConfigService', 'CACHE_MANAGER', ContractEventDispatcher, AnalyticsEventHandler, TokenEventHandler, StellarSdkService],
+      inject: [
+        'ConfigService',
+        'CACHE_MANAGER',
+        ContractEventDispatcher,
+        AnalyticsEventHandler,
+        TokenEventHandler,
+        StellarSdkService,
+      ],
     },
   ],
   controllers: [StellarController, CredentialsController],
-  exports: [StellarClientFactory, StellarService, SorobanRpcClientService, NetworkMonitorService, TransactionBuilderService],
+  exports: [
+    StellarClientFactory,
+    StellarService,
+    SorobanRpcClientService,
+    NetworkMonitorService,
+    TransactionBuilderService,
+  ],
 })
 export class StellarModule {}

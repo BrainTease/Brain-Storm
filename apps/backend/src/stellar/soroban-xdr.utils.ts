@@ -70,8 +70,6 @@ export function decodeBooleanValue(
  * @param simResult The simulation result from SorobanRpc
  * @returns The raw return value, or undefined if not present
  */
-export function decodeRawValue(
-  simResult: SorobanRpc.Api.SimulateTransactionSuccessResponse
-): any {
+export function decodeRawValue(simResult: SorobanRpc.Api.SimulateTransactionSuccessResponse): any {
   return simResult.result?.retval;
 }

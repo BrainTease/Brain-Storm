@@ -15,7 +15,7 @@ describe('JobRunnerService', () => {
         async (ctx: JobExecutionContext<{ n: number }>): Promise<JobResult<number>> => ({
           success: true,
           output: ctx.payload.n + 1,
-        }),
+        })
       ),
     };
 

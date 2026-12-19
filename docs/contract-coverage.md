@@ -51,12 +51,12 @@ The threshold is set to **90 % line coverage** per crate.
 ## Per-crate Coverage Files
 
 Each crate below 90 % received a dedicated `tests_coverage.rs` file as part
-of issue #1017.  The new test modules are referenced from each crate's
+of issue #1017. The new test modules are referenced from each crate's
 `lib.rs` as `#[cfg(test)] mod tests_coverage;`.
 
-| Crate | New test file |
-|---|---|
-| `contracts/market` | `src/tests_coverage.rs` |
+| Crate                   | New test file           |
+| ----------------------- | ----------------------- |
+| `contracts/market`      | `src/tests_coverage.rs` |
 | `contracts/certificate` | `src/tests_coverage.rs` |
 
 Other crates already had high coverage or had tests added inline.
@@ -80,26 +80,26 @@ cargo test -p brain-storm-market -- --nocapture
 
 ## Crate List and Coverage Notes
 
-| Crate | Test files |
-|---|---|
-| analytics | `src/tests.rs`, `src/fuzz_tests.rs` |
-| badges | `src/tests_ext.rs` |
-| buyback | `src/tests.rs` |
-| certificate | `src/tests_ext.rs`, `src/fuzz_tests.rs`, **`src/tests_coverage.rs`** |
-| credential_metadata | `src/tests.rs`, `src/validation_tests.rs` |
-| dispute | `src/tests_extra.rs`, `src/tests_ext.rs` |
-| governance | `src/lib.rs` (inline) |
-| grants | `src/tests_ext.rs` |
-| liquidity_pool | `src/tests.rs` |
-| market | `src/fuzz_tests.rs`, inline `tests` mod, **`src/tests_coverage.rs`** |
-| nft | `src/tests.rs` |
-| registry | `src/tests.rs`, `src/lookup_tests.rs`, `src/fuzz_tests.rs` |
-| reputation | `src/tests.rs` |
-| royalty_distribution | `src/tests.rs` |
-| scholarship_fund | `src/tests.rs`, `src/integration_tests.rs` |
-| shared | `src/tests.rs`, `src/upgrade_tests.rs` |
-| token | `src/tests.rs`, `src/security_tests.rs`, `src/fuzz_tests.rs` |
-| token_restrictions | `src/tests.rs` |
+| Crate                | Test files                                                           |
+| -------------------- | -------------------------------------------------------------------- |
+| analytics            | `src/tests.rs`, `src/fuzz_tests.rs`                                  |
+| badges               | `src/tests_ext.rs`                                                   |
+| buyback              | `src/tests.rs`                                                       |
+| certificate          | `src/tests_ext.rs`, `src/fuzz_tests.rs`, **`src/tests_coverage.rs`** |
+| credential_metadata  | `src/tests.rs`, `src/validation_tests.rs`                            |
+| dispute              | `src/tests_extra.rs`, `src/tests_ext.rs`                             |
+| governance           | `src/lib.rs` (inline)                                                |
+| grants               | `src/tests_ext.rs`                                                   |
+| liquidity_pool       | `src/tests.rs`                                                       |
+| market               | `src/fuzz_tests.rs`, inline `tests` mod, **`src/tests_coverage.rs`** |
+| nft                  | `src/tests.rs`                                                       |
+| registry             | `src/tests.rs`, `src/lookup_tests.rs`, `src/fuzz_tests.rs`           |
+| reputation           | `src/tests.rs`                                                       |
+| royalty_distribution | `src/tests.rs`                                                       |
+| scholarship_fund     | `src/tests.rs`, `src/integration_tests.rs`                           |
+| shared               | `src/tests.rs`, `src/upgrade_tests.rs`                               |
+| token                | `src/tests.rs`, `src/security_tests.rs`, `src/fuzz_tests.rs`         |
+| token_restrictions   | `src/tests.rs`                                                       |
 
 ---
 

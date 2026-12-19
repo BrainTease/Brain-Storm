@@ -84,9 +84,7 @@ describe('MobileWalletService', () => {
 
   describe('signTransaction', () => {
     it('throws if wallet not connected', async () => {
-      await expect(service.signTransaction('mock-xdr')).rejects.toThrow(
-        'Wallet not connected'
-      );
+      await expect(service.signTransaction('mock-xdr')).rejects.toThrow('Wallet not connected');
     });
 
     it('opens stellar://sign URL and resolves with signedXdr', async () => {

@@ -113,22 +113,17 @@ function stagedProjects() {
       changed
         .split('\n')
         .filter(Boolean)
-        .some(
-          (file) =>
-            file.startsWith(`${project.directory}/`) && /\.(ts|tsx|js|jsx)$/.test(file)
-        )
+        .some((file) => file.startsWith(`${project.directory}/`) && /\.(ts|tsx|js|jsx)$/.test(file))
     )
     .map(([name]) => name);
 }
 
-const names = projectArg
-  ? [projectArg]
-  : staged
-    ? stagedProjects()
-    : Object.keys(budget.projects);
+const names = projectArg ? [projectArg] : staged ? stagedProjects() : Object.keys(budget.projects);
 
 if (projectArg && !budget.projects[projectArg]) {
-  console.error(`Unknown project "${projectArg}". Expected one of: ${Object.keys(budget.projects).join(', ')}`);
+  console.error(
+    `Unknown project "${projectArg}". Expected one of: ${Object.keys(budget.projects).join(', ')}`
+  );
   process.exit(2);
 }
 

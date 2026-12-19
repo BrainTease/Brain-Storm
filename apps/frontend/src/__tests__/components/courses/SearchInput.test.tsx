@@ -1,10 +1,10 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
-import { SearchInput } from '@/components/courses/SearchInput';
+import { CourseSearchInput } from '@/components/courses/SearchInput';
 
-describe('SearchInput', () => {
+describe('CourseSearchInput', () => {
   it('renders a labelled search input with the default placeholder', () => {
-    render(<SearchInput value="" onChange={vi.fn()} />);
+    render(<CourseSearchInput value="" onChange={vi.fn()} />);
 
     const input = screen.getByRole('searchbox', { name: 'Search courses' });
     expect(input).toHaveAttribute('type', 'search');
@@ -12,14 +12,14 @@ describe('SearchInput', () => {
   });
 
   it('uses the shared control styling', () => {
-    render(<SearchInput value="" onChange={vi.fn()} />);
+    render(<CourseSearchInput value="" onChange={vi.fn()} />);
 
     const input = screen.getByRole('searchbox');
     expect(input).toHaveClass('border', 'rounded-lg', 'pl-10');
   });
 
   it('links the screen-reader hint to the input', () => {
-    render(<SearchInput value="" onChange={vi.fn()} id="catalog-search" />);
+    render(<CourseSearchInput value="" onChange={vi.fn()} id="catalog-search" />);
 
     const input = screen.getByRole('searchbox');
     expect(input).toHaveAttribute('id', 'catalog-search');
@@ -31,7 +31,7 @@ describe('SearchInput', () => {
 
   it('reports the typed value through onChange', () => {
     const onChange = vi.fn();
-    render(<SearchInput value="" onChange={onChange} />);
+    render(<CourseSearchInput value="" onChange={onChange} />);
 
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'solana' } });
 

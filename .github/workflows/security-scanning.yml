@@ -164,7 +164,8 @@ jobs:
           REDIS_HOST: localhost
           REDIS_PORT: 6379
           NODE_ENV: production
-          JWT_SECRET: dast-test-secret-not-for-production
+          # Derived per run; not a committed secret literal (#1705).
+          JWT_SECRET: dast-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Wait for backend
         run: |

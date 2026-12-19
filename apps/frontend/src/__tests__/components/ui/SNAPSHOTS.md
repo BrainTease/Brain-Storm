@@ -73,26 +73,28 @@ All snapshots use deterministic rendering:
 ## Component Coverage
 
 ### Original Snapshots (7 components, 39 snapshots)
-| Component | Snapshots |
-|-----------|-----------|
-| Button | 7 |
-| Badge | 5 |
-| Spinner | 4 |
-| Card | 3 |
-| ProgressBar | 6 |
-| Modal | 8 |
-| CircularProgress | 6 |
+
+| Component        | Snapshots |
+| ---------------- | --------- |
+| Button           | 7         |
+| Badge            | 5         |
+| Spinner          | 4         |
+| Card             | 3         |
+| ProgressBar      | 6         |
+| Modal            | 8         |
+| CircularProgress | 6         |
 
 ### Extended Snapshots (10 components, 48+ snapshots)
-| Component | Snapshots |
-|-----------|-----------|
-| Input (TextInput) | 7 |
-| Select (SelectInput) | 4 |
-| Checkbox | 5 |
-| RadioGroup | 5 |
-| Breadcrumb | 3 |
-| DataGrid | 3 |
-| Skeleton | 7 |
-| ErrorBoundary | 3 |
-| BadgeDisplay | 9 |
-| TokenBalance | 8 |
+
+| Component            | Snapshots |
+| -------------------- | --------- |
+| Input (TextInput)    | 7         |
+| Select (SelectInput) | 4         |
+| Checkbox             | 5         |
+| RadioGroup           | 5         |
+| Breadcrumb           | 3         |
+| DataGrid             | 3         |
+| Skeleton             | 7         |
+| ErrorBoundary        | 3         |
+| BadgeDisplay         | 9         |
+| TokenBalance         | 8         |

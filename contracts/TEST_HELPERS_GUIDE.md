@@ -39,7 +39,7 @@ fn test_multi_user_scenario() {
     let user1 = ctx.account();
     let user2 = ctx.account();
     let user3 = ctx.account();
-    
+
     // All are distinct addresses
     // Test logic here
 }
@@ -54,7 +54,7 @@ use brain_storm_shared::test_helpers::TestContext;
 fn test_many_accounts() {
     let ctx = TestContext::new();
     let accounts = ctx.accounts(100);
-    
+
     assert_eq!(accounts.len(), 100);
     // All accounts are distinct
 }
@@ -72,7 +72,7 @@ use brain_storm_shared::test_helpers::contract_setup;
 #[test]
 fn test_with_basic_setup() {
     let (env, admin) = contract_setup::basic_setup();
-    
+
     // env is a Soroban test environment with auth mocked
     // admin is a pre-generated address
 }
@@ -86,7 +86,7 @@ use brain_storm_shared::test_helpers::contract_setup;
 #[test]
 fn test_with_multi_accounts() {
     let (env, admins, users) = contract_setup::multi_account_setup(2, 10);
-    
+
     // env is ready for testing
     // admins: Vec<Address> with 2 addresses
     // users: Vec<Address> with 10 addresses
@@ -107,7 +107,7 @@ fn test_balances_preserved() {
     let before = vec![1000, 500, 300];
     // Execute some operation
     let after = vec![1200, 400, 200]; // sum still 2000
-    
+
     assert_invariants_preserved(&before, &after);
 }
 ```
@@ -121,7 +121,7 @@ use brain_storm_shared::test_helpers::assertions::assert_no_duplicates;
 fn test_distinct_addresses() {
     let ctx = TestContext::new();
     let accounts = ctx.accounts(5);
-    
+
     assert_no_duplicates(&accounts);
 }
 ```
@@ -205,7 +205,7 @@ To add new common test patterns:
 
 All test helpers are compiled only for tests and when the `testutils` feature is enabled.
 They do **not** ship in production wasm. Helpers themselves are not required to be covered by tests,
-but code that *uses* them must maintain 85%+ coverage as per issue requirements.
+but code that _uses_ them must maintain 85%+ coverage as per issue requirements.
 
 ## References
 

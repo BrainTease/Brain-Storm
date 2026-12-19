@@ -24,7 +24,10 @@ const SDK_SRC = path.join(ROOT, 'packages/sdk/src/index.ts');
 function listContractDirs(): string[] {
   return fs
     .readdirSync(CONTRACTS_DIR, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && !d.name.startsWith('.') && d.name !== 'target' && d.name !== 'shared')
+    .filter(
+      (d) =>
+        d.isDirectory() && !d.name.startsWith('.') && d.name !== 'target' && d.name !== 'shared'
+    )
     .map((d) => path.join(CONTRACTS_DIR, d.name, 'src/lib.rs'))
     .filter((f) => fs.existsSync(f));
 }
@@ -85,7 +88,8 @@ function extractBackendInvocations(): BackendInvocation[] {
 
   // Find async methods that contain invokeContract or simulateContract calls
   // Pattern: async methodName(...) { ... this.invokeContract(this.xxxContractId, 'contract_method', [...]) ... }
-  const asyncMethodRegex = /async\s+(\w+)\s*\([^)]*\)[^{]*\{([\s\S]*?)(?=\n  async |\n  private |\n  public |\n  readonly |\n\})/g;
+  const asyncMethodRegex =
+    /async\s+(\w+)\s*\([^)]*\)[^{]*\{([\s\S]*?)(?=\n  async |\n  private |\n  public |\n  readonly |\n\})/g;
   let methodMatch: RegExpExecArray | null;
 
   while ((methodMatch = asyncMethodRegex.exec(src)) !== null) {
@@ -193,9 +197,7 @@ describe('Contract-SDK ABI Drift Detection (#1032)', () => {
 
         const contractMethods = allMethods.get(expectedContract);
         if (!contractMethods) {
-          driftErrors.push(
-            `Contract "${expectedContract}" not found in contracts/ directory`
-          );
+          driftErrors.push(`Contract "${expectedContract}" not found in contracts/ directory`);
           continue;
         }
 
@@ -207,7 +209,9 @@ describe('Contract-SDK ABI Drift Detection (#1032)', () => {
       }
 
       if (driftErrors.length > 0) {
-        console.error('❌ Contract-Backend Drift:\n' + driftErrors.map((e) => `  - ${e}`).join('\n'));
+        console.error(
+          '❌ Contract-Backend Drift:\n' + driftErrors.map((e) => `  - ${e}`).join('\n')
+        );
       }
       expect(driftErrors).toHaveLength(0);
     });
@@ -219,7 +223,10 @@ describe('Contract-SDK ABI Drift Detection (#1032)', () => {
       const allMethods = new Map<string, Set<string>>();
       for (const file of contractFiles) {
         const contractName = path.basename(path.dirname(path.dirname(file)));
-        allMethods.set(contractName, new Set(extractContractMethods(file).map((m) => m.methodName)));
+        allMethods.set(
+          contractName,
+          new Set(extractContractMethods(file).map((m) => m.methodName))
+        );
       }
 
       const errors: string[] = [];
@@ -330,7 +337,10 @@ describe('Contract-SDK ABI Drift Detection (#1032)', () => {
   describe('All workspace contracts have parseable interfaces', () => {
     const contractDirs = fs
       .readdirSync(CONTRACTS_DIR, { withFileTypes: true })
-      .filter((d) => d.isDirectory() && !d.name.startsWith('.') && d.name !== 'target' && d.name !== 'shared');
+      .filter(
+        (d) =>
+          d.isDirectory() && !d.name.startsWith('.') && d.name !== 'target' && d.name !== 'shared'
+      );
 
     for (const contractDir of contractDirs) {
       it(`contract "${contractDir.name}" has a lib.rs with #[contractimpl] methods`, () => {

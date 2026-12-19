@@ -48,7 +48,7 @@ function findCycles() {
       out = execFileSync(
         join(root, 'node_modules', '.bin', 'madge'),
         ['--circular', '--json', '--extensions', 'ts,tsx', '--exclude', EXCLUDE, target],
-        { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+        { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
       );
     } catch (err) {
       out = err.stdout ?? '[]';
@@ -67,7 +67,7 @@ if (process.argv.includes('--update')) {
 }
 
 const baseline = new Set(
-  existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')).cycles : [],
+  existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')).cycles : []
 );
 const fresh = cycles.filter((c) => !baseline.has(c));
 const resolved = [...baseline].filter((c) => !cycles.includes(c));

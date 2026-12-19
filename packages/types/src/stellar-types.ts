@@ -4,6 +4,12 @@
  */
 
 /**
+ * Stellar networks the platform supports. Canonical definition shared by the
+ * backend config, packages/app and the frontend (#1706).
+ */
+export type StellarNetworkName = 'testnet' | 'mainnet';
+
+/**
  * Stellar wallet connection status.
  */
 export type WalletConnectionStatus = 'idle' | 'connecting' | 'connected' | 'error';

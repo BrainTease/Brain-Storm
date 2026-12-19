@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
  * Deterministic Test Validation Script
- * 
+ *
  * Runs HTTP integration tests 20 consecutive times to ensure they are
  * deterministic and not flaky. Tracks pass/fail for each run and reports
  * any failures.
- * 
+ *
  * Usage: node scripts/test-determinism-check.mjs
- * 
+ *
  * Exit codes:
  * - 0: All runs passed
  * - 1: One or more runs failed
@@ -29,13 +29,13 @@ const TEST_COMMAND = 'npm run test:http-integration';
 
 async function runTests(runNumber) {
   const startTime = Date.now();
-  
+
   try {
     await execAsync(TEST_COMMAND, {
       cwd: resolve(__dirname, '..'),
       maxBuffer: 10 * 1024 * 1024, // 10MB buffer
     });
-    
+
     const duration = Date.now() - startTime;
     return {
       run: runNumber,
@@ -66,7 +66,7 @@ async function main() {
 
   for (let i = 1; i <= RUNS; i++) {
     process.stdout.write(`Run ${i}/${RUNS}... `);
-    
+
     const result = await runTests(i);
     results.push(result);
 
@@ -80,7 +80,7 @@ async function main() {
   }
 
   // Calculate statistics
-  const durations = results.map(r => r.duration);
+  const durations = results.map((r) => r.duration);
   const avgDuration = durations.reduce((a, b) => a + b, 0) / durations.length;
   const minDuration = Math.min(...durations);
   const maxDuration = Math.max(...durations);
@@ -102,8 +102,8 @@ async function main() {
   if (failCount > 0) {
     console.log('\n❌ FAILED RUNS:');
     results
-      .filter(r => !r.passed)
-      .forEach(r => {
+      .filter((r) => !r.passed)
+      .forEach((r) => {
         console.log(`\nRun #${r.run}:`);
         console.log(`  Error: ${r.error}`);
         if (r.stderr) {
@@ -122,7 +122,7 @@ async function main() {
     avgDuration: avgDuration.toFixed(0) + 'ms',
     minDuration: minDuration + 'ms',
     maxDuration: maxDuration + 'ms',
-    results: results.map(r => ({
+    results: results.map((r) => ({
       run: r.run,
       passed: r.passed,
       duration: r.duration + 'ms',
@@ -168,19 +168,20 @@ function generateMarkdownReport(report) {
 
 ## Results
 
-${report.results.map(r => `- Run #${r.run}: ${r.passed ? '✅ PASSED' : '❌ FAILED'} (${r.duration})${r.error ? ` - ${r.error}` : ''}`).join('\n')}
+${report.results.map((r) => `- Run #${r.run}: ${r.passed ? '✅ PASSED' : '❌ FAILED'} (${r.duration})${r.error ? ` - ${r.error}` : ''}`).join('\n')}
 
 ## Conclusion
 
-${report.failCount === 0 
-  ? '✅ All test runs passed successfully. Tests are deterministic and stable.' 
-  : `⚠️ ${report.failCount} run(s) failed. Tests may be flaky and require investigation.`
+${
+  report.failCount === 0
+    ? '✅ All test runs passed successfully. Tests are deterministic and stable.'
+    : `⚠️ ${report.failCount} run(s) failed. Tests may be flaky and require investigation.`
 }
 `;
 }
 
 // Run the validation
-main().catch(error => {
+main().catch((error) => {
   console.error('Fatal error:', error);
   process.exit(1);
 });

@@ -82,9 +82,7 @@ export class ValidationMiddleware implements NestMiddleware {
   }
 
   private static formatValidationError(error: ValidationError): BadRequestException {
-    const details = error.details
-      .map((d) => `${d.path.join('.')}: ${d.message}`)
-      .join('; ');
+    const details = error.details.map((d) => `${d.path.join('.')}: ${d.message}`).join('; ');
     return new BadRequestException({
       message: 'Request validation failed',
       details,

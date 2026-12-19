@@ -87,7 +87,8 @@ export class ErrorMonitoringService implements OnModuleInit {
 
     // Track by status code
     const statusCode = isAppError ? error.statusCode : 500;
-    this.metrics.errorByStatusCode[statusCode] = (this.metrics.errorByStatusCode[statusCode] || 0) + 1;
+    this.metrics.errorByStatusCode[statusCode] =
+      (this.metrics.errorByStatusCode[statusCode] || 0) + 1;
 
     // Add to recent errors
     const recentError = {
@@ -129,9 +130,7 @@ export class ErrorMonitoringService implements OnModuleInit {
    */
   getErrorRate(): number {
     const oneMinuteAgo = new Date(Date.now() - 60000);
-    const recentErrors = this.errorTimestamps.filter(
-      (timestamp) => timestamp > oneMinuteAgo
-    );
+    const recentErrors = this.errorTimestamps.filter((timestamp) => timestamp > oneMinuteAgo);
     return recentErrors.length;
   }
 
@@ -234,7 +233,7 @@ export class ErrorMonitoringService implements OnModuleInit {
     const errorRate = this.getErrorRate();
     if (errorRate >= this.config.criticalErrorThreshold) {
       this.logger.warn(`Critical error rate exceeded: ${errorRate} errors/minute`);
-      
+
       if (this.config.enableEvents) {
         this.eventEmitter.emit(ERROR_EVENTS.ERROR_RATE_EXCEEDED, {
           errorRate,
@@ -250,9 +249,7 @@ export class ErrorMonitoringService implements OnModuleInit {
    */
   private cleanupOldTimestamps(): void {
     const fiveMinutesAgo = new Date(Date.now() - 300000);
-    this.errorTimestamps = this.errorTimestamps.filter(
-      (timestamp) => timestamp > fiveMinutesAgo
-    );
+    this.errorTimestamps = this.errorTimestamps.filter((timestamp) => timestamp > fiveMinutesAgo);
   }
 
   /**
@@ -261,7 +258,7 @@ export class ErrorMonitoringService implements OnModuleInit {
   private startCleanupInterval(): void {
     setInterval(() => {
       this.cleanupOldTimestamps();
-      
+
       // Clean up old recent errors (older than 1 hour)
       const oneHourAgo = new Date(Date.now() - 3600000);
       this.metrics.recentErrors = this.metrics.recentErrors.filter(

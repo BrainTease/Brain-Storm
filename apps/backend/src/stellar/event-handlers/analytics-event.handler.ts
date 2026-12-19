@@ -27,17 +27,13 @@ export class AnalyticsEventHandler implements ContractEventHandler {
     const courseId: string = value?.course?.toString();
 
     if (!studentPublicKey || !courseId) {
-      this.logger.warn(
-        `Incomplete analytics:completed event — missing student or course`
-      );
+      this.logger.warn(`Incomplete analytics:completed event — missing student or course`);
       return;
     }
 
     const user = await this.usersService.findByStellarPublicKey(studentPublicKey);
     if (!user) {
-      this.logger.debug(
-        `No user found for stellar key: ${studentPublicKey}`
-      );
+      this.logger.debug(`No user found for stellar key: ${studentPublicKey}`);
       return;
     }
 

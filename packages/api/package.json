@@ -2,7 +2,7 @@
   "name": "@brain-storm/api",
   "version": "1.0.0",
   "private": true,
-  "description": "Express API service \u2014 response envelope + user routes",
+  "description": "Express API service — response envelope + user routes",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {

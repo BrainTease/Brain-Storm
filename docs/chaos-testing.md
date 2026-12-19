@@ -10,10 +10,10 @@ This document explains how to run chaos experiments against the Brain-Storm back
 
 The chaos testing strategy has **two layers**:
 
-| Layer | What it tests | How to run |
-|-------|--------------|------------|
-| **Unit / CI** | Error-handling logic in the HealthController — mocks all dependencies | `npm test` (runs automatically in CI) |
-| **Integration / staging** | Real degradation behaviour with live infrastructure | `CHAOS_TEST=true` + Chaos Mesh |
+| Layer                     | What it tests                                                         | How to run                            |
+| ------------------------- | --------------------------------------------------------------------- | ------------------------------------- |
+| **Unit / CI**             | Error-handling logic in the HealthController — mocks all dependencies | `npm test` (runs automatically in CI) |
+| **Integration / staging** | Real degradation behaviour with live infrastructure                   | `CHAOS_TEST=true` + Chaos Mesh        |
 
 The unit tests in `apps/backend/src/health/chaos-resilience.spec.ts` run on every PR and verify the graceful-degradation contract without requiring a Kubernetes cluster.
 
@@ -23,11 +23,11 @@ The unit tests in `apps/backend/src/health/chaos-resilience.spec.ts` run on ever
 
 Before running integration-mode chaos tests you need:
 
-| Tool | Purpose |
-|------|---------|
-| Kubernetes cluster (v1.18+) | Chaos Mesh requires a K8s cluster |
-| [Helm 3](https://helm.sh/) | Install Chaos Mesh |
-| `kubectl` configured | Apply experiments |
+| Tool                           | Purpose                           |
+| ------------------------------ | --------------------------------- |
+| Kubernetes cluster (v1.18+)    | Chaos Mesh requires a K8s cluster |
+| [Helm 3](https://helm.sh/)     | Install Chaos Mesh                |
+| `kubectl` configured           | Apply experiments                 |
 | Brain-Storm running in staging | Accessible at `CHAOS_BACKEND_URL` |
 
 ---
@@ -61,12 +61,12 @@ kubectl port-forward -n chaos-mesh svc/chaos-dashboard 2333:2333
 
 All experiments live in `infra/chaos-mesh/`.
 
-| File | Experiment | What it simulates |
-|------|-----------|------------------|
-| `chaos-experiments.yaml` | NetworkChaos, PodChaos, StressChaos | Network latency, pod kills, CPU stress |
-| `db-latency-experiment.yaml` | `brain-storm-db-latency` | 500 ms ± 100 ms latency on DB connections |
-| `db-latency-experiment.yaml` | `brain-storm-redis-kill` | Redis pod killed for 90 s |
-| `db-latency-experiment.yaml` | `brain-storm-stellar-partition` | 100% packet loss to Stellar Horizon |
+| File                         | Experiment                          | What it simulates                         |
+| ---------------------------- | ----------------------------------- | ----------------------------------------- |
+| `chaos-experiments.yaml`     | NetworkChaos, PodChaos, StressChaos | Network latency, pod kills, CPU stress    |
+| `db-latency-experiment.yaml` | `brain-storm-db-latency`            | 500 ms ± 100 ms latency on DB connections |
+| `db-latency-experiment.yaml` | `brain-storm-redis-kill`            | Redis pod killed for 90 s                 |
+| `db-latency-experiment.yaml` | `brain-storm-stellar-partition`     | 100% packet loss to Stellar Horizon       |
 
 ### 2a. Database latency injection
 
@@ -78,6 +78,7 @@ kubectl apply -f infra/chaos-mesh/db-latency-experiment.yaml \
 ```
 
 **Expected behaviour:**
+
 - `GET /health/readiness` → HTTP **503** (not 500, not a crash)
 - `GET /health/liveness` → HTTP **200** (process still alive)
 - Response body is valid JSON with a `status` field
@@ -99,6 +100,7 @@ kubectl apply -f infra/chaos-mesh/db-latency-experiment.yaml \
 ```
 
 **Expected behaviour:**
+
 - `GET /health/readiness` → HTTP **503**
 - `GET /health/liveness` → HTTP **200**
 - Cache-miss requests served from DB if fallback is implemented
@@ -120,6 +122,7 @@ kubectl apply -f infra/chaos-mesh/db-latency-experiment.yaml \
 ```
 
 **Expected behaviour:**
+
 - `GET /health/readiness` → HTTP **503** (Stellar check fails)
 - `GET /health/liveness` → HTTP **200**
 - Stellar-independent endpoints continue to work
@@ -218,7 +221,7 @@ To add integration-mode chaos tests to a dedicated staging pipeline, add a step 
 ```yaml
 - name: Run chaos resilience tests
   env:
-    CHAOS_TEST: "true"
+    CHAOS_TEST: 'true'
     CHAOS_BACKEND_URL: ${{ secrets.STAGING_API_URL }}
   run: |
     kubectl apply -f infra/chaos-mesh/db-latency-experiment.yaml -l experiment=db-latency
@@ -231,10 +234,10 @@ To add integration-mode chaos tests to a dedicated staging pipeline, add a step 
 
 ## 7. Related files
 
-| File | Purpose |
-|------|---------|
-| `infra/chaos-mesh/chaos-experiments.yaml` | Original network/pod/stress experiments |
-| `infra/chaos-mesh/db-latency-experiment.yaml` | DB latency + Redis kill + Stellar partition (added in #1194) |
-| `infra/chaos-mesh/install.sh` | Chaos Mesh installer |
-| `apps/backend/src/health/chaos-resilience.spec.ts` | Automated graceful-degradation tests |
-| `apps/backend/src/health/health.controller.ts` | The health endpoints under test |
+| File                                               | Purpose                                                      |
+| -------------------------------------------------- | ------------------------------------------------------------ |
+| `infra/chaos-mesh/chaos-experiments.yaml`          | Original network/pod/stress experiments                      |
+| `infra/chaos-mesh/db-latency-experiment.yaml`      | DB latency + Redis kill + Stellar partition (added in #1194) |
+| `infra/chaos-mesh/install.sh`                      | Chaos Mesh installer                                         |
+| `apps/backend/src/health/chaos-resilience.spec.ts` | Automated graceful-degradation tests                         |
+| `apps/backend/src/health/health.controller.ts`     | The health endpoints under test                              |

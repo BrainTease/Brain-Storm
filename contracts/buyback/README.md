@@ -24,7 +24,7 @@ total_bst_bought == Σ record.amount_bought  (over all BuybackRecord history ent
 ```
 
 The cumulative `total_bst_bought` counter always equals the sum of the
-`amount_bought` field across all individual `BuybackRecord` entries.  These
+`amount_bought` field across all individual `BuybackRecord` entries. These
 tokens conceptually represent the burn amount in production (the DEX swap
 removes them from circulating supply).
 
@@ -44,7 +44,7 @@ the count by exactly one.
 reserve_after >= 0  (at all times)
 ```
 
-A buyback can never drive the reserve into a negative balance.  The
+A buyback can never drive the reserve into a negative balance. The
 `manual_buyback` guard (`reserve >= amount + min_reserve`) and the
 `check_and_execute_buyback` available-amount check both enforce this.
 
@@ -54,7 +54,7 @@ A buyback can never drive the reserve into a negative balance.  The
 xlm_1 <= xlm_2  ⟹  bst_1 <= bst_2   (for the same bst_price)
 ```
 
-Spending more XLM never yields fewer BST tokens.  The formula is:
+Spending more XLM never yields fewer BST tokens. The formula is:
 
 ```
 bst = (xlm * 1_000_000) / bst_price
@@ -77,18 +77,18 @@ the raw history returned by `get_buyback_history`.
 
 ## Storage Keys
 
-| Key | Type | Description |
-|---|---|---|
-| `Admin` | `Address` | Contract administrator |
-| `TokenContract` | `Address` | BST token contract |
-| `OracleContract` | `Address` | Price oracle contract |
-| `DexContract` | `Address` | DEX contract |
-| `BuybackConfig` | `BuybackConfig` | Tunable parameters |
-| `BuybackHistory(n)` | `BuybackRecord` | nth buyback record |
-| `BuybackHistoryCount` | `u32` | Total number of buybacks |
-| `LastBuybackLedger` | `u32` | Ledger of last buyback |
-| `TotalBuybackAmount` | `i128` | Cumulative BST bought |
-| `BuybackReserve` | `i128` | Available XLM reserve |
+| Key                   | Type            | Description              |
+| --------------------- | --------------- | ------------------------ |
+| `Admin`               | `Address`       | Contract administrator   |
+| `TokenContract`       | `Address`       | BST token contract       |
+| `OracleContract`      | `Address`       | Price oracle contract    |
+| `DexContract`         | `Address`       | DEX contract             |
+| `BuybackConfig`       | `BuybackConfig` | Tunable parameters       |
+| `BuybackHistory(n)`   | `BuybackRecord` | nth buyback record       |
+| `BuybackHistoryCount` | `u32`           | Total number of buybacks |
+| `LastBuybackLedger`   | `u32`           | Ledger of last buyback   |
+| `TotalBuybackAmount`  | `i128`          | Cumulative BST bought    |
+| `BuybackReserve`      | `i128`          | Available XLM reserve    |
 
 ---
 

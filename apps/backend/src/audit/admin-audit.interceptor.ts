@@ -20,13 +20,13 @@ import { AuditService } from './audit.service';
 export class AdminAuditInterceptor implements NestInterceptor {
   constructor(
     private readonly reflector: Reflector,
-    private readonly auditService: AuditService,
+    private readonly auditService: AuditService
   ) {}
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
     const metadata = this.reflector.get<AuditLogMetadata | undefined>(
       AUDIT_LOG_METADATA_KEY,
-      context.getHandler(),
+      context.getHandler()
     );
 
     if (!metadata) {
@@ -52,7 +52,7 @@ export class AdminAuditInterceptor implements NestInterceptor {
             body: this.redactBody(req.body),
           },
           ip,
-          userAgent,
+          userAgent
         );
         return result;
       }),
@@ -68,10 +68,10 @@ export class AdminAuditInterceptor implements NestInterceptor {
             error: err instanceof Error ? err.message : String(err),
           },
           ip,
-          userAgent,
+          userAgent
         );
         return throwError(() => err);
-      }),
+      })
     );
   }
 

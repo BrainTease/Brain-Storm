@@ -318,3 +318,6 @@ mod tests;
 
 #[cfg(test)]
 mod integration_tests;
+
+#[cfg(test)]
+mod auth_negative_tests;

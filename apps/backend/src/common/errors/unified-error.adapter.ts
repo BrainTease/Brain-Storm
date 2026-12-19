@@ -7,18 +7,26 @@ import { mapContractError } from './contract-error.map';
 
 export function statusForCode(code: string): number {
   switch (code) {
-    case ErrorCodes.VALIDATION_FAILED: return 400;
+    case ErrorCodes.VALIDATION_FAILED:
+      return 400;
     case ErrorCodes.UNAUTHORIZED:
-    case ErrorCodes.UNAUTHORIZED_CALLER: return 401;
-    case ErrorCodes.FORBIDDEN: return 403;
-    case ErrorCodes.NOT_FOUND: return 404;
-    case ErrorCodes.CONFLICT: return 409;
+    case ErrorCodes.UNAUTHORIZED_CALLER:
+      return 401;
+    case ErrorCodes.FORBIDDEN:
+      return 403;
+    case ErrorCodes.NOT_FOUND:
+      return 404;
+    case ErrorCodes.CONFLICT:
+      return 409;
     case ErrorCodes.INSUFFICIENT_BALANCE:
-    case ErrorCodes.INVALID_STATE: return 422;
-    case ErrorCodes.RATE_LIMITED: return 429;
+    case ErrorCodes.INVALID_STATE:
+      return 422;
+    case ErrorCodes.RATE_LIMITED:
+      return 429;
     case ErrorCodes.ARITHMETIC_OVERFLOW:
     case ErrorCodes.INTERNAL_ERROR:
-    default: return 500;
+    default:
+      return 500;
   }
 }
 
@@ -42,6 +50,6 @@ export function normalizeError(err: unknown, requestId?: string): ErrorResponse 
     ErrorCodes.INTERNAL_ERROR,
     'Unknown error',
     { original: String(err) },
-    requestId,
+    requestId
   );
 }

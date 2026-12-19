@@ -229,7 +229,14 @@ describe('ForumsService', () => {
 
       const result = await service.findPostsByCourse('c1', { page: 3, limit: 10 });
 
-      expect(result).toEqual({ data: [], total: 45, page: 3, limit: 10, totalPages: 5, hasMore: true });
+      expect(result).toEqual({
+        data: [],
+        total: 45,
+        page: 3,
+        limit: 10,
+        totalPages: 5,
+        hasMore: true,
+      });
       expect(mockPostRepo.findAndCount).toHaveBeenCalledWith(
         expect.objectContaining({ skip: 20, take: 10 })
       );

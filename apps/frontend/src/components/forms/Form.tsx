@@ -23,7 +23,7 @@ function FormInner<T extends FieldValues>({
     (event: React.FormEvent<HTMLFormElement>) => {
       void form.handleSubmit(onSubmit)(event);
     },
-    [form, onSubmit],
+    [form, onSubmit]
   );
 
   const formClassName = useMemo(() => `space-y-4 ${className}`, [className]);

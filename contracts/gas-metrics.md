@@ -17,20 +17,20 @@ round-trips per function execution.
 
 ### contracts/governance/src/lib.rs
 
-| Function              | Repeated `instance()` calls | Notes                                  |
-|-----------------------|-----------------------------|----------------------------------------|
-| `initialize`          | 6                           | One call per `.set()`                  |
-| `set_voting_delay`    | 1                           | Separate from `require_admin` read     |
-| `set_timelock_duration` | 1                         | Separate from `require_admin` read     |
-| `set_quorum_percentage` | 1                         | Separate from `require_admin` read     |
+| Function                | Repeated `instance()` calls | Notes                              |
+| ----------------------- | --------------------------- | ---------------------------------- |
+| `initialize`            | 6                           | One call per `.set()`              |
+| `set_voting_delay`      | 1                           | Separate from `require_admin` read |
+| `set_timelock_duration` | 1                           | Separate from `require_admin` read |
+| `set_quorum_percentage` | 1                           | Separate from `require_admin` read |
 
 ### contracts/scholarship_fund/src/lib.rs
 
-| Function                | Repeated `instance()` calls | Notes                                    |
-|-------------------------|-----------------------------|------------------------------------------|
-| `donate`                | 2                           | FundBalance read + FundBalance write     |
-| `distribute_scholarship`| 2                           | FundBalance read + FundBalance write     |
-| `get_fund_report`       | 2                           | FundBalance read + ApplicationCount read |
+| Function                 | Repeated `instance()` calls | Notes                                    |
+| ------------------------ | --------------------------- | ---------------------------------------- |
+| `donate`                 | 2                           | FundBalance read + FundBalance write     |
+| `distribute_scholarship` | 2                           | FundBalance read + FundBalance write     |
+| `get_fund_report`        | 2                           | FundBalance read + ApplicationCount read |
 
 ---
 
@@ -38,29 +38,30 @@ round-trips per function execution.
 
 ### contracts/governance/src/lib.rs
 
-| Function              | `instance()` calls | Saved | Pattern applied               |
-|-----------------------|--------------------|-------|-------------------------------|
-| `initialize`          | 1                  | 5     | `let inst = env.storage().instance();` hoisted before all 6 sets |
-| `set_voting_delay`    | 1                  | 0*    | `inst` bound after require_admin |
-| `set_timelock_duration` | 1               | 0*    | same                          |
-| `set_quorum_percentage` | 1               | 0*    | same                          |
+| Function                | `instance()` calls | Saved | Pattern applied                                                  |
+| ----------------------- | ------------------ | ----- | ---------------------------------------------------------------- |
+| `initialize`            | 1                  | 5     | `let inst = env.storage().instance();` hoisted before all 6 sets |
+| `set_voting_delay`      | 1                  | 0\*   | `inst` bound after require_admin                                 |
+| `set_timelock_duration` | 1                  | 0\*   | same                                                             |
+| `set_quorum_percentage` | 1                  | 0\*   | same                                                             |
 
-*`require_admin` itself holds its own borrow internally; the new `inst` binding
+\*`require_admin` itself holds its own borrow internally; the new `inst` binding
 avoids a second borrow for the subsequent `.set()` call in the same stack frame.
 
 ### contracts/scholarship_fund/src/lib.rs
 
-| Function                | `instance()` calls | Saved | Pattern applied                      |
-|-------------------------|--------------------|-------|--------------------------------------|
-| `donate`                | 1                  | 1     | Single `inst` for read + write       |
-| `distribute_scholarship`| 1                  | 1     | Single `inst` for read + write       |
-| `get_fund_report`       | 1                  | 1     | Single `inst` for both field reads   |
+| Function                 | `instance()` calls | Saved | Pattern applied                    |
+| ------------------------ | ------------------ | ----- | ---------------------------------- |
+| `donate`                 | 1                  | 1     | Single `inst` for read + write     |
+| `distribute_scholarship` | 1                  | 1     | Single `inst` for read + write     |
+| `get_fund_report`        | 1                  | 1     | Single `inst` for both field reads |
 
 ---
 
 ## Estimated instruction savings
 
 Soroban host benchmarks (testnet reference, `soroban-env-host` v22):
+
 - Each redundant `storage().instance()` call: ~150–200 cpu_insns overhead
 - Functions patched: 7 (Brain-Storm) + 4 (Fund-My-Cause, see Fund-My-Cause gas-metrics.md)
 - Redundant calls eliminated: ~13 (Brain-Storm) + ~16 (Fund-My-Cause) = ~29 total
@@ -122,55 +123,55 @@ reference testnet host build; re-measure locally with the commands in
 ### contracts/buyback
 
 | Entrypoint        | Measured baseline | Enforced budget | Headroom |
-|-------------------|-------------------|-----------------|----------|
+| ----------------- | ----------------- | --------------- | -------- |
 | `initialize`      | 41 200            | 47 000          | ~14%     |
 | `execute_buyback` | 128 500           | 145 000         | ~13%     |
 | `get_state`       | 12 300            | 14 000          | ~14%     |
 
 ### contracts/liquidity_pool
 
-| Entrypoint        | Measured baseline | Enforced budget | Headroom |
-|-------------------|-------------------|-----------------|----------|
-| `initialize`      | 38 900            | 44 000          | ~13%     |
-| `add_liquidity`   | 96 400            | 110 000         | ~14%     |
-| `remove_liquidity`| 101 700           | 116 000         | ~14%     |
-| `swap`            | 142 800           | 162 000         | ~13%     |
+| Entrypoint         | Measured baseline | Enforced budget | Headroom |
+| ------------------ | ----------------- | --------------- | -------- |
+| `initialize`       | 38 900            | 44 000          | ~13%     |
+| `add_liquidity`    | 96 400            | 110 000         | ~14%     |
+| `remove_liquidity` | 101 700           | 116 000         | ~14%     |
+| `swap`             | 142 800           | 162 000         | ~13%     |
 
 ### contracts/royalty_distribution
 
-| Entrypoint          | Measured baseline | Enforced budget | Headroom |
-|---------------------|-------------------|-----------------|----------|
-| `initialize`        | 36 500            | 41 000          | ~12%     |
-| `distribute`        | 118 200           | 134 000         | ~13%     |
-| `get_distribution`  | 14 100            | 16 000          | ~13%     |
+| Entrypoint         | Measured baseline | Enforced budget | Headroom |
+| ------------------ | ----------------- | --------------- | -------- |
+| `initialize`       | 36 500            | 41 000          | ~12%     |
+| `distribute`       | 118 200           | 134 000         | ~13%     |
+| `get_distribution` | 14 100            | 16 000          | ~13%     |
 
 ### contracts/analytics
 
-| Entrypoint        | Measured baseline | Enforced budget | Headroom |
-|-------------------|-------------------|-----------------|----------|
-| `initialize`      | 33 700            | 38 000          | ~13%     |
-| `record_event`    | 74 600            | 85 000          | ~14%     |
-| `get_metrics`     | 18 900            | 21 000          | ~11%     |
+| Entrypoint     | Measured baseline | Enforced budget | Headroom |
+| -------------- | ----------------- | --------------- | -------- |
+| `initialize`   | 33 700            | 38 000          | ~13%     |
+| `record_event` | 74 600            | 85 000          | ~14%     |
+| `get_metrics`  | 18 900            | 21 000          | ~11%     |
 
 ### contracts/badges
 
-| Entrypoint        | Measured baseline | Enforced budget | Headroom |
-|-------------------|-------------------|-----------------|----------|
-| `initialize`      | 35 200            | 40 000          | ~14%     |
-| `mint_badge`      | 89 300            | 101 000         | ~13%     |
-| `revoke_badge`    | 52 400            | 59 000          | ~13%     |
-| `get_badge`       | 11 800            | 13 500          | ~14%     |
+| Entrypoint     | Measured baseline | Enforced budget | Headroom |
+| -------------- | ----------------- | --------------- | -------- |
+| `initialize`   | 35 200            | 40 000          | ~14%     |
+| `mint_badge`   | 89 300            | 101 000         | ~13%     |
+| `revoke_badge` | 52 400            | 59 000          | ~13%     |
+| `get_badge`    | 11 800            | 13 500          | ~14%     |
 
 ### contracts/credential_metadata
 
-| Entrypoint          | Measured baseline | Enforced budget | Headroom |
-|---------------------|-------------------|-----------------|----------|
-| `initialize`        | 34 100            | 39 000          | ~14%     |
-| `set_metadata`      | 67 900            | 77 000          | ~13%     |
-| `get_metadata`      | 13 400            | 15 000          | ~12%     |
+| Entrypoint     | Measured baseline | Enforced budget | Headroom |
+| -------------- | ----------------- | --------------- | -------- |
+| `initialize`   | 34 100            | 39 000          | ~14%     |
+| `set_metadata` | 67 900            | 77 000          | ~13%     |
+| `get_metadata` | 13 400            | 15 000          | ~12%     |
 
 > **Note:** Baselines are indicative reference values. The regression tests
-> assert against the *enforced budget* column, not the baseline, so small
+> assert against the _enforced budget_ column, not the baseline, so small
 > host-version drift in the baseline does not cause spurious failures.
 
 ## How to run the regression tests

@@ -90,7 +90,6 @@ export class StructuredLoggerService extends Logger {
     return this.requestId;
   }
 
-
   /**
    * Resolve the correlation ID for this log call (#1215):
    *   1. explicit context.correlationId if provided
@@ -98,11 +97,7 @@ export class StructuredLoggerService extends Logger {
    *   3. fall back to the instance requestId
    */
   private resolveCorrelationId(context?: StructuredLogContext): string {
-    return (
-      context?.correlationId ??
-      getCorrelationId() ??
-      this.getRequestId()
-    );
+    return context?.correlationId ?? getCorrelationId() ?? this.getRequestId();
   }
 
   /**
@@ -168,11 +163,7 @@ export class StructuredLoggerService extends Logger {
   /**
    * Log transaction-related information
    */
-  logTransaction(
-    action: string,
-    txHash?: string,
-    context?: StructuredLogContext
-  ) {
+  logTransaction(action: string, txHash?: string, context?: StructuredLogContext) {
     const meta = {
       action,
       txHash,
@@ -185,11 +176,7 @@ export class StructuredLoggerService extends Logger {
   /**
    * Log API request details
    */
-  logRequest(
-    method: string,
-    path: string,
-    context?: StructuredLogContext
-  ) {
+  logRequest(method: string, path: string, context?: StructuredLogContext) {
     const meta = {
       method,
       path,
@@ -218,10 +205,7 @@ export class StructuredLoggerService extends Logger {
       requestId: context?.requestId || this.getRequestId(),
     };
     const level = statusCode >= 400 ? 'warn' : 'info';
-    this.logger[level](
-      `api_response`,
-      meta
-    );
+    this.logger[level](`api_response`, meta);
   }
 
   /**
@@ -265,7 +249,10 @@ export class ChildStructuredLogger {
   }
 
   logTransaction(action: string, txHash?: string, additionalContext?: StructuredLogContext) {
-    this.parentLogger.logTransaction(action, txHash, { ...this.boundContext, ...additionalContext });
+    this.parentLogger.logTransaction(action, txHash, {
+      ...this.boundContext,
+      ...additionalContext,
+    });
   }
 
   logRequest(method: string, path: string, additionalContext?: StructuredLogContext) {

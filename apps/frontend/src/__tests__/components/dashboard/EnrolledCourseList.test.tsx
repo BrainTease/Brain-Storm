@@ -1,6 +1,6 @@
 /**
  * Unit tests for EnrolledCourseList component
- * 
+ *
  * Tests the enrolled course list with progress bars, completion markers,
  * and navigation links.
  */

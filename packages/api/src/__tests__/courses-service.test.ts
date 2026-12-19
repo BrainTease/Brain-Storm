@@ -33,10 +33,7 @@ describe('CoursesService', () => {
       delete: vi.fn(),
     };
 
-    coursesService = new CoursesService(
-      mockCourseRepository,
-      mockEnrollmentRepository
-    );
+    coursesService = new CoursesService(mockCourseRepository, mockEnrollmentRepository);
   });
 
   describe('createCourse', () => {
@@ -223,9 +220,7 @@ describe('CoursesService', () => {
     });
 
     it('should retrieve course by ID', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.getCourse(courseId);
@@ -280,9 +275,7 @@ describe('CoursesService', () => {
       const result = coursesService.getAllCourses();
 
       expect(result.success).toBe(true);
-      expect(
-        result.courses?.some((c) => c.title === 'Introduction to Blockchain')
-      ).toBe(true);
+      expect(result.courses?.some((c) => c.title === 'Introduction to Blockchain')).toBe(true);
     });
 
     it('should respect page parameter', () => {
@@ -344,9 +337,7 @@ describe('CoursesService', () => {
         99.99
       );
 
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const publishedCourseId = allCourses.find((c: any) => c.title === 'Published Course')?.id;
       const draftCourseId = allCourses.find((c: any) => c.title === 'Draft Course')?.id;
 
@@ -355,21 +346,15 @@ describe('CoursesService', () => {
       const result = coursesService.getPublishedCourses();
 
       expect(result.success).toBe(true);
-      expect(result.courses?.some((c) => c.title === 'Published Course')).toBe(
-        true
-      );
-      expect(
-        result.courses?.some((c) => c.title === 'Draft Course')
-      ).toBe(false);
+      expect(result.courses?.some((c) => c.title === 'Published Course')).toBe(true);
+      expect(result.courses?.some((c) => c.title === 'Draft Course')).toBe(false);
     });
 
     it('should include mock course from initialization', () => {
       const result = coursesService.getPublishedCourses();
 
       expect(result.success).toBe(true);
-      expect(
-        result.courses?.some((c) => c.title === 'Introduction to Blockchain')
-      ).toBe(true);
+      expect(result.courses?.some((c) => c.title === 'Introduction to Blockchain')).toBe(true);
     });
   });
 
@@ -395,9 +380,7 @@ describe('CoursesService', () => {
       const result = coursesService.getCoursesByCategory('blockchain');
 
       expect(result.success).toBe(true);
-      expect(result.courses?.some((c) => c.category === 'blockchain')).toBe(
-        true
-      );
+      expect(result.courses?.some((c) => c.category === 'blockchain')).toBe(true);
     });
 
     it('should fail if category is missing', () => {
@@ -451,9 +434,7 @@ describe('CoursesService', () => {
 
       expect(result.success).toBe(true);
       expect(result.courses?.length).toBeGreaterThanOrEqual(2);
-      expect(result.courses?.every((c) => c.instructorId === 'instructor-1')).toBe(
-        true
-      );
+      expect(result.courses?.every((c) => c.instructorId === 'instructor-1')).toBe(true);
     });
 
     it('should fail if instructor ID is missing', () => {
@@ -492,18 +473,14 @@ describe('CoursesService', () => {
       const result = coursesService.searchCourses('Blockchain');
 
       expect(result.success).toBe(true);
-      expect(result.courses?.some((c) => c.title.includes('Blockchain'))).toBe(
-        true
-      );
+      expect(result.courses?.some((c) => c.title.includes('Blockchain'))).toBe(true);
     });
 
     it('should search courses by description', () => {
       const result = coursesService.searchCourses('smart contract');
 
       expect(result.success).toBe(true);
-      expect(
-        result.courses?.some((c) => c.description.includes('smart contract'))
-      ).toBe(true);
+      expect(result.courses?.some((c) => c.description.includes('smart contract'))).toBe(true);
     });
 
     it('should be case-insensitive', () => {
@@ -547,9 +524,7 @@ describe('CoursesService', () => {
     });
 
     it('should update course title', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.updateCourse(courseId, {
@@ -561,9 +536,7 @@ describe('CoursesService', () => {
     });
 
     it('should update course description', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.updateCourse(courseId, {
@@ -575,9 +548,7 @@ describe('CoursesService', () => {
     });
 
     it('should update course price', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.updateCourse(courseId, {
@@ -589,9 +560,7 @@ describe('CoursesService', () => {
     });
 
     it('should update course rating', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.updateCourse(courseId, {
@@ -603,9 +572,7 @@ describe('CoursesService', () => {
     });
 
     it('should fail if title is too short', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.updateCourse(courseId, {
@@ -617,9 +584,7 @@ describe('CoursesService', () => {
     });
 
     it('should fail if price is negative', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.updateCourse(courseId, {
@@ -631,9 +596,7 @@ describe('CoursesService', () => {
     });
 
     it('should fail if rating is out of range', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.updateCourse(courseId, {
@@ -654,9 +617,7 @@ describe('CoursesService', () => {
     });
 
     it('should update metadata', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const newMetadata = { difficulty: 'advanced' as const, duration: 360 };
@@ -681,9 +642,7 @@ describe('CoursesService', () => {
     });
 
     it('should publish course', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.publishCourse(courseId);
@@ -693,9 +652,7 @@ describe('CoursesService', () => {
     });
 
     it('should fail if already published', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       coursesService.publishCourse(courseId);
@@ -723,9 +680,7 @@ describe('CoursesService', () => {
         99.99
       );
 
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Test Course')?.id;
 
       if (courseId) {
@@ -734,9 +689,7 @@ describe('CoursesService', () => {
     });
 
     it('should unpublish course', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Test Course')?.id;
 
       const result = coursesService.unpublishCourse(courseId);
@@ -746,9 +699,7 @@ describe('CoursesService', () => {
     });
 
     it('should fail if already unpublished', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Test Course')?.id;
 
       coursesService.unpublishCourse(courseId);
@@ -778,9 +729,7 @@ describe('CoursesService', () => {
     });
 
     it('should delete course', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.deleteCourse(courseId);
@@ -811,9 +760,7 @@ describe('CoursesService', () => {
     });
 
     it('should enroll user in course', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.enrollUser('user-1', courseId);
@@ -825,9 +772,7 @@ describe('CoursesService', () => {
     });
 
     it('should increment enrollment count', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
       const beforeCount = (coursesService.getCourse(courseId) as any).course.enrollmentCount;
 
@@ -838,9 +783,7 @@ describe('CoursesService', () => {
     });
 
     it('should fail if user already enrolled', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       coursesService.enrollUser('user-1', courseId);
@@ -858,9 +801,7 @@ describe('CoursesService', () => {
     });
 
     it('should fail if user ID is missing', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses[0].id;
 
       const result = coursesService.enrollUser('', courseId);
@@ -887,9 +828,7 @@ describe('CoursesService', () => {
         149.99
       );
 
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const course1 = allCourses.find((c: any) => c.title === 'Blockchain Basics');
       const course2 = allCourses.find((c: any) => c.title === 'Smart Contracts 101');
 
@@ -902,9 +841,7 @@ describe('CoursesService', () => {
 
       expect(result.success).toBe(true);
       expect(result.enrollments?.length).toBeGreaterThanOrEqual(2);
-      expect(result.enrollments?.every((e) => e.userId === 'user-1')).toBe(
-        true
-      );
+      expect(result.enrollments?.every((e) => e.userId === 'user-1')).toBe(true);
     });
 
     it('should fail if user ID is missing', () => {
@@ -925,9 +862,7 @@ describe('CoursesService', () => {
         99.99
       );
 
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       coursesService.enrollUser('user-1', courseId);
@@ -935,9 +870,7 @@ describe('CoursesService', () => {
     });
 
     it('should retrieve course enrollments', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.getCourseEnrollments(courseId);
@@ -971,18 +904,14 @@ describe('CoursesService', () => {
         99.99
       );
 
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       coursesService.enrollUser('user-1', courseId);
     });
 
     it('should update enrollment progress', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
       const enrollments = (coursesService.getUserEnrollments('user-1') as any).enrollments;
       const enrollmentId = enrollments[0].id;
@@ -1015,10 +944,7 @@ describe('CoursesService', () => {
     });
 
     it('should fail if enrollment not found', () => {
-      const result = coursesService.updateEnrollmentProgress(
-        'non-existent',
-        50
-      );
+      const result = coursesService.updateEnrollmentProgress('non-existent', 50);
 
       expect(result.success).toBe(false);
       expect(result.error).toContain('not found');
@@ -1035,9 +961,7 @@ describe('CoursesService', () => {
         99.99
       );
 
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       coursesService.enrollUser('user-1', courseId);
@@ -1083,9 +1007,7 @@ describe('CoursesService', () => {
         99.99
       );
 
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       coursesService.enrollUser('user-1', courseId);
@@ -1101,9 +1023,7 @@ describe('CoursesService', () => {
     });
 
     it('should decrement enrollment count', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
       const beforeCount = (coursesService.getCourse(courseId) as any).course.enrollmentCount;
 
@@ -1133,9 +1053,7 @@ describe('CoursesService', () => {
         99.99
       );
 
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       coursesService.enrollUser('user-1', courseId);
@@ -1149,9 +1067,7 @@ describe('CoursesService', () => {
     });
 
     it('should retrieve course stats', () => {
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseId = allCourses.find((c: any) => c.title === 'Blockchain Basics')?.id;
 
       const result = coursesService.getCourseStats(courseId);
@@ -1185,9 +1101,7 @@ describe('CoursesService', () => {
         199.99
       );
 
-      const allCourses = (
-        coursesService.getAllCourses() as any
-      ).courses;
+      const allCourses = (coursesService.getAllCourses() as any).courses;
       const courseA = allCourses.find((c: any) => c.title === 'Course A')?.id;
       const courseB = allCourses.find((c: any) => c.title === 'Course B')?.id;
 

@@ -69,9 +69,7 @@ describe('Response Envelope Standard', () => {
   describe('POST /api/users', () => {
     it('should return standard envelope for successful creation', async () => {
       const newUser = { name: 'Test User', email: 'test@example.com' };
-      const response = await request(app)
-        .post('/api/users')
-        .send(newUser);
+      const response = await request(app).post('/api/users').send(newUser);
 
       expect(response.status).toBe(201);
       expect(response.body).toMatchObject(expectedEnvelopeShape);
@@ -81,9 +79,7 @@ describe('Response Envelope Standard', () => {
     });
 
     it('should return error envelope for validation failure', async () => {
-      const response = await request(app)
-        .post('/api/users')
-        .send({ name: 'Test User' }); // Missing email
+      const response = await request(app).post('/api/users').send({ name: 'Test User' }); // Missing email
 
       expect(response.status).toBe(400);
       expect(response.body).toMatchObject(expectedEnvelopeShape);
@@ -100,9 +96,7 @@ describe('Response Envelope Standard', () => {
   describe('PUT /api/users/:id', () => {
     it('should return standard envelope for successful update', async () => {
       const updateData = { name: 'Updated Name' };
-      const response = await request(app)
-        .put('/api/users/1')
-        .send(updateData);
+      const response = await request(app).put('/api/users/1').send(updateData);
 
       expect(response.status).toBe(200);
       expect(response.body).toMatchObject(expectedEnvelopeShape);
@@ -115,9 +109,7 @@ describe('Response Envelope Standard', () => {
     });
 
     it('should return error envelope for non-existent user', async () => {
-      const response = await request(app)
-        .put('/api/users/999')
-        .send({ name: 'Updated Name' });
+      const response = await request(app).put('/api/users/999').send({ name: 'Updated Name' });
 
       expect(response.status).toBe(404);
       expect(response.body).toMatchObject(expectedEnvelopeShape);
@@ -133,10 +125,8 @@ describe('Response Envelope Standard', () => {
     it('should return standard envelope for successful deletion', async () => {
       // First create a user
       const newUser = { name: 'Delete User', email: 'delete@example.com' };
-      const createResponse = await request(app)
-        .post('/api/users')
-        .send(newUser);
-      
+      const createResponse = await request(app).post('/api/users').send(newUser);
+
       const userId = createResponse.body.data.id;
 
       const response = await request(app).delete(`/api/users/${userId}`);
@@ -179,19 +169,14 @@ describe('Response Envelope Standard', () => {
       for (const endpoint of endpoints) {
         let response;
         if (endpoint.method === 'POST' && endpoint.path === '/api/users') {
-          response = await request(app)
-            .post(endpoint.path)
-            .send(newUser);
+          response = await request(app).post(endpoint.path).send(newUser);
         } else if (endpoint.method === 'PUT') {
-          response = await request(app)
-            .put(endpoint.path)
-            .send({ name: 'Updated' });
+          response = await request(app).put(endpoint.path).send({ name: 'Updated' });
         } else if (endpoint.method === 'DELETE') {
           // Skip delete test as it would modify data
           continue;
         } else {
-          response = await request(app)
-            .get(endpoint.path);
+          response = await request(app).get(endpoint.path);
         }
 
         expect(response.body).toHaveProperty('success');

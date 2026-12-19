@@ -158,7 +158,7 @@ export function usePaymentModal(options: UsePaymentModalOptions): UsePaymentModa
         setIsSubmitting(false);
       }
     },
-    [amountInput, currencyValue, isDisabled, onError, onSubmit, onSuccess, statusValue],
+    [amountInput, currencyValue, isDisabled, onError, onSubmit, onSuccess, statusValue]
   );
 
   return {

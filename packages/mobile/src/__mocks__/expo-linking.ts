@@ -3,7 +3,10 @@ const listeners = {};
 const mockLinking = {
   createURL: jest.fn((path, options) => {
     const params = options?.queryParams
-      ? '?' + Object.entries(options.queryParams).map(([k, v]) => `${k}=${v}`).join('&')
+      ? '?' +
+        Object.entries(options.queryParams)
+          .map(([k, v]) => `${k}=${v}`)
+          .join('&')
       : '';
     return `brainstorm://${path}${params}`;
   }),

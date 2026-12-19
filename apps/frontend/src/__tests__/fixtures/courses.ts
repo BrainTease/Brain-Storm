@@ -66,8 +66,4 @@ export const mockDraftCourse: TestCourse = {
   createdAt: '2024-01-25T00:00:00.000Z',
 };
 
-export const mockCourses = [
-  mockBeginnerCourse,
-  mockIntermediateCourse,
-  mockAdvancedCourse,
-];
+export const mockCourses = [mockBeginnerCourse, mockIntermediateCourse, mockAdvancedCourse];

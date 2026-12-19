@@ -9,11 +9,15 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
+import { Keypair } from '@stellar/stellar-sdk';
 import { SorobanRpcClientService } from './soroban-rpc-client.service';
 
-// ── Test keypair (real Stellar keys, testnet only) ────────────────────────
-const TEST_PUBLIC_KEY = 'GBID6ZQ3HAFG5SWVGXCSVTD2WNJVAGUB24BP44XPVAG2YDOEJ2L2BKT2';
-const TEST_SECRET_KEY = 'SCVWSIRWEMSG2ORTUT3RWJQ7ORSEFKJVCKR2NX6VD3LS22MI5HP73DFA';
+// ── Test keypair ───────────────────────────────────────────────────────────
+// Generated at runtime so no Stellar secret seed is committed to the repo
+// (gitleaks stellar-secret-key rule, #1705).
+const TEST_KEYPAIR = Keypair.random();
+const TEST_PUBLIC_KEY = TEST_KEYPAIR.publicKey();
+const TEST_SECRET_KEY = TEST_KEYPAIR.secret();
 
 // ── Mocks ─────────────────────────────────────────────────────────────────
 

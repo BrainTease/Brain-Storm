@@ -50,13 +50,8 @@ describe('SegmentedControl Component', () => {
       fireEvent.click(button);
       expect(handleChange).toHaveBeenCalledWith('month');
 
-      rerender(
-        <SegmentedControl options={options} value="month" onChange={handleChange} />
-      );
-      expect(screen.getByRole('button', { name: 'Month' })).toHaveAttribute(
-        'aria-pressed',
-        'true'
-      );
+      rerender(<SegmentedControl options={options} value="month" onChange={handleChange} />);
+      expect(screen.getByRole('button', { name: 'Month' })).toHaveAttribute('aria-pressed', 'true');
     });
   });
 
@@ -80,9 +75,7 @@ describe('SegmentedControl Component', () => {
 
   describe('disabled state', () => {
     it('should disable all buttons when disabled is true', () => {
-      render(
-        <SegmentedControl options={options} value="week" onChange={() => {}} disabled />
-      );
+      render(<SegmentedControl options={options} value="week" onChange={() => {}} disabled />);
       const buttons = screen.getAllByRole('button');
       buttons.forEach((btn) => {
         expect(btn).toBeDisabled();
