@@ -3,7 +3,6 @@
  * Handles session lifecycle, timeout, and lock functionality
  */
 
-import { storeTokens, clearTokens, getTokens, hasValidTokens } from './secure-storage';
 import {
   authenticateWithBiometrics,
   checkBiometricAvailability,
@@ -15,6 +14,7 @@ import {
   isSessionLocked,
   unlockWithBiometrics,
 } from './biometric-auth';
+import { storeTokens, clearTokens, getTokens, hasValidTokens } from './secure-storage';
 
 const DEFAULT_SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutes
 
