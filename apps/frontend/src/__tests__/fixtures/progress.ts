@@ -40,8 +40,4 @@ export const mockJustStartedCourse: TestProgress = {
   lastAccessedAt: '2024-01-21T00:00:00.000Z',
 };
 
-export const mockProgressList = [
-  mockInProgressCourse,
-  mockCompletedCourse,
-  mockJustStartedCourse,
-];
+export const mockProgressList = [mockInProgressCourse, mockCompletedCourse, mockJustStartedCourse];

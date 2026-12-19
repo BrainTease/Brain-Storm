@@ -119,8 +119,10 @@ describe('Backend-to-contract integration flows (#1019)', () => {
             'stellar.network': 'testnet',
             'stellar.secretKey': TEST_STELLAR_SECRET,
             'stellar.contractId': 'CCONTRACTID00000000000000000000000000000000000000000000001',
-            'stellar.analyticsContractId': 'CANALYTICSCONTRACTID0000000000000000000000000000000000000001',
-            'stellar.tokenContractId': 'CTOKENCONTRACTID0000000000000000000000000000000000000000001',
+            'stellar.analyticsContractId':
+              'CANALYTICSCONTRACTID0000000000000000000000000000000000000001',
+            'stellar.tokenContractId':
+              'CTOKENCONTRACTID0000000000000000000000000000000000000000001',
             'stellar.sorobanRpcUrl': 'https://soroban-testnet.stellar.org',
             'database.host': process.env.DATABASE_HOST ?? 'localhost',
             'database.port': process.env.DATABASE_PORT ?? '5432',
@@ -192,7 +194,7 @@ describe('Backend-to-contract integration flows (#1019)', () => {
       expect(Array.isArray(res.body.balances)).toBe(true);
 
       const bstBalance = res.body.balances.find(
-        (b: { asset_code?: string }) => b.asset_code === 'BST',
+        (b: { asset_code?: string }) => b.asset_code === 'BST'
       );
       expect(bstBalance).toBeDefined();
     });
@@ -283,15 +285,12 @@ describe('Backend-to-contract integration flows (#1019)', () => {
     let disputeId: string;
 
     it('3a: opens a new dispute and returns a transaction hash', async () => {
-      const res = await request(app.getHttpServer())
-        .post('/v1/disputes')
-        .set(AUTH_HEADER)
-        .send({
-          claimantId: STUDENT_ID,
-          respondentId: '550e8400-e29b-41d4-a716-446655440099',
-          amount: 250,
-          reason: 'Course content does not match description',
-        });
+      const res = await request(app.getHttpServer()).post('/v1/disputes').set(AUTH_HEADER).send({
+        claimantId: STUDENT_ID,
+        respondentId: '550e8400-e29b-41d4-a716-446655440099',
+        amount: 250,
+        reason: 'Course content does not match description',
+      });
 
       expect([200, 201]).toContain(res.status);
       expect(res.body).toHaveProperty('transactionHash');
@@ -332,28 +331,22 @@ describe('Backend-to-contract integration flows (#1019)', () => {
     });
 
     it('3d: rejects opening a dispute with a zero amount', async () => {
-      const res = await request(app.getHttpServer())
-        .post('/v1/disputes')
-        .set(AUTH_HEADER)
-        .send({
-          claimantId: STUDENT_ID,
-          respondentId: '550e8400-e29b-41d4-a716-446655440099',
-          amount: 0,
-          reason: 'Bad content',
-        });
+      const res = await request(app.getHttpServer()).post('/v1/disputes').set(AUTH_HEADER).send({
+        claimantId: STUDENT_ID,
+        respondentId: '550e8400-e29b-41d4-a716-446655440099',
+        amount: 0,
+        reason: 'Bad content',
+      });
 
       expect([400, 422]).toContain(res.status);
     });
 
     it('3e: rejects opening a dispute with a missing reason', async () => {
-      const res = await request(app.getHttpServer())
-        .post('/v1/disputes')
-        .set(AUTH_HEADER)
-        .send({
-          claimantId: STUDENT_ID,
-          respondentId: '550e8400-e29b-41d4-a716-446655440099',
-          amount: 100,
-        });
+      const res = await request(app.getHttpServer()).post('/v1/disputes').set(AUTH_HEADER).send({
+        claimantId: STUDENT_ID,
+        respondentId: '550e8400-e29b-41d4-a716-446655440099',
+        amount: 100,
+      });
 
       expect([400, 422]).toContain(res.status);
     });

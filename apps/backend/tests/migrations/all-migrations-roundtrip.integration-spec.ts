@@ -54,10 +54,7 @@ function columnNames(table: Table | undefined): string[] {
 
 // ── Helpers for seeding prerequisite tables ───────────────────────────────────
 
-async function createPrerequisiteTables(
-  ds: DataSource,
-  tables: string[]
-): Promise<void> {
+async function createPrerequisiteTables(ds: DataSource, tables: string[]): Promise<void> {
   const qr = ds.createQueryRunner();
   for (const name of tables) {
     await qr.createTable(

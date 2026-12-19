@@ -36,7 +36,11 @@ describe('fetchWithRetry', () => {
   it('returns the response on first success', async () => {
     fetchMock.mockResolvedValueOnce(makeResponse(200));
 
-    const promise = fetchWithRetry('https://example.com', {}, { maxRetries: 2, retryBaseDelayMs: 100 });
+    const promise = fetchWithRetry(
+      'https://example.com',
+      {},
+      { maxRetries: 2, retryBaseDelayMs: 100 }
+    );
     await jest.runAllTimersAsync();
     const res = await promise;
 
@@ -45,11 +49,13 @@ describe('fetchWithRetry', () => {
   });
 
   it('retries on 503 and returns the successful response', async () => {
-    fetchMock
-      .mockResolvedValueOnce(makeResponse(503))
-      .mockResolvedValueOnce(makeResponse(200));
+    fetchMock.mockResolvedValueOnce(makeResponse(503)).mockResolvedValueOnce(makeResponse(200));
 
-    const promise = fetchWithRetry('https://example.com', {}, { maxRetries: 2, retryBaseDelayMs: 50 });
+    const promise = fetchWithRetry(
+      'https://example.com',
+      {},
+      { maxRetries: 2, retryBaseDelayMs: 50 }
+    );
     await jest.runAllTimersAsync();
     const res = await promise;
 
@@ -62,7 +68,11 @@ describe('fetchWithRetry', () => {
       .mockRejectedValueOnce(new Error('ECONNREFUSED'))
       .mockResolvedValueOnce(makeResponse(200));
 
-    const promise = fetchWithRetry('https://example.com', {}, { maxRetries: 2, retryBaseDelayMs: 50 });
+    const promise = fetchWithRetry(
+      'https://example.com',
+      {},
+      { maxRetries: 2, retryBaseDelayMs: 50 }
+    );
     await jest.runAllTimersAsync();
     const res = await promise;
 
@@ -74,7 +84,11 @@ describe('fetchWithRetry', () => {
     const err = new Error('ECONNRESET');
     fetchMock.mockRejectedValue(err);
 
-    const promise = fetchWithRetry('https://example.com', {}, { maxRetries: 2, retryBaseDelayMs: 50 });
+    const promise = fetchWithRetry(
+      'https://example.com',
+      {},
+      { maxRetries: 2, retryBaseDelayMs: 50 }
+    );
     await jest.runAllTimersAsync();
 
     await expect(promise).rejects.toThrow('ECONNRESET');
@@ -84,7 +98,11 @@ describe('fetchWithRetry', () => {
   it('throws after exhausting all retries on repeated 500 responses', async () => {
     fetchMock.mockResolvedValue(makeResponse(500));
 
-    const promise = fetchWithRetry('https://example.com', {}, { maxRetries: 2, retryBaseDelayMs: 50 });
+    const promise = fetchWithRetry(
+      'https://example.com',
+      {},
+      { maxRetries: 2, retryBaseDelayMs: 50 }
+    );
     await jest.runAllTimersAsync();
     const res = await promise;
 
@@ -96,7 +114,11 @@ describe('fetchWithRetry', () => {
   it('does not retry 400 Bad Request', async () => {
     fetchMock.mockResolvedValueOnce(makeResponse(400));
 
-    const promise = fetchWithRetry('https://example.com', {}, { maxRetries: 3, retryBaseDelayMs: 50 });
+    const promise = fetchWithRetry(
+      'https://example.com',
+      {},
+      { maxRetries: 3, retryBaseDelayMs: 50 }
+    );
     await jest.runAllTimersAsync();
     const res = await promise;
 
@@ -107,15 +129,21 @@ describe('fetchWithRetry', () => {
   it('applies timeout via AbortSignal', async () => {
     fetchMock.mockImplementation((_url, init) => {
       return new Promise<Response>((_resolve, reject) => {
-        (init as any).signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+        (init as any).signal?.addEventListener('abort', () =>
+          reject(new DOMException('Aborted', 'AbortError'))
+        );
       });
     });
 
-    const promise = fetchWithRetry('https://example.com', {}, {
-      timeoutMs: 100,
-      maxRetries: 0,
-      retryBaseDelayMs: 50,
-    });
+    const promise = fetchWithRetry(
+      'https://example.com',
+      {},
+      {
+        timeoutMs: 100,
+        maxRetries: 0,
+        retryBaseDelayMs: 50,
+      }
+    );
     await jest.runAllTimersAsync();
 
     await expect(promise).rejects.toThrow();

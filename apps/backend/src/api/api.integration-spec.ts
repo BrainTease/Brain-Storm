@@ -107,7 +107,9 @@ async function buildApp(): Promise<{ app: INestApplication; moduleRef: TestingMo
       {
         provide: StellarAuthService,
         useValue: {
-          buildChallenge: jest.fn().mockResolvedValue({ transaction: 'xdr', networkPassphrase: 'Test' }),
+          buildChallenge: jest
+            .fn()
+            .mockResolvedValue({ transaction: 'xdr', networkPassphrase: 'Test' }),
           verifyChallenge: jest.fn().mockResolvedValue({ access_token: 'jwt' }),
         },
       },
@@ -157,7 +159,9 @@ describe('POST /auth/register (integration)', () => {
   let app: INestApplication;
 
   beforeAll(async () => ({ app } = await buildApp()));
-  afterAll(async () => { await app.close(); });
+  afterAll(async () => {
+    await app.close();
+  });
   beforeEach(truncateTables);
 
   it('returns 201 with a registration message for valid credentials', async () => {
@@ -229,13 +233,13 @@ describe('POST /auth/login (integration)', () => {
   beforeAll(async () => {
     ({ app } = await buildApp());
     // Register + verify a user once for all login tests
-    await request(app.getHttpServer())
-      .post('/auth/register')
-      .send({ email, password });
+    await request(app.getHttpServer()).post('/auth/register').send({ email, password });
     await sharedDs.getRepository(User).update({ email }, { isVerified: true });
   });
 
-  afterAll(async () => { await app.close(); });
+  afterAll(async () => {
+    await app.close();
+  });
 
   it('returns 200 with access_token and refresh_token for valid credentials', async () => {
     const res = await request(app.getHttpServer())
@@ -263,10 +267,7 @@ describe('POST /auth/login (integration)', () => {
   });
 
   it('returns 400 for missing credentials', async () => {
-    await request(app.getHttpServer())
-      .post('/auth/login')
-      .send({})
-      .expect(400);
+    await request(app.getHttpServer()).post('/auth/login').send({}).expect(400);
   });
 
   it('returns 403 for unverified user', async () => {
@@ -304,7 +305,9 @@ describe('Token refresh and logout (integration)', () => {
     refreshToken = loginRes.body.refresh_token;
   });
 
-  afterAll(async () => { await app.close(); });
+  afterAll(async () => {
+    await app.close();
+  });
 
   it('issues a new access_token with a valid refresh token', async () => {
     const res = await request(app.getHttpServer())
@@ -370,10 +373,14 @@ describe('POST /auth/forgot-password (integration)', () => {
 
   beforeAll(async () => {
     ({ app } = await buildApp());
-    await request(app.getHttpServer()).post('/auth/register').send({ email, password: 'AnyPass123!' });
+    await request(app.getHttpServer())
+      .post('/auth/register')
+      .send({ email, password: 'AnyPass123!' });
   });
 
-  afterAll(async () => { await app.close(); });
+  afterAll(async () => {
+    await app.close();
+  });
 
   it('returns 200 for a known email (does not leak existence)', async () => {
     const res = await request(app.getHttpServer())
@@ -394,10 +401,7 @@ describe('POST /auth/forgot-password (integration)', () => {
   });
 
   it('returns 400 for missing email field', async () => {
-    await request(app.getHttpServer())
-      .post('/auth/forgot-password')
-      .send({})
-      .expect(400);
+    await request(app.getHttpServer()).post('/auth/forgot-password').send({}).expect(400);
   });
 });
 
@@ -407,12 +411,12 @@ describe('GET /auth/verify (integration)', () => {
   let app: INestApplication;
 
   beforeAll(async () => ({ app } = await buildApp()));
-  afterAll(async () => { await app.close(); });
+  afterAll(async () => {
+    await app.close();
+  });
 
   it('returns 400 for a missing token query param', async () => {
-    await request(app.getHttpServer())
-      .get('/auth/verify')
-      .expect(400);
+    await request(app.getHttpServer()).get('/auth/verify').expect(400);
   });
 
   it('returns 400 for an invalid/random token', async () => {
@@ -451,10 +455,14 @@ describe('POST /auth/resend-verification (integration)', () => {
 
   beforeAll(async () => {
     ({ app } = await buildApp());
-    await request(app.getHttpServer()).post('/auth/register').send({ email, password: 'AnyPass123!' });
+    await request(app.getHttpServer())
+      .post('/auth/register')
+      .send({ email, password: 'AnyPass123!' });
   });
 
-  afterAll(async () => { await app.close(); });
+  afterAll(async () => {
+    await app.close();
+  });
 
   it('returns 200 for an unverified user', async () => {
     const res = await request(app.getHttpServer())
@@ -486,7 +494,9 @@ describe('Full auth lifecycle (integration)', () => {
   let app: INestApplication;
 
   beforeAll(async () => ({ app } = await buildApp()));
-  afterAll(async () => { await app.close(); });
+  afterAll(async () => {
+    await app.close();
+  });
   beforeEach(truncateTables);
 
   it('completes register → verify → login → refresh → logout atomically', async () => {
@@ -519,15 +529,9 @@ describe('Full auth lifecycle (integration)', () => {
     expect(refreshRes.body.access_token).toBeDefined();
 
     // 5. Logout
-    await request(app.getHttpServer())
-      .post('/auth/logout')
-      .send({ refresh_token })
-      .expect(200);
+    await request(app.getHttpServer()).post('/auth/logout').send({ refresh_token }).expect(200);
 
     // 6. Post-logout refresh must fail
-    await request(app.getHttpServer())
-      .post('/auth/refresh')
-      .send({ refresh_token })
-      .expect(401);
+    await request(app.getHttpServer()).post('/auth/refresh').send({ refresh_token }).expect(401);
   });
 });

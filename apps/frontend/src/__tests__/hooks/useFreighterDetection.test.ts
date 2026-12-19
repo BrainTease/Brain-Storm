@@ -96,7 +96,9 @@ describe('Freighter API Mocking — Issue #1355', () => {
       const api = useFreighterDetection();
       const sig = await api.signMessage('challenge_text', 'GABC123');
       expect(sig).toBe('sig_abc123');
-      expect(freighterMock.signMessage).toHaveBeenCalledWith('challenge_text', { address: 'GABC123' });
+      expect(freighterMock.signMessage).toHaveBeenCalledWith('challenge_text', {
+        address: 'GABC123',
+      });
     });
 
     it('handles signing rejection in mock', async () => {

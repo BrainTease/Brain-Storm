@@ -42,11 +42,11 @@ describe('RadioGroup Component', () => {
       render(<RadioGroup label="Choose" options={options} />);
       const radio1 = screen.getByLabelText('Option 1') as HTMLInputElement;
       const radio2 = screen.getByLabelText('Option 2') as HTMLInputElement;
-      
+
       fireEvent.click(radio1);
       expect(radio1.checked).toBe(true);
       expect(radio2.checked).toBe(false);
-      
+
       fireEvent.click(radio2);
       expect(radio1.checked).toBe(false);
       expect(radio2.checked).toBe(true);
@@ -96,9 +96,7 @@ describe('RadioGroup Component', () => {
 
   describe('helper text', () => {
     it('should display helper text', () => {
-      render(
-        <RadioGroup label="Choose" options={options} helperText="Select one option" />
-      );
+      render(<RadioGroup label="Choose" options={options} helperText="Select one option" />);
       expect(screen.getByText('Select one option')).toBeInTheDocument();
     });
   });

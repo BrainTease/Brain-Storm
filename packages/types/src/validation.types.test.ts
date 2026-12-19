@@ -37,7 +37,10 @@ import {
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-function expectValid<T>(schema: { safeParse: (v: unknown) => { success: boolean; data?: T } }, value: unknown): T {
+function expectValid<T>(
+  schema: { safeParse: (v: unknown) => { success: boolean; data?: T } },
+  value: unknown
+): T {
   const result = schema.safeParse(value);
   if (!result.success) {
     throw new Error(`Expected valid input, but got: ${JSON.stringify(result)}`);
@@ -45,7 +48,13 @@ function expectValid<T>(schema: { safeParse: (v: unknown) => { success: boolean;
   return result.data as T;
 }
 
-function expectInvalid(schema: { safeParse: (v: unknown) => { success: boolean; error?: { issues: Array<{ message: string }> } } }, value: unknown, expectedMessage?: string): void {
+function expectInvalid(
+  schema: {
+    safeParse: (v: unknown) => { success: boolean; error?: { issues: Array<{ message: string }> } };
+  },
+  value: unknown,
+  expectedMessage?: string
+): void {
   const result = schema.safeParse(value);
   expect(result.success).toBe(false);
   if (expectedMessage && !result.success && result.error) {
@@ -90,7 +99,11 @@ describe('loginSchema', () => {
   });
 
   it('rejects password shorter than 8 characters', () => {
-    expectInvalid(loginSchema, { email: 'u@e.com', password: 'short' }, 'Password must be at least 8 characters');
+    expectInvalid(
+      loginSchema,
+      { email: 'u@e.com', password: 'short' },
+      'Password must be at least 8 characters'
+    );
   });
 
   it('rejects missing email', () => {
@@ -129,7 +142,10 @@ describe('registerSchema', () => {
 
   it('accepts optional stellarPublicKey of exactly 56 chars', () => {
     const key = 'G' + 'A'.repeat(55);
-    const data = expectValid<RegisterInput>(registerSchema, { ...validRegister, stellarPublicKey: key });
+    const data = expectValid<RegisterInput>(registerSchema, {
+      ...validRegister,
+      stellarPublicKey: key,
+    });
     expect(data.stellarPublicKey).toBe(key);
   });
 
@@ -158,7 +174,11 @@ describe('registerSchema', () => {
   });
 
   it('rejects firstName longer than 50 characters', () => {
-    expectInvalid(registerSchema, { ...validRegister, firstName: 'A'.repeat(51) }, 'First name too long');
+    expectInvalid(
+      registerSchema,
+      { ...validRegister, firstName: 'A'.repeat(51) },
+      'First name too long'
+    );
   });
 
   it('rejects empty lastName', () => {
@@ -166,11 +186,19 @@ describe('registerSchema', () => {
   });
 
   it('rejects lastName longer than 50 characters', () => {
-    expectInvalid(registerSchema, { ...validRegister, lastName: 'B'.repeat(51) }, 'Last name too long');
+    expectInvalid(
+      registerSchema,
+      { ...validRegister, lastName: 'B'.repeat(51) },
+      'Last name too long'
+    );
   });
 
   it('rejects stellarPublicKey that is not 56 characters', () => {
-    expectInvalid(registerSchema, { ...validRegister, stellarPublicKey: 'GSHORT' }, 'Invalid Stellar public key');
+    expectInvalid(
+      registerSchema,
+      { ...validRegister, stellarPublicKey: 'GSHORT' },
+      'Invalid Stellar public key'
+    );
   });
 
   it('accepts firstName of exactly 1 character (boundary)', () => {
@@ -179,7 +207,10 @@ describe('registerSchema', () => {
   });
 
   it('accepts firstName of exactly 50 characters (boundary)', () => {
-    const data = expectValid<RegisterInput>(registerSchema, { ...validRegister, firstName: 'A'.repeat(50) });
+    const data = expectValid<RegisterInput>(registerSchema, {
+      ...validRegister,
+      firstName: 'A'.repeat(50),
+    });
     expect(data.firstName).toHaveLength(50);
   });
 });
@@ -214,12 +245,18 @@ describe('createCourseSchema', () => {
   });
 
   it('accepts requiresKyc=true', () => {
-    const data = expectValid<CreateCourseInput>(createCourseSchema, { ...validCourse, requiresKyc: true });
+    const data = expectValid<CreateCourseInput>(createCourseSchema, {
+      ...validCourse,
+      requiresKyc: true,
+    });
     expect(data.requiresKyc).toBe(true);
   });
 
   it('accepts optional tags array', () => {
-    const data = expectValid<CreateCourseInput>(createCourseSchema, { ...validCourse, tags: ['defi', 'nft'] });
+    const data = expectValid<CreateCourseInput>(createCourseSchema, {
+      ...validCourse,
+      tags: ['defi', 'nft'],
+    });
     expect(data.tags).toEqual(['defi', 'nft']);
   });
 
@@ -232,11 +269,19 @@ describe('createCourseSchema', () => {
   });
 
   it('rejects description shorter than 10 characters', () => {
-    expectInvalid(createCourseSchema, { ...validCourse, description: 'Short' }, 'at least 10 characters');
+    expectInvalid(
+      createCourseSchema,
+      { ...validCourse, description: 'Short' },
+      'at least 10 characters'
+    );
   });
 
   it('rejects description longer than 2000 characters', () => {
-    expectInvalid(createCourseSchema, { ...validCourse, description: 'A'.repeat(2001) }, 'Description too long');
+    expectInvalid(
+      createCourseSchema,
+      { ...validCourse, description: 'A'.repeat(2001) },
+      'Description too long'
+    );
   });
 
   it('rejects invalid level', () => {
@@ -313,38 +358,67 @@ describe('recordProgressSchema', () => {
   });
 
   it('accepts progressPct of 0 (boundary)', () => {
-    const data = expectValid<RecordProgressInput>(recordProgressSchema, { ...validProgress, progressPct: 0 });
+    const data = expectValid<RecordProgressInput>(recordProgressSchema, {
+      ...validProgress,
+      progressPct: 0,
+    });
     expect(data.progressPct).toBe(0);
   });
 
   it('accepts progressPct of 100 (boundary)', () => {
-    const data = expectValid<RecordProgressInput>(recordProgressSchema, { ...validProgress, progressPct: 100 });
+    const data = expectValid<RecordProgressInput>(recordProgressSchema, {
+      ...validProgress,
+      progressPct: 100,
+    });
     expect(data.progressPct).toBe(100);
   });
 
   it('accepts optional timeSpent', () => {
-    const data = expectValid<RecordProgressInput>(recordProgressSchema, { ...validProgress, timeSpent: 120 });
+    const data = expectValid<RecordProgressInput>(recordProgressSchema, {
+      ...validProgress,
+      timeSpent: 120,
+    });
     expect(data.timeSpent).toBe(120);
   });
 
   it('rejects invalid courseId UUID', () => {
-    expectInvalid(recordProgressSchema, { ...validProgress, courseId: 'not-a-uuid' }, 'Invalid course ID');
+    expectInvalid(
+      recordProgressSchema,
+      { ...validProgress, courseId: 'not-a-uuid' },
+      'Invalid course ID'
+    );
   });
 
   it('rejects invalid lessonId UUID', () => {
-    expectInvalid(recordProgressSchema, { ...validProgress, lessonId: 'not-a-uuid' }, 'Invalid lesson ID');
+    expectInvalid(
+      recordProgressSchema,
+      { ...validProgress, lessonId: 'not-a-uuid' },
+      'Invalid lesson ID'
+    );
   });
 
   it('rejects progressPct below 0', () => {
-    expectInvalid(recordProgressSchema, { ...validProgress, progressPct: -1 }, 'Progress cannot be negative');
+    expectInvalid(
+      recordProgressSchema,
+      { ...validProgress, progressPct: -1 },
+      'Progress cannot be negative'
+    );
   });
 
   it('rejects progressPct above 100', () => {
-    expectInvalid(recordProgressSchema, { ...validProgress, progressPct: 101 }, 'Progress cannot exceed 100%');
+    expectInvalid(
+      recordProgressSchema,
+      { ...validProgress, progressPct: 101 },
+      'Progress cannot exceed 100%'
+    );
   });
 
   it('rejects negative timeSpent', () => {
-    expectInvalid(recordProgressSchema, { ...validProgress, timeSpent: -5 }, 'Time spent cannot be negative');
+    expectInvalid(
+      recordProgressSchema,
+      { ...validProgress, timeSpent: -5 },
+      'Time spent cannot be negative'
+    );
   });
 });
 
@@ -385,15 +459,26 @@ describe('createReviewSchema', () => {
   });
 
   it('rejects comment shorter than 10 characters', () => {
-    expectInvalid(createReviewSchema, { ...validReview, comment: 'Too short' }, 'at least 10 characters');
+    expectInvalid(
+      createReviewSchema,
+      { ...validReview, comment: 'Too short' },
+      'at least 10 characters'
+    );
   });
 
   it('rejects comment longer than 1000 characters', () => {
-    expectInvalid(createReviewSchema, { ...validReview, comment: 'A'.repeat(1001) }, 'Comment too long');
+    expectInvalid(
+      createReviewSchema,
+      { ...validReview, comment: 'A'.repeat(1001) },
+      'Comment too long'
+    );
   });
 
   it('accepts comment of exactly 10 characters (boundary)', () => {
-    const data = expectValid<CreateReviewInput>(createReviewSchema, { ...validReview, comment: 'A'.repeat(10) });
+    const data = expectValid<CreateReviewInput>(createReviewSchema, {
+      ...validReview,
+      comment: 'A'.repeat(10),
+    });
     expect(data.comment).toHaveLength(10);
   });
 });
@@ -410,7 +495,10 @@ describe('notificationPreferencesSchema', () => {
   };
 
   it('accepts valid preferences', () => {
-    const data = expectValid<NotificationPreferencesInput>(notificationPreferencesSchema, validPrefs);
+    const data = expectValid<NotificationPreferencesInput>(
+      notificationPreferencesSchema,
+      validPrefs
+    );
     expect(data.emailNotifications).toBe(true);
     expect(data.pushNotifications).toBe(false);
   });
@@ -448,7 +536,11 @@ describe('paginationSchema', () => {
   });
 
   it('accepts valid explicit pagination params', () => {
-    const data = expectValid<PaginationInput>(paginationSchema, { page: 3, limit: 25, sortOrder: 'asc' });
+    const data = expectValid<PaginationInput>(paginationSchema, {
+      page: 3,
+      limit: 25,
+      sortOrder: 'asc',
+    });
     expect(data.page).toBe(3);
     expect(data.limit).toBe(25);
     expect(data.sortOrder).toBe('asc');
@@ -632,17 +724,26 @@ describe('fileUploadSchema', () => {
   });
 
   it('accepts image/jpeg mimetype', () => {
-    const data = expectValid<FileUploadInput>(fileUploadSchema, { ...validFile, mimetype: 'image/jpeg' });
+    const data = expectValid<FileUploadInput>(fileUploadSchema, {
+      ...validFile,
+      mimetype: 'image/jpeg',
+    });
     expect(data.mimetype).toBe('image/jpeg');
   });
 
   it('accepts image/png mimetype', () => {
-    const data = expectValid<FileUploadInput>(fileUploadSchema, { ...validFile, mimetype: 'image/png' });
+    const data = expectValid<FileUploadInput>(fileUploadSchema, {
+      ...validFile,
+      mimetype: 'image/png',
+    });
     expect(data.mimetype).toBe('image/png');
   });
 
   it('accepts application/pdf mimetype', () => {
-    const data = expectValid<FileUploadInput>(fileUploadSchema, { ...validFile, mimetype: 'application/pdf' });
+    const data = expectValid<FileUploadInput>(fileUploadSchema, {
+      ...validFile,
+      mimetype: 'application/pdf',
+    });
     expect(data.mimetype).toBe('application/pdf');
   });
 
@@ -661,7 +762,11 @@ describe('fileUploadSchema', () => {
   });
 
   it('rejects invalid mimetype (application/json)', () => {
-    expectInvalid(fileUploadSchema, { ...validFile, mimetype: 'application/json' }, 'Invalid file type');
+    expectInvalid(
+      fileUploadSchema,
+      { ...validFile, mimetype: 'application/json' },
+      'Invalid file type'
+    );
   });
 
   it('rejects file size exceeding 100 MB', () => {

@@ -7,7 +7,7 @@ Soroban contracts on Stellar can be upgraded in-place via `env.deployer().update
 > **#1169:** the old immediate `SharedContract::upgrade(admin, new_wasm_hash)` entry point
 > swapped the WASM without a timelock, a pending record or an audit trail, so it bypassed the
 > intended authorization flow. It now refuses the swap (`"Direct upgrade disabled: use
-> schedule_upgrade then execute_upgrade"`); only the timelocked flow changes contract code.
+schedule_upgrade then execute_upgrade"`); only the timelocked flow changes contract code.
 
 ## How it works
 
@@ -58,7 +58,7 @@ soroban contract invoke \
   `shared::upgrade` itself (`access::require_admin`), so no entry point or future internal call can
   reach the upgrade logic without it: an unauthorized caller is rejected with
   `"Unauthorized: admin required"` even if it holds other roles or partial multisig approvals.
-- **Authentication *and* authorization are both required.** `admin.require_auth()` proves the admin
+- **Authentication _and_ authorization are both required.** `admin.require_auth()` proves the admin
   key signed; the stored-admin equality check rejects impersonation.
 - **The admin slot is written exactly once** — `initialize` refuses a second call, so nobody can
   become admin after deployment and then upgrade the contract.

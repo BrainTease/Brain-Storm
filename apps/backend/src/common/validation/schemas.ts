@@ -8,33 +8,45 @@ import * as Joi from 'joi';
 
 // Stellar-related schemas
 export const fundTestnetSchema = Joi.object({
-  publicKey: Joi.string().required().pattern(/^G[A-Z2-7]{55}$/).messages({
-    'string.pattern.base': 'publicKey must be a valid Stellar public key',
-  }),
+  publicKey: Joi.string()
+    .required()
+    .pattern(/^G[A-Z2-7]{55}$/)
+    .messages({
+      'string.pattern.base': 'publicKey must be a valid Stellar public key',
+    }),
 });
 
 export const mintCredentialSchema = Joi.object({
-  recipientPublicKey: Joi.string().required().pattern(/^G[A-Z2-7]{55}$/).messages({
-    'string.pattern.base': 'recipientPublicKey must be a valid Stellar public key',
-  }),
+  recipientPublicKey: Joi.string()
+    .required()
+    .pattern(/^G[A-Z2-7]{55}$/)
+    .messages({
+      'string.pattern.base': 'recipientPublicKey must be a valid Stellar public key',
+    }),
   courseId: Joi.string().required().uuid().messages({
     'string.guid': 'courseId must be a valid UUID',
   }),
 });
 
 export const issueCredentialSchema = Joi.object({
-  recipientPublicKey: Joi.string().required().pattern(/^G[A-Z2-7]{55}$/).messages({
-    'string.pattern.base': 'recipientPublicKey must be a valid Stellar public key',
-  }),
+  recipientPublicKey: Joi.string()
+    .required()
+    .pattern(/^G[A-Z2-7]{55}$/)
+    .messages({
+      'string.pattern.base': 'recipientPublicKey must be a valid Stellar public key',
+    }),
   courseId: Joi.string().required().uuid().messages({
     'string.guid': 'courseId must be a valid UUID',
   }),
 });
 
 export const recordProgressSchema = Joi.object({
-  studentPublicKey: Joi.string().required().pattern(/^G[A-Z2-7]{55}$/).messages({
-    'string.pattern.base': 'studentPublicKey must be a valid Stellar public key',
-  }),
+  studentPublicKey: Joi.string()
+    .required()
+    .pattern(/^G[A-Z2-7]{55}$/)
+    .messages({
+      'string.pattern.base': 'studentPublicKey must be a valid Stellar public key',
+    }),
   courseId: Joi.string().required().uuid().messages({
     'string.guid': 'courseId must be a valid UUID',
   }),
@@ -45,18 +57,24 @@ export const recordProgressSchema = Joi.object({
 });
 
 export const mintRewardSchema = Joi.object({
-  recipientPublicKey: Joi.string().required().pattern(/^G[A-Z2-7]{55}$/).messages({
-    'string.pattern.base': 'recipientPublicKey must be a valid Stellar public key',
-  }),
+  recipientPublicKey: Joi.string()
+    .required()
+    .pattern(/^G[A-Z2-7]{55}$/)
+    .messages({
+      'string.pattern.base': 'recipientPublicKey must be a valid Stellar public key',
+    }),
   amount: Joi.number().positive().required().messages({
     'number.positive': 'amount must be a positive number',
   }),
 });
 
 export const mintCertificateSchema = Joi.object({
-  recipientPublicKey: Joi.string().required().pattern(/^G[A-Z2-7]{55}$/).messages({
-    'string.pattern.base': 'recipientPublicKey must be a valid Stellar public key',
-  }),
+  recipientPublicKey: Joi.string()
+    .required()
+    .pattern(/^G[A-Z2-7]{55}$/)
+    .messages({
+      'string.pattern.base': 'recipientPublicKey must be a valid Stellar public key',
+    }),
   certificateHash: Joi.string().required().hex().messages({
     'string.hex': 'certificateHash must be a valid hex string',
   }),
@@ -92,5 +110,7 @@ export const uuidSchema = Joi.object({
 });
 
 export const publicKeySchema = Joi.object({
-  publicKey: Joi.string().required().pattern(/^G[A-Z2-7]{55}$/),
+  publicKey: Joi.string()
+    .required()
+    .pattern(/^G[A-Z2-7]{55}$/),
 });

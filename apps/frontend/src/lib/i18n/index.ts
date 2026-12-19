@@ -73,17 +73,14 @@ export interface UseTranslationResult {
  * be safely used in dependency arrays.
  */
 export function useTranslation(): UseTranslationResult {
-  const translate = useCallback(
-    (key: string, params?: TranslationParams) => t(key, params),
-    [],
-  );
+  const translate = useCallback((key: string, params?: TranslationParams) => t(key, params), []);
 
   return useMemo(
     () => ({
       t: translate,
       locale: DEFAULT_LOCALE,
     }),
-    [translate],
+    [translate]
   );
 }
 

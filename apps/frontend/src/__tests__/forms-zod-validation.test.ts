@@ -8,7 +8,11 @@ import fs from 'fs';
 import path from 'path';
 import { threadSchema } from '@/components/forum/CreateThreadModal';
 import { reviewSchema } from '@/components/reviews/ReviewForm';
-import { emailSchema, passwordSchema, tokenRestrictionsSchema } from '@/components/forms/validation';
+import {
+  emailSchema,
+  passwordSchema,
+  tokenRestrictionsSchema,
+} from '@/components/forms/validation';
 import { createFormResolver } from '@/components/forms/validation';
 
 describe('CreateThreadModal schema - Issue #1281', () => {
@@ -92,10 +96,14 @@ describe('shared form validation schemas - Issue #1611', () => {
   it('adapts a shared schema to the react-hook-form resolver contract', async () => {
     const resolver = createFormResolver(emailSchema);
     const valid = await resolver({ email: 'learner@example.com' }, undefined, {
-      criteriaMode: 'firstError', fields: {}, shouldUseNativeValidation: false,
+      criteriaMode: 'firstError',
+      fields: {},
+      shouldUseNativeValidation: false,
     } as never);
     const invalid = await resolver({ email: 'invalid' }, undefined, {
-      criteriaMode: 'firstError', fields: {}, shouldUseNativeValidation: false,
+      criteriaMode: 'firstError',
+      fields: {},
+      shouldUseNativeValidation: false,
     } as never);
 
     expect(valid.errors).toEqual({});

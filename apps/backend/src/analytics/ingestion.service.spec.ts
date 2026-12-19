@@ -30,9 +30,7 @@ function makeQueryBuilder(mockResult: any = {}) {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function makeRepo(
-  overrides: Partial<Repository<any>> = {}
-): jest.Mocked<Repository<any>> {
+function makeRepo(overrides: Partial<Repository<any>> = {}): jest.Mocked<Repository<any>> {
   return {
     count: jest.fn().mockResolvedValue(0),
     findOne: jest.fn(),
@@ -115,11 +113,7 @@ describe('IngestionService', () => {
     });
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const service = new IngestionService(
-      makeRepo() as any,
-      makeRepo() as any,
-      progressRepo as any
-    );
+    const service = new IngestionService(makeRepo() as any, makeRepo() as any, progressRepo as any);
     const result = await service.collectProgressData('course-222');
 
     expect(result.progressStats).toEqual({ avg: '65.5' });

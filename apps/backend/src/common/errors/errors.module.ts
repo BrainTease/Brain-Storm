@@ -10,15 +10,7 @@ import { ErrorContextMiddleware } from './error.context.middleware';
  */
 @Global()
 @Module({
-  providers: [
-    ErrorMonitoringService,
-    ErrorMonitoringInterceptor,
-    ErrorContextMiddleware,
-  ],
-  exports: [
-    ErrorMonitoringService,
-    ErrorMonitoringInterceptor,
-    ErrorContextMiddleware,
-  ],
+  providers: [ErrorMonitoringService, ErrorMonitoringInterceptor, ErrorContextMiddleware],
+  exports: [ErrorMonitoringService, ErrorMonitoringInterceptor, ErrorContextMiddleware],
 })
 export class ErrorsModule {}

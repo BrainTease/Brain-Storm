@@ -22,17 +22,17 @@ This ADR captures the decisions that resolve these problems so that new contribu
 
 The backend is organized into feature modules under `apps/backend/src`, each owning a single business capability. The primary modules are:
 
-| Module | Responsibility |
-| --- | --- |
-| `auth` | Authentication (login, token issuance/validation, session handling). |
+| Module           | Responsibility                                                             |
+| ---------------- | -------------------------------------------------------------------------- |
+| `auth`           | Authentication (login, token issuance/validation, session handling).       |
 | `access-control` | Authorization: roles, permissions, policies, and guards that enforce them. |
-| `admin` | Administrative operations and management endpoints. |
-| `analytics` | Usage/metrics collection and reporting. |
-| `audit` | Audit logging of security- and business-relevant events. |
-| `cache` | Caching infrastructure and cache-backed services. |
-| `certificates` | Certificate lifecycle management. |
-| `bookings` | Booking domain logic and endpoints. |
-| `batch` | Batch/background job processing. |
+| `admin`          | Administrative operations and management endpoints.                        |
+| `analytics`      | Usage/metrics collection and reporting.                                    |
+| `audit`          | Audit logging of security- and business-relevant events.                   |
+| `cache`          | Caching infrastructure and cache-backed services.                          |
+| `certificates`   | Certificate lifecycle management.                                          |
+| `bookings`       | Booking domain logic and endpoints.                                        |
+| `batch`          | Batch/background job processing.                                           |
 
 Rules for module boundaries:
 

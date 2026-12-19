@@ -1,15 +1,24 @@
 import { Request, Response } from 'express';
-import { createSuccessResponse, createErrorResponse, ApiResponse, PaginationMeta } from '../types/response';
+import {
+  createSuccessResponse,
+  createErrorResponse,
+  ApiResponse,
+  PaginationMeta,
+} from '../types/response';
 
 export abstract class BaseController {
   /**
    * Send a success response
    */
-  protected success<T>(res: Response, data: T, options?: {
-    pagination?: PaginationMeta;
-    status?: number;
-    meta?: Partial<any>;
-  }): void {
+  protected success<T>(
+    res: Response,
+    data: T,
+    options?: {
+      pagination?: PaginationMeta;
+      status?: number;
+      meta?: Partial<any>;
+    }
+  ): void {
     const status = options?.status || 200;
     const response = createSuccessResponse(data, {
       pagination: options?.pagination,
@@ -26,7 +35,7 @@ export abstract class BaseController {
     code: string,
     message: string,
     details?: Record<string, any>,
-    status?: number,
+    status?: number
   ): void {
     const response = createErrorResponse(code, message, details);
     res.status(status || 400).json(response);
@@ -42,11 +51,7 @@ export abstract class BaseController {
   /**
    * Send a validation error response
    */
-  protected validationError(
-    res: Response,
-    message: string,
-    details?: Record<string, any>,
-  ): void {
+  protected validationError(res: Response, message: string, details?: Record<string, any>): void {
     this.error(res, 'VALIDATION_ERROR', message, details, 400);
   }
 

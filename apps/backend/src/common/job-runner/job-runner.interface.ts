@@ -55,16 +55,12 @@ export interface JobRunStats {
 export interface JobRunner {
   registerHandler<TPayload, TOutput>(handler: JobHandler<TPayload, TOutput>): void;
 
-  enqueue<TPayload>(
-    jobType: string,
-    payload: TPayload,
-    options?: EnqueueOptions,
-  ): Promise<string>;
+  enqueue<TPayload>(jobType: string, payload: TPayload, options?: EnqueueOptions): Promise<string>;
 
   run<TPayload, TOutput>(
     jobType: string,
     payload: TPayload,
-    options?: JobRunnerOptions,
+    options?: JobRunnerOptions
   ): Promise<JobResult<TOutput>>;
 
   getStats(jobId: string): JobRunStats | undefined;

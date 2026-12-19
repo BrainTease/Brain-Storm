@@ -94,7 +94,12 @@ describe('FeatureFlagsService', () => {
 
     it('excludes user-targeted flags since they are not fully rolled out', async () => {
       repo.find.mockResolvedValue([
-        { key: 'beta-testers', enabled: true, type: FlagType.USER_TARGETED, targetedUserIds: ['u1'] },
+        {
+          key: 'beta-testers',
+          enabled: true,
+          type: FlagType.USER_TARGETED,
+          targetedUserIds: ['u1'],
+        },
       ]);
       const result = await service.auditFullyRolledOutFlags();
       expect(result).toHaveLength(0);

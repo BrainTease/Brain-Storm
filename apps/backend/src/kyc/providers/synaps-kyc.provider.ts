@@ -49,7 +49,7 @@ export class SynapsKycProvider implements KycProvider {
           },
           body: JSON.stringify({ alias, ...fields }),
         },
-        this.fetchOptions,
+        this.fetchOptions
       );
 
       if (!res.ok) {
@@ -88,7 +88,7 @@ export class SynapsKycProvider implements KycProvider {
             mimeType: input.mimetype,
           }),
         },
-        this.fetchOptions,
+        this.fetchOptions
       );
 
       if (!response.ok) {

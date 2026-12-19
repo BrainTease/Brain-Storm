@@ -56,10 +56,10 @@ const config = {
   ],
   // Define acceptable mutation score thresholds for backend core modules
   thresholds: {
-    high: 80,  // Excellent test coverage kills 80%+ of mutants
+    high: 80, // Excellent test coverage kills 80%+ of mutants
     medium: 60, // Good coverage kills 60-79% of mutants
-    low: 40,    // Acceptable coverage kills 40-59% of mutants
-    break: 40,  // Fail the build if coverage drops below 40%
+    low: 40, // Acceptable coverage kills 40-59% of mutants
+    break: 40, // Fail the build if coverage drops below 40%
   },
   timeoutMS: 5000,
   timeoutFactor: 1.25,

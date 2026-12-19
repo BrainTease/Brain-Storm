@@ -18,14 +18,18 @@ function sourceFiles(directory: string): string[] {
 
 describe('frontend console policy - issue #1623', () => {
   it('configures no-console as an error while allowing warning and error output', () => {
-    expect(eslintConfig).toMatch(/['"]no-console['"]:\s*\['error',\s*\{\s*allow:\s*\['warn',\s*'error'\]/);
+    expect(eslintConfig).toMatch(
+      /['"]no-console['"]:\s*\['error',\s*\{\s*allow:\s*\['warn',\s*'error'\]/
+    );
   });
 
   it('contains no console.log calls in frontend production source', () => {
     const frontendSource = path.resolve(projectRoot, 'src');
     const violations = sourceFiles(frontendSource).flatMap((filePath) => {
       const source = fs.readFileSync(filePath, 'utf8');
-      return /\bconsole\s*\.\s*log\s*\(/.test(source) ? [path.relative(frontendSource, filePath)] : [];
+      return /\bconsole\s*\.\s*log\s*\(/.test(source)
+        ? [path.relative(frontendSource, filePath)]
+        : [];
     });
 
     expect(violations).toEqual([]);

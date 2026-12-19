@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 /**
  * Unit tests for adminApi.ts
- * 
+ *
  * Tests the admin API module covering platform stats, activity, users,
  * course approval, and health checks with comprehensive error handling.
  */
@@ -47,10 +47,7 @@ describe('adminApi - Platform Stats', () => {
     it('should handle 403 when user is not admin', async () => {
       server.use(
         http.get(`${BASE_URL}/admin/stats`, () => {
-          return HttpResponse.json(
-            { message: 'Admin access required' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Admin access required' }, { status: 403 });
         })
       );
 
@@ -60,10 +57,7 @@ describe('adminApi - Platform Stats', () => {
     it('should handle server errors', async () => {
       server.use(
         http.get(`${BASE_URL}/admin/stats`, () => {
-          return HttpResponse.json(
-            { message: 'Internal server error' },
-            { status: 500 }
-          );
+          return HttpResponse.json({ message: 'Internal server error' }, { status: 500 });
         })
       );
 
@@ -104,10 +98,7 @@ describe('adminApi - Activity', () => {
     it('should handle 403 when user is not admin', async () => {
       server.use(
         http.get(`${BASE_URL}/admin/activity`, () => {
-          return HttpResponse.json(
-            { message: 'Admin access required' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Admin access required' }, { status: 403 });
         })
       );
 
@@ -123,7 +114,7 @@ describe('adminApi - Users', () => {
         http.get(`${BASE_URL}/admin/users`, ({ request }) => {
           const url = new URL(request.url);
           const page = url.searchParams.get('page');
-          
+
           return HttpResponse.json({
             users: mockAdminUsers,
             total: 2,
@@ -144,10 +135,10 @@ describe('adminApi - Users', () => {
         http.get(`${BASE_URL}/admin/users`, ({ request }) => {
           const url = new URL(request.url);
           const search = url.searchParams.get('search');
-          
+
           return HttpResponse.json({
-            users: mockAdminUsers.filter(u => 
-              u.email.includes(search || '') || u.displayName.includes(search || '')
+            users: mockAdminUsers.filter(
+              (u) => u.email.includes(search || '') || u.displayName.includes(search || '')
             ),
             total: 1,
           });
@@ -179,10 +170,7 @@ describe('adminApi - Users', () => {
     it('should handle 403 when user is not admin', async () => {
       server.use(
         http.get(`${BASE_URL}/admin/users`, () => {
-          return HttpResponse.json(
-            { message: 'Admin access required' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Admin access required' }, { status: 403 });
         })
       );
 
@@ -209,10 +197,7 @@ describe('adminApi - Users', () => {
     it('should handle user not found', async () => {
       server.use(
         http.post(`${BASE_URL}/admin/users/nonexistent/ban`, () => {
-          return HttpResponse.json(
-            { message: 'User not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'User not found' }, { status: 404 });
         })
       );
 
@@ -222,10 +207,7 @@ describe('adminApi - Users', () => {
     it('should handle 403 when user is not admin', async () => {
       server.use(
         http.post(`${BASE_URL}/admin/users/user-1/ban`, () => {
-          return HttpResponse.json(
-            { message: 'Admin access required' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Admin access required' }, { status: 403 });
         })
       );
 
@@ -235,10 +217,7 @@ describe('adminApi - Users', () => {
     it('should handle already banned user', async () => {
       server.use(
         http.post(`${BASE_URL}/admin/users/user-1/ban`, () => {
-          return HttpResponse.json(
-            { message: 'User is already banned' },
-            { status: 409 }
-          );
+          return HttpResponse.json({ message: 'User is already banned' }, { status: 409 });
         })
       );
 
@@ -298,10 +277,7 @@ describe('adminApi - Users', () => {
     it('should handle user not found', async () => {
       server.use(
         http.patch(`${BASE_URL}/admin/users/nonexistent/role`, () => {
-          return HttpResponse.json(
-            { message: 'User not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'User not found' }, { status: 404 });
         })
       );
 
@@ -311,10 +287,7 @@ describe('adminApi - Users', () => {
     it('should handle 403 when user is not admin', async () => {
       server.use(
         http.patch(`${BASE_URL}/admin/users/user-1/role`, () => {
-          return HttpResponse.json(
-            { message: 'Admin access required' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Admin access required' }, { status: 403 });
         })
       );
 
@@ -324,10 +297,7 @@ describe('adminApi - Users', () => {
     it('should handle validation errors', async () => {
       server.use(
         http.patch(`${BASE_URL}/admin/users/user-1/role`, () => {
-          return HttpResponse.json(
-            { message: 'Invalid role' },
-            { status: 400 }
-          );
+          return HttpResponse.json({ message: 'Invalid role' }, { status: 400 });
         })
       );
 
@@ -367,10 +337,7 @@ describe('adminApi - Courses', () => {
     it('should handle 403 when user is not admin', async () => {
       server.use(
         http.get(`${BASE_URL}/admin/courses/pending`, () => {
-          return HttpResponse.json(
-            { message: 'Admin access required' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Admin access required' }, { status: 403 });
         })
       );
 
@@ -397,10 +364,7 @@ describe('adminApi - Courses', () => {
     it('should handle course not found', async () => {
       server.use(
         http.post(`${BASE_URL}/admin/courses/nonexistent/approve`, () => {
-          return HttpResponse.json(
-            { message: 'Course not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Course not found' }, { status: 404 });
         })
       );
 
@@ -410,10 +374,7 @@ describe('adminApi - Courses', () => {
     it('should handle already approved course', async () => {
       server.use(
         http.post(`${BASE_URL}/admin/courses/course-1/approve`, () => {
-          return HttpResponse.json(
-            { message: 'Course is already approved' },
-            { status: 409 }
-          );
+          return HttpResponse.json({ message: 'Course is already approved' }, { status: 409 });
         })
       );
 
@@ -423,10 +384,7 @@ describe('adminApi - Courses', () => {
     it('should handle 403 when user is not admin', async () => {
       server.use(
         http.post(`${BASE_URL}/admin/courses/course-1/approve`, () => {
-          return HttpResponse.json(
-            { message: 'Admin access required' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Admin access required' }, { status: 403 });
         })
       );
 
@@ -456,10 +414,7 @@ describe('adminApi - Courses', () => {
     it('should handle course not found', async () => {
       server.use(
         http.post(`${BASE_URL}/admin/courses/nonexistent/reject`, () => {
-          return HttpResponse.json(
-            { message: 'Course not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Course not found' }, { status: 404 });
         })
       );
 
@@ -469,10 +424,7 @@ describe('adminApi - Courses', () => {
     it('should handle validation error when reason is missing', async () => {
       server.use(
         http.post(`${BASE_URL}/admin/courses/course-1/reject`, () => {
-          return HttpResponse.json(
-            { message: 'Reason is required' },
-            { status: 400 }
-          );
+          return HttpResponse.json({ message: 'Reason is required' }, { status: 400 });
         })
       );
 
@@ -482,10 +434,7 @@ describe('adminApi - Courses', () => {
     it('should handle 403 when user is not admin', async () => {
       server.use(
         http.post(`${BASE_URL}/admin/courses/course-1/reject`, () => {
-          return HttpResponse.json(
-            { message: 'Admin access required' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Admin access required' }, { status: 403 });
         })
       );
 
@@ -543,10 +492,7 @@ describe('adminApi - Health', () => {
     it('should handle server errors', async () => {
       server.use(
         http.get(`${BASE_URL}/health`, () => {
-          return HttpResponse.json(
-            { message: 'Health check failed' },
-            { status: 500 }
-          );
+          return HttpResponse.json({ message: 'Health check failed' }, { status: 500 });
         })
       );
 
@@ -583,10 +529,7 @@ describe('adminApi - Error handling', () => {
   it('should handle unauthorized requests (401)', async () => {
     server.use(
       http.get(`${BASE_URL}/admin/stats`, () => {
-        return HttpResponse.json(
-          { message: 'Unauthorized' },
-          { status: 401 }
-        );
+        return HttpResponse.json({ message: 'Unauthorized' }, { status: 401 });
       })
     );
 
@@ -596,10 +539,7 @@ describe('adminApi - Error handling', () => {
   it('should handle rate limiting (429)', async () => {
     server.use(
       http.post(`${BASE_URL}/admin/users/user-1/ban`, () => {
-        return HttpResponse.json(
-          { message: 'Too many requests' },
-          { status: 429 }
-        );
+        return HttpResponse.json({ message: 'Too many requests' }, { status: 429 });
       })
     );
 
@@ -609,10 +549,7 @@ describe('adminApi - Error handling', () => {
   it('should handle service unavailable (503)', async () => {
     server.use(
       http.get(`${BASE_URL}/admin/activity`, () => {
-        return HttpResponse.json(
-          { message: 'Service unavailable' },
-          { status: 503 }
-        );
+        return HttpResponse.json({ message: 'Service unavailable' }, { status: 503 });
       })
     );
 

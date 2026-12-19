@@ -1,0 +1,25 @@
+# EditorConfig: https://editorconfig.org
+# Formatting rules here mirror the single root Prettier config in .prettierrc.
+# Prettier owns the detailed formatting; EditorConfig keeps editors consistent.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+# Markdown uses two trailing spaces as a hard line break; do not strip them.
+trim_trailing_whitespace = false
+
+[*.{rs,toml}]
+indent_size = 4
+
+[Makefile]
+indent_style = tab
+
+[*.py]
+indent_size = 4

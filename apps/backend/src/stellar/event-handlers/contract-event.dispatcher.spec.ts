@@ -26,10 +26,7 @@ describe('ContractEventDispatcher', () => {
     dispatcher.register(mockHandler);
 
     const mockEvent = {
-      topic: [
-        { value: () => 'analytics' },
-        { value: () => 'completed' },
-      ],
+      topic: [{ value: () => 'analytics' }, { value: () => 'completed' }],
     } as any as SorobanRpc.Api.EventResponse;
 
     await dispatcher.dispatch(mockEvent);
@@ -47,10 +44,7 @@ describe('ContractEventDispatcher', () => {
     dispatcher.register(mockHandler);
 
     const mockEvent = {
-      topic: [
-        { value: () => 'analytics' },
-        { value: () => 'completed' },
-      ],
+      topic: [{ value: () => 'analytics' }, { value: () => 'completed' }],
     } as any as SorobanRpc.Api.EventResponse;
 
     await dispatcher.dispatch(mockEvent);
@@ -74,10 +68,7 @@ describe('ContractEventDispatcher', () => {
     dispatcher.register(handler2);
 
     const mockEvent = {
-      topic: [
-        { value: () => 'token' },
-        { value: () => 'transfer' },
-      ],
+      topic: [{ value: () => 'token' }, { value: () => 'transfer' }],
     } as any as SorobanRpc.Api.EventResponse;
 
     await dispatcher.dispatch(mockEvent);
@@ -119,10 +110,7 @@ describe('ContractEventDispatcher', () => {
     dispatcher.register(fallbackHandler);
 
     const mockEvent = {
-      topic: [
-        { value: () => 'test' },
-        { value: () => 'event' },
-      ],
+      topic: [{ value: () => 'test' }, { value: () => 'event' }],
     } as any as SorobanRpc.Api.EventResponse;
 
     await dispatcher.dispatch(mockEvent);
@@ -141,10 +129,7 @@ describe('ContractEventDispatcher', () => {
     dispatcher.register(mockHandler);
 
     const mockEvent = {
-      topic: [
-        { value: () => 'analytics' },
-        { value: () => 'completed' },
-      ],
+      topic: [{ value: () => 'analytics' }, { value: () => 'completed' }],
     } as any as SorobanRpc.Api.EventResponse;
 
     await dispatcher.dispatch(mockEvent);

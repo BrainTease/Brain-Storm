@@ -24,12 +24,7 @@ import { PublicCredentialVerificationController } from './public-credential-veri
     UsersModule,
     RepositoriesModule,
   ],
-  providers: [
-    CredentialsRepository,
-    CredentialsService,
-    CertificateRenderer,
-    BadgeAwardService,
-  ],
+  providers: [CredentialsRepository, CredentialsService, CertificateRenderer, BadgeAwardService],
   controllers: [CredentialsController, PublicCredentialVerificationController],
   exports: [CredentialsService, BadgeAwardService],
 })

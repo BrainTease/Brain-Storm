@@ -20,7 +20,14 @@ describe('loading and empty state snapshots', () => {
   });
 
   it('renders an empty state with an action', () => {
-    const { container } = render(<EmptyState title="No courses" description="Try another search" actionLabel="Clear filters" onAction={() => undefined} />);
+    const { container } = render(
+      <EmptyState
+        title="No courses"
+        description="Try another search"
+        actionLabel="Clear filters"
+        onAction={() => undefined}
+      />
+    );
     expect(container.firstChild).toMatchSnapshot();
   });
 });

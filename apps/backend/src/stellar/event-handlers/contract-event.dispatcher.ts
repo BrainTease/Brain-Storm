@@ -39,8 +39,6 @@ export class ContractEventDispatcher {
       }
     }
 
-    this.logger.debug(
-      `No handler found for contract event: ${contractType}.${eventName}`
-    );
+    this.logger.debug(`No handler found for contract event: ${contractType}.${eventName}`);
   }
 }

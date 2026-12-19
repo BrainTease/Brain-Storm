@@ -246,7 +246,14 @@ describe('SessionsService', () => {
 
       const result = await service.getSessionsByCohort('coh-1', { page: 2, limit: 2 });
 
-      expect(result).toEqual({ data: [], total: 5, page: 2, limit: 2, totalPages: 3, hasMore: true });
+      expect(result).toEqual({
+        data: [],
+        total: 5,
+        page: 2,
+        limit: 2,
+        totalPages: 3,
+        hasMore: true,
+      });
       expect(mockSessionRepo.findAndCount).toHaveBeenCalledWith(
         expect.objectContaining({ skip: 2, take: 2 })
       );

@@ -6,8 +6,8 @@ Every GraphQL query/field exposed by `resolvers/*.ts` was cross-referenced
 against actual consumers in this monorepo:
 
 - `apps/frontend/src` — no `apollo-client`/`@apollo/client`, no
-  `graphql-request`, no `gql\`...\`` template literals, and no fetch calls to
-  a `/graphql` endpoint anywhere in the frontend source.
+  `graphql-request`, no `gql\`...\``template literals, and no fetch calls to
+a`/graphql` endpoint anywhere in the frontend source.
 - `packages/mobile-app` — same result, no GraphQL client dependency or usage.
 - No other package in the workspace imports a GraphQL client.
 

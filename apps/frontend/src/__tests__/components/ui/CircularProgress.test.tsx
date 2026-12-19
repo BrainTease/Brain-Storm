@@ -23,8 +23,8 @@ describe('CircularProgress Component', () => {
   describe('sizing', () => {
     it('should use default size of 80', () => {
       render(<CircularProgress value={50} />);
-      const svg = screen.getByRole('img', { hidden: true })?.parentElement || 
-                   document.querySelector('svg');
+      const svg =
+        screen.getByRole('img', { hidden: true })?.parentElement || document.querySelector('svg');
       expect(svg).toHaveAttribute('width', '80');
       expect(svg).toHaveAttribute('height', '80');
     });
@@ -103,17 +103,13 @@ describe('CircularProgress Component', () => {
 
   describe('progress calculations', () => {
     it('should calculate correct stroke-dashoffset for 50%', () => {
-      const { container } = render(
-        <CircularProgress value={50} size={80} strokeWidth={8} />
-      );
+      const { container } = render(<CircularProgress value={50} size={80} strokeWidth={8} />);
       const circles = container.querySelectorAll('circle');
       const progressCircle = circles[1];
       const r = (80 - 8) / 2;
       const circumference = 2 * Math.PI * r;
       const expectedOffset = circumference - (50 / 100) * circumference;
-      const actualOffset = parseFloat(
-        progressCircle.getAttribute('stroke-dashoffset') || '0'
-      );
+      const actualOffset = parseFloat(progressCircle.getAttribute('stroke-dashoffset') || '0');
       expect(Math.abs(actualOffset - expectedOffset)).toBeLessThan(0.1);
     });
   });

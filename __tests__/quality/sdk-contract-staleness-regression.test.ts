@@ -46,7 +46,10 @@ function extractContractMethodNames(): Set<string> {
 
   const dirs = fs
     .readdirSync(contractsDir, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && !d.name.startsWith('.') && d.name !== 'target' && d.name !== 'shared');
+    .filter(
+      (d) =>
+        d.isDirectory() && !d.name.startsWith('.') && d.name !== 'target' && d.name !== 'shared'
+    );
 
   for (const d of dirs) {
     const libPath = path.join(contractsDir, d.name, 'src/lib.rs');

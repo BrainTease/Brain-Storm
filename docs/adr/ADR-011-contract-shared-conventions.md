@@ -32,13 +32,13 @@ This ADR records the conventions that `contracts/shared` already implements, so 
 - Domain-specific errors use their own enum. Their codes must not overlap the ranges reserved by `SharedError`.
 - `SharedError` ranges, by category:
 
-| Range       | Category        | Examples                                                   |
-| ----------- | --------------- | ---------------------------------------------------------- |
-| 1000–1999   | Authorization   | `Unauthorized` (1000), `InsufficientRole` (1002)           |
-| 2000–2999   | Validation      | `InvalidInput` (2000), `InvalidAmount` (2001)              |
-| 3000–3999   | Existence       | `NotFound` (3000), `AlreadyExists` (3001)                  |
-| 4000–4999   | Balance         | `InsufficientBalance` (4000), `InsufficientFunds` (4001)   |
-| 5000–5999   | Operation       | `OperationFailed` (5000), `Paused` (5003)                  |
+| Range     | Category      | Examples                                                 |
+| --------- | ------------- | -------------------------------------------------------- |
+| 1000–1999 | Authorization | `Unauthorized` (1000), `InsufficientRole` (1002)         |
+| 2000–2999 | Validation    | `InvalidInput` (2000), `InvalidAmount` (2001)            |
+| 3000–3999 | Existence     | `NotFound` (3000), `AlreadyExists` (3001)                |
+| 4000–4999 | Balance       | `InsufficientBalance` (4000), `InsufficientFunds` (4001) |
+| 5000–5999 | Operation     | `OperationFailed` (5000), `Paused` (5003)                |
 
 - Each variant has a doc comment. That comment is the human-readable meaning used by SDK and error-mapping code.
 
@@ -77,8 +77,8 @@ This ADR records the conventions that `contracts/shared` already implements, so 
 - **Typed keys.** A single `DataKey` enum makes every storage key visible in one place and prevents key collisions between features.
 - **Ledger units.** Ledgers are the only deterministic time unit on Soroban. Naming TTL values in ledgers avoids drift from wall-clock assumptions.
 - **Alternatives considered:**
-  - *Each contract defines its own error enum with no shared ranges.* Rejected because it gives the same meaning to different codes across crates.
-  - *Store TTL values in each contract.* Rejected because a change to network timing would then need edits in many places.
+  - _Each contract defines its own error enum with no shared ranges._ Rejected because it gives the same meaning to different codes across crates.
+  - _Store TTL values in each contract._ Rejected because a change to network timing would then need edits in many places.
 
 ### Trade-offs accepted
 
@@ -124,6 +124,6 @@ This ADR records the conventions that `contracts/shared` already implements, so 
 
 ## Revision History
 
-| Date       | Author                        | Change           |
-| ---------- | ----------------------------- | ---------------- |
+| Date       | Author                           | Change           |
+| ---------- | -------------------------------- | ---------------- |
 | 2026-10-16 | Brain-Storm Smart Contracts Team | Initial proposal |

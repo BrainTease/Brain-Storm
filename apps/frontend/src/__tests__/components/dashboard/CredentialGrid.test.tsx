@@ -1,6 +1,6 @@
 /**
  * Unit tests for CredentialGrid component
- * 
+ *
  * Tests the credential grid displaying earned badges and certificates
  * with loading and empty states.
  */

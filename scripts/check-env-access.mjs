@@ -133,6 +133,6 @@ for (const { relative, violations } of results) {
 }
 console.error(
   '\nRead values through getConfig() (frontend), a src/config module (backend/packages),\n' +
-    'or add a documented exception in docs/environment-variables.md.',
+    'or add a documented exception in docs/environment-variables.md.'
 );
 process.exit(1);

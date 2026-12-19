@@ -34,7 +34,13 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
       new Table({
         name: 'users',
         columns: [
-          { name: 'id', type: 'uuid', isPrimary: true, generationStrategy: 'uuid', default: 'uuid_generate_v4()' },
+          {
+            name: 'id',
+            type: 'uuid',
+            isPrimary: true,
+            generationStrategy: 'uuid',
+            default: 'uuid_generate_v4()',
+          },
           { name: 'email', type: 'varchar', isUnique: true },
           { name: 'passwordHash', type: 'varchar' },
           { name: 'stellarPublicKey', type: 'varchar', isNullable: true },
@@ -52,7 +58,13 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
       new Table({
         name: 'courses',
         columns: [
-          { name: 'id', type: 'uuid', isPrimary: true, generationStrategy: 'uuid', default: 'uuid_generate_v4()' },
+          {
+            name: 'id',
+            type: 'uuid',
+            isPrimary: true,
+            generationStrategy: 'uuid',
+            default: 'uuid_generate_v4()',
+          },
           { name: 'title', type: 'varchar' },
           { name: 'description', type: 'text' },
           { name: 'level', type: 'varchar', default: "'beginner'" },
@@ -68,7 +80,13 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
       new Table({
         name: 'notifications',
         columns: [
-          { name: 'id', type: 'uuid', isPrimary: true, generationStrategy: 'uuid', default: 'uuid_generate_v4()' },
+          {
+            name: 'id',
+            type: 'uuid',
+            isPrimary: true,
+            generationStrategy: 'uuid',
+            default: 'uuid_generate_v4()',
+          },
           { name: 'userId', type: 'varchar' },
           { name: 'type', type: 'enum', enum: ['enrollment', 'completion', 'credential_issued'] },
           { name: 'message', type: 'varchar' },
@@ -84,7 +102,13 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
       new Table({
         name: 'api_keys',
         columns: [
-          { name: 'id', type: 'uuid', isPrimary: true, generationStrategy: 'uuid', default: 'uuid_generate_v4()' },
+          {
+            name: 'id',
+            type: 'uuid',
+            isPrimary: true,
+            generationStrategy: 'uuid',
+            default: 'uuid_generate_v4()',
+          },
           { name: 'name', type: 'varchar' },
           { name: 'keyHash', type: 'varchar', isUnique: true },
           { name: 'isActive', type: 'boolean', default: true },
@@ -109,7 +133,13 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
       new Table({
         name: 'reviews',
         columns: [
-          { name: 'id', type: 'uuid', isPrimary: true, generationStrategy: 'uuid', default: 'uuid_generate_v4()' },
+          {
+            name: 'id',
+            type: 'uuid',
+            isPrimary: true,
+            generationStrategy: 'uuid',
+            default: 'uuid_generate_v4()',
+          },
           { name: 'userId', type: 'uuid' },
           { name: 'courseId', type: 'uuid' },
           { name: 'rating', type: 'int' },
@@ -140,7 +170,13 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
       new Table({
         name: 'posts',
         columns: [
-          { name: 'id', type: 'uuid', isPrimary: true, generationStrategy: 'uuid', default: 'uuid_generate_v4()' },
+          {
+            name: 'id',
+            type: 'uuid',
+            isPrimary: true,
+            generationStrategy: 'uuid',
+            default: 'uuid_generate_v4()',
+          },
           { name: 'courseId', type: 'uuid' },
           { name: 'userId', type: 'uuid' },
           { name: 'title', type: 'varchar' },
@@ -171,7 +207,13 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
       new Table({
         name: 'replies',
         columns: [
-          { name: 'id', type: 'uuid', isPrimary: true, generationStrategy: 'uuid', default: 'uuid_generate_v4()' },
+          {
+            name: 'id',
+            type: 'uuid',
+            isPrimary: true,
+            generationStrategy: 'uuid',
+            default: 'uuid_generate_v4()',
+          },
           { name: 'postId', type: 'uuid' },
           { name: 'userId', type: 'uuid' },
           { name: 'content', type: 'text' },
@@ -224,11 +266,22 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
       new Table({
         name: 'surveys',
         columns: [
-          { name: 'id', type: 'uuid', isPrimary: true, generationStrategy: 'uuid', default: 'uuid_generate_v4()' },
+          {
+            name: 'id',
+            type: 'uuid',
+            isPrimary: true,
+            generationStrategy: 'uuid',
+            default: 'uuid_generate_v4()',
+          },
           { name: 'courseId', type: 'uuid' },
           { name: 'title', type: 'varchar' },
           { name: 'description', type: 'text' },
-          { name: 'triggerType', type: 'enum', enum: ['completion', 'milestone'], default: "'completion'" },
+          {
+            name: 'triggerType',
+            type: 'enum',
+            enum: ['completion', 'milestone'],
+            default: "'completion'",
+          },
           { name: 'triggerMilestone', type: 'int', isNullable: true },
           { name: 'isActive', type: 'boolean', default: true },
           { name: 'createdAt', type: 'timestamp', default: 'CURRENT_TIMESTAMP' },
@@ -251,7 +304,13 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
       new Table({
         name: 'survey_questions',
         columns: [
-          { name: 'id', type: 'uuid', isPrimary: true, generationStrategy: 'uuid', default: 'uuid_generate_v4()' },
+          {
+            name: 'id',
+            type: 'uuid',
+            isPrimary: true,
+            generationStrategy: 'uuid',
+            default: 'uuid_generate_v4()',
+          },
           { name: 'surveyId', type: 'uuid' },
           { name: 'text', type: 'text' },
           { name: 'type', type: 'enum', enum: ['rating', 'text', 'mcq'] },
@@ -277,7 +336,13 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
       new Table({
         name: 'survey_responses',
         columns: [
-          { name: 'id', type: 'uuid', isPrimary: true, generationStrategy: 'uuid', default: 'uuid_generate_v4()' },
+          {
+            name: 'id',
+            type: 'uuid',
+            isPrimary: true,
+            generationStrategy: 'uuid',
+            default: 'uuid_generate_v4()',
+          },
           { name: 'surveyId', type: 'uuid' },
           { name: 'userId', type: 'uuid' },
           { name: 'answers', type: 'jsonb' },
@@ -403,7 +468,9 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
             onDelete: 'CASCADE',
           }),
         ],
-        uniques: [{ name: 'UQ_session_attendances_session_user', columnNames: ['sessionId', 'userId'] }],
+        uniques: [
+          { name: 'UQ_session_attendances_session_user', columnNames: ['sessionId', 'userId'] },
+        ],
       }),
       true
     );
@@ -581,19 +648,37 @@ export class InitialSchemaBaseline1700000000000 implements MigrationInterface {
     await queryRunner.query(
       `CREATE INDEX IF NOT EXISTS "idx_stellar_tx_logs_recipient_created" ON "stellar_transaction_logs" ("recipientPublicKey", "createdAt" DESC)`
     );
-    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "idx_enrollments_user_id" ON "enrollments" ("userId")`);
-    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "idx_enrollments_course_id" ON "enrollments" ("courseId")`);
-    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "idx_enrollments_status" ON "enrollments" ("status")`);
+    await queryRunner.query(
+      `CREATE INDEX IF NOT EXISTS "idx_enrollments_user_id" ON "enrollments" ("userId")`
+    );
+    await queryRunner.query(
+      `CREATE INDEX IF NOT EXISTS "idx_enrollments_course_id" ON "enrollments" ("courseId")`
+    );
+    await queryRunner.query(
+      `CREATE INDEX IF NOT EXISTS "idx_enrollments_status" ON "enrollments" ("status")`
+    );
     await queryRunner.query(
       `CREATE INDEX IF NOT EXISTS "idx_enrollments_user_course" ON "enrollments" ("userId", "courseId")`
     );
-    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "idx_enrollments_created_at" ON "enrollments" ("createdAt")`);
+    await queryRunner.query(
+      `CREATE INDEX IF NOT EXISTS "idx_enrollments_created_at" ON "enrollments" ("createdAt")`
+    );
     await queryRunner.query(`CREATE INDEX IF NOT EXISTS "idx_users_email" ON "users" ("email")`);
-    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "idx_users_wallet_address" ON "users" ("walletAddress")`);
-    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "idx_users_is_active" ON "users" ("isActive")`);
-    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "idx_audit_logs_user_id" ON "audit_logs" ("userId")`);
-    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "idx_audit_logs_entity_type" ON "audit_logs" ("entityType")`);
-    await queryRunner.query(`CREATE INDEX IF NOT EXISTS "idx_audit_logs_created_at" ON "audit_logs" ("createdAt")`);
+    await queryRunner.query(
+      `CREATE INDEX IF NOT EXISTS "idx_users_wallet_address" ON "users" ("walletAddress")`
+    );
+    await queryRunner.query(
+      `CREATE INDEX IF NOT EXISTS "idx_users_is_active" ON "users" ("isActive")`
+    );
+    await queryRunner.query(
+      `CREATE INDEX IF NOT EXISTS "idx_audit_logs_user_id" ON "audit_logs" ("userId")`
+    );
+    await queryRunner.query(
+      `CREATE INDEX IF NOT EXISTS "idx_audit_logs_entity_type" ON "audit_logs" ("entityType")`
+    );
+    await queryRunner.query(
+      `CREATE INDEX IF NOT EXISTS "idx_audit_logs_created_at" ON "audit_logs" ("createdAt")`
+    );
     await queryRunner.query(
       `CREATE INDEX IF NOT EXISTS "idx_audit_logs_action_user" ON "audit_logs" ("action", "userId", "createdAt" DESC)`
     );

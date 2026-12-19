@@ -7,13 +7,13 @@ this document is the human-facing companion.
 
 ## Levels
 
-| Level     | When to use                                                                              | On-call response |
-|-----------|------------------------------------------------------------------------------------------|-------------------|
-| `error`   | An operation the caller expected to succeed failed. Something is broken.                  | Investigate       |
-| `warn`    | An operation degraded or a fallback was used, but the caller got a useful answer.         | Watch             |
-| `info`    | A business event happened that we may need for audit or troubleshooting (user registered, contribution recorded, campaign created, WS client connected). | None |
-| `debug`   | Diagnostics for developers: query plans, external call payloads, scoring math. Disabled in prod by default. | None |
-| `verbose` | Very detailed traces. Disabled in prod by default.                                        | None |
+| Level     | When to use                                                                                                                                              | On-call response |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `error`   | An operation the caller expected to succeed failed. Something is broken.                                                                                 | Investigate      |
+| `warn`    | An operation degraded or a fallback was used, but the caller got a useful answer.                                                                        | Watch            |
+| `info`    | A business event happened that we may need for audit or troubleshooting (user registered, contribution recorded, campaign created, WS client connected). | None             |
+| `debug`   | Diagnostics for developers: query plans, external call payloads, scoring math. Disabled in prod by default.                                              | None             |
+| `verbose` | Very detailed traces. Disabled in prod by default.                                                                                                       | None             |
 
 ### Rules of thumb
 
@@ -54,3 +54,4 @@ export class MyService {
 import { getCorrelationId } from '../common/logger/correlation.store';
 const cid = getCorrelationId();
 grep -n "supertest" package.json
+```

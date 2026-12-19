@@ -10,7 +10,9 @@ describe('navigation route definitions', () => {
 
   it('filters authenticated links based on the signed-in state', () => {
     expect(getVisibleNavLinks(false).every(({ requiresAuth }) => !requiresAuth)).toBe(true);
-    expect(getVisibleNavLinks(true).length).toBeGreaterThanOrEqual(getVisibleNavLinks(false).length);
+    expect(getVisibleNavLinks(true).length).toBeGreaterThanOrEqual(
+      getVisibleNavLinks(false).length
+    );
   });
 
   it('matches exact paths and nested routes when determining the active link', () => {
