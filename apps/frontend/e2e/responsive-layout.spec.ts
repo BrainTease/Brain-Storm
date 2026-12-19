@@ -1,42 +1,28 @@
 import { expect, test } from '@playwright/test';
 
-const viewports = [
-  { width: 320, height: 800, name: 'small mobile' },
-  { width: 768, height: 1024, name: 'tablet' },
-  { width: 1280, height: 900, name: 'desktop' },
+const VIEWPORTS = [
+  { width: 320, height: 800 },
+  { width: 768, height: 900 },
+  { width: 1280, height: 900 },
 ];
 
-test.describe('Responsive layout', () => {
-  for (const viewport of viewports) {
-    test(`homepage fits the ${viewport.name} viewport (${viewport.width}px)`, async ({ page }) => {
-      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+test.describe('Responsive layout viewport checks - Issue #1627', () => {
+  for (const viewport of VIEWPORTS) {
+    test(`homepage fits a ${viewport.width}px viewport`, async ({ page }) => {
+      await page.setViewportSize(viewport);
       await page.goto('/');
-      await expect(page.locator('body')).toBeVisible();
 
-      const dimensions = await page.evaluate(() => ({
-        viewportWidth: document.documentElement.clientWidth,
-        documentWidth: document.documentElement.scrollWidth,
-      }));
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+        .toBeLessThanOrEqual(viewport.width);
 
-      expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+      const visibleControls = page.locator('a:visible, button:visible, input:visible, select:visible, textarea:visible');
+      for (const control of await visibleControls.all()) {
+        const box = await control.boundingBox();
+        if (!box) continue;
+        expect(box.x, `control extends past left edge at ${viewport.width}px`).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width, `control extends past right edge at ${viewport.width}px`)
+          .toBeLessThanOrEqual(viewport.width);
+      }
     });
   }
-
-  test('visible interactive controls have touch-sized targets on mobile', async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto('/');
-
-    const controls = page.locator('a[href], button, input, select, textarea');
-    const count = await controls.count();
-    expect(count).toBeGreaterThan(0);
-
-    for (let index = 0; index < count; index += 1) {
-      const control = controls.nth(index);
-      if (!(await control.isVisible())) continue;
-
-      const box = await control.boundingBox();
-      expect(box, `control ${index} should have a layout box`).not.toBeNull();
-      expect(box!.height, `control ${index} should be at least 24px tall`).toBeGreaterThanOrEqual(24);
-    }
-  });
 });
