@@ -99,6 +99,15 @@ describe('frontend config (#1551)', () => {
     expect(warn).toHaveBeenCalledTimes(2);
   });
 
+  it('normalizes blank values and falls back for an unsupported node environment', () => {
+    vi.stubEnv('NODE_ENV', 'staging');
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', '   ');
+    resetConfig();
+
+    expect(getConfig().nodeEnv).toBe('development');
+    expect(getConfig().sentryDsn).toBeNull();
+  });
+
   it('supports test overrides and keeps the exported view live', () => {
     const frozen = overrideConfig({ apiUrl: 'https://override.example.com' });
 
