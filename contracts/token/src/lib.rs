@@ -91,6 +91,18 @@ impl TokenContract {
 
         // Get balances with checked operations
         let from_balance = Self::get_balance_internal(&env, &from)?;
+
+        // Self-transfer leaves balances unchanged. Without this guard both reads
+        // return the same balance, and the credit written last would inflate the
+        // sender's balance by `amount`.
+        if from == to {
+            if from_balance < amount {
+                return Err(TokenError::InsufficientBalance);
+            }
+            shared_events::emit_transfer(&env, &from, &to, amount);
+            return Ok(());
+        }
+
         let to_balance = Self::get_balance_internal(&env, &to)?;
 
         // Check sufficient balance using checked_sub
@@ -387,3 +399,6 @@ impl TokenContract {
 
 #[cfg(test)]
 mod test;
+
+#[cfg(test)]
+mod invariant_proptests;
