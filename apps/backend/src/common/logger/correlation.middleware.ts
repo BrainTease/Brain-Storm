@@ -22,8 +22,7 @@ export const CORRELATION_HEADER = 'x-correlation-id';
 export class CorrelationMiddleware implements NestMiddleware {
   use(req: Request, res: Response, next: NextFunction): void {
     const inbound =
-      (req.headers[CORRELATION_HEADER] as string) ||
-      (req.headers['x-request-id'] as string);
+      (req.headers[CORRELATION_HEADER] as string) || (req.headers['x-request-id'] as string);
 
     const correlationId = inbound && inbound.trim().length > 0 ? inbound : uuidv4();
 

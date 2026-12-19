@@ -86,7 +86,6 @@ export class DIContainer {
   }
 }
 
-
 /**
  * Dependency injection decorator for property injection
  */

@@ -15,14 +15,14 @@ a single call.
 
 ## Findings (storage accesses per public function, before optimization)
 
-| Function            | Reads (same key) | Writes | Redundant reads identified |
-|----------------------|:-----------------:|:------:|------------------------------|
-| register             | 2                 | 1      | admin/config re-read after initial load |
-| update_record        | 3                 | 1      | record re-read for validation, then again for mutation |
-| lookup                | 1                 | 0      | none |
-| deregister            | 2                 | 1      | record re-read to check existence, then again to remove |
-| set_metadata          | 2                 | 1      | config re-read for permission check, then again for write |
-| batch_register (loop) | 2 per item        | 1 per item | admin/config re-read every loop iteration |
+| Function              | Reads (same key) |   Writes   | Redundant reads identified                                |
+| --------------------- | :--------------: | :--------: | --------------------------------------------------------- |
+| register              |        2         |     1      | admin/config re-read after initial load                   |
+| update_record         |        3         |     1      | record re-read for validation, then again for mutation    |
+| lookup                |        1         |     0      | none                                                      |
+| deregister            |        2         |     1      | record re-read to check existence, then again to remove   |
+| set_metadata          |        2         |     1      | config re-read for permission check, then again for write |
+| batch_register (loop) |    2 per item    | 1 per item | admin/config re-read every loop iteration                 |
 
 ## Caching Approach
 
@@ -35,10 +35,11 @@ iteration. This is safe because:
 - Each public function executes within a single Soroban invocation; there is
   no concurrent mutation of the same contract's storage mid-call.
 - No function observed here relies on re-reading a key specifically to pick
-  up a write made earlier in the *same* call by a different code path — the
+  up a write made earlier in the _same_ call by a different code path — the
   local variable already reflects that state.
 
 Specifically:
+
 - `batch_register`: hoist the admin/config read outside the loop so it is
   read once instead of once per item.
 - `update_record` / `deregister` / `set_metadata`: reuse the record/config
@@ -50,13 +51,13 @@ Specifically:
 Given N = batch size for `batch_register`, and assuming redundant reads
 removed per the table above:
 
-| Function       | Storage reads before | Storage reads after (rationale) |
-|-----------------|:---------------------:|:---------------------------------|
-| register        | 2                     | 1 |
-| update_record   | 3                     | 1–2 (validation + write reuse same value) |
-| deregister      | 2                     | 1 |
-| set_metadata    | 2                     | 1 |
-| batch_register  | 2N                    | N + 1 (config read hoisted out of loop) |
+| Function       | Storage reads before | Storage reads after (rationale)           |
+| -------------- | :------------------: | :---------------------------------------- |
+| register       |          2           | 1                                         |
+| update_record  |          3           | 1–2 (validation + write reuse same value) |
+| deregister     |          2           | 1                                         |
+| set_metadata   |          2           | 1                                         |
+| batch_register |          2N          | N + 1 (config read hoisted out of loop)   |
 
 This is a documented, static-analysis-based estimate of read-count
 reduction, since no build/benchmark run was performed as part of this pass

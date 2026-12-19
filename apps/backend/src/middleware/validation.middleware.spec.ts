@@ -150,7 +150,9 @@ describe('ValidationMiddleware', () => {
 
     it('should validate Stellar public key format', (done) => {
       const schema = Joi.object({
-        publicKey: Joi.string().required().pattern(/^G[A-Z2-7]{55}$/),
+        publicKey: Joi.string()
+          .required()
+          .pattern(/^G[A-Z2-7]{55}$/),
       });
 
       // Valid Stellar public key

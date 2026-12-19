@@ -58,17 +58,12 @@ export function normalizeQuiz(raw: QuizData | null | undefined): QuizData {
   };
 }
 
-export function computeScore(
-  quiz: QuizData,
-  answers: Record<string, string>,
-): QuizResult {
+export function computeScore(quiz: QuizData, answers: Record<string, string>): QuizResult {
   let correctCount = 0;
   for (const question of quiz.questions) {
     const selected = answers[question.id];
     if (!selected) continue;
-    const correctId =
-      question.correctAnswerId ??
-      question.answers.find((a) => a.isCorrect)?.id;
+    const correctId = question.correctAnswerId ?? question.answers.find((a) => a.isCorrect)?.id;
     if (correctId && selected === correctId) {
       correctCount += 1;
     }
@@ -84,10 +79,7 @@ export function computeScore(
   };
 }
 
-export function getProgress(
-  currentIndex: number,
-  totalQuestions: number,
-): number {
+export function getProgress(currentIndex: number, totalQuestions: number): number {
   if (totalQuestions <= 0) return 0;
   return Math.min(1, Math.max(0, (currentIndex + 1) / totalQuestions));
 }
@@ -129,16 +121,14 @@ export function useQuizPlayer({
   const totalQuestions = quiz.questions.length;
 
   const [currentIndex, setCurrentIndex] = useState(() =>
-    Math.min(Math.max(0, initialQuestionIndex), Math.max(0, totalQuestions - 1)),
+    Math.min(Math.max(0, initialQuestionIndex), Math.max(0, totalQuestions - 1))
   );
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [isComplete, setIsComplete] = useState(false);
   const [result, setResult] = useState<QuizResult | null>(null);
 
   useEffect(() => {
-    setCurrentIndex((idx) =>
-      Math.min(idx, Math.max(0, totalQuestions - 1)),
-    );
+    setCurrentIndex((idx) => Math.min(idx, Math.max(0, totalQuestions - 1)));
   }, [totalQuestions]);
 
   const currentQuestion = quiz.questions[currentIndex];
@@ -149,7 +139,7 @@ export function useQuizPlayer({
       setAnswers((prev) => ({ ...prev, [currentQuestion.id]: answerId }));
       onAnswer?.(currentQuestion.id, answerId);
     },
-    [currentQuestion, onAnswer],
+    [currentQuestion, onAnswer]
   );
 
   const goNext = useCallback(() => {
@@ -253,10 +243,7 @@ export function AnswerOptions({
         return (
           <li key={answer.id} className="answer-options__item">
             <label
-              className={[
-                'answer-options__label',
-                checked ? 'answer-options__label--selected' : '',
-              ]
+              className={['answer-options__label', checked ? 'answer-options__label--selected' : '']
                 .filter(Boolean)
                 .join(' ')}
             >
@@ -323,24 +310,19 @@ export function QuizResults({ result, quiz, onRestart }: QuizResultsProps) {
           {quiz.questions.map((question) => {
             const selected = result.answers[question.id];
             const correctId =
-              question.correctAnswerId ??
-              question.answers.find((a) => a.isCorrect)?.id;
+              question.correctAnswerId ?? question.answers.find((a) => a.isCorrect)?.id;
             const isCorrect = !!selected && selected === correctId;
             return (
               <li
                 key={question.id}
                 className={[
                   'quiz-results__item',
-                  isCorrect
-                    ? 'quiz-results__item--correct'
-                    : 'quiz-results__item--incorrect',
+                  isCorrect ? 'quiz-results__item--correct' : 'quiz-results__item--incorrect',
                 ].join(' ')}
               >
                 <span className="quiz-results__prompt">{question.prompt}</span>
                 {question.explanation && (
-                  <span className="quiz-results__explanation">
-                    {question.explanation}
-                  </span>
+                  <span className="quiz-results__explanation">{question.explanation}</span>
                 )}
               </li>
             );
@@ -409,9 +391,7 @@ export default function QuizPlayer({
 
   return (
     <div className={['quiz-player', className].filter(Boolean).join(' ')}>
-      {normalizedQuiz.title && (
-        <h1 className="quiz-player__title">{normalizedQuiz.title}</h1>
-      )}
+      {normalizedQuiz.title && <h1 className="quiz-player__title">{normalizedQuiz.title}</h1>}
       <QuizProgress
         currentIndex={currentIndex}
         totalQuestions={totalQuestions}

@@ -86,7 +86,10 @@ describe('CircuitBreaker – Horizon outage simulation', () => {
     }
 
     expect(incrementTrip).toHaveBeenCalledWith('horizon-metrics');
-    expect(setState).toHaveBeenCalledWith('horizon-metrics', stateToMetricValue(CircuitBreakerState.OPEN));
+    expect(setState).toHaveBeenCalledWith(
+      'horizon-metrics',
+      stateToMetricValue(CircuitBreakerState.OPEN)
+    );
 
     await breaker.call();
     expect(incrementFallback).toHaveBeenCalledWith('horizon-metrics');
@@ -100,7 +103,11 @@ describe('CircuitBreaker – Horizon outage simulation', () => {
       return 'recovered';
     };
 
-    const result = await withRetryBackoff(flaky, { maxRetries: 3, initialDelayMs: 1, maxDelayMs: 5 });
+    const result = await withRetryBackoff(flaky, {
+      maxRetries: 3,
+      initialDelayMs: 1,
+      maxDelayMs: 5,
+    });
     expect(result).toBe('recovered');
     expect(attempts).toBe(3);
   });

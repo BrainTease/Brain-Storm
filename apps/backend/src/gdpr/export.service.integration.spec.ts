@@ -57,7 +57,9 @@ describe('ExportService – multi-module GDPR export/deletion (integration)', ()
       'gdpr.export.requested',
       'user-1',
       true,
-      expect.objectContaining({ succeededModules: expect.arrayContaining(['profile', 'on_chain_notice']) }),
+      expect.objectContaining({
+        succeededModules: expect.arrayContaining(['profile', 'on_chain_notice']),
+      }),
       '127.0.0.1'
     );
   });
@@ -87,7 +89,9 @@ describe('ExportService – multi-module GDPR export/deletion (integration)', ()
     userRepo.findOne.mockResolvedValue(baseUser);
     userRepo.save.mockRejectedValue(new Error('database connection lost'));
 
-    await expect(service.deleteAccount('user-1', '127.0.0.1')).rejects.toThrow(GdprTotalFailureError);
+    await expect(service.deleteAccount('user-1', '127.0.0.1')).rejects.toThrow(
+      GdprTotalFailureError
+    );
 
     expect(auditService.log).toHaveBeenCalledWith(
       'gdpr.account.deletion_failed',

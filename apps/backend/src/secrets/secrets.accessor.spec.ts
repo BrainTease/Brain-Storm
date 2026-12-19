@@ -32,12 +32,16 @@ describe('SecretsAccessor', () => {
 
   it('getOrThrow throws when the secret is missing', () => {
     configService.get.mockReturnValue(undefined);
-    expect(() => accessor.getOrThrow('SOME_SECRET')).toThrow('Missing required secret: SOME_SECRET');
+    expect(() => accessor.getOrThrow('SOME_SECRET')).toThrow(
+      'Missing required secret: SOME_SECRET'
+    );
   });
 
   it('getOrThrow throws when the secret is an empty string', () => {
     configService.get.mockReturnValue('');
-    expect(() => accessor.getOrThrow('SOME_SECRET')).toThrow('Missing required secret: SOME_SECRET');
+    expect(() => accessor.getOrThrow('SOME_SECRET')).toThrow(
+      'Missing required secret: SOME_SECRET'
+    );
   });
 
   it('getBoolean parses "true" as true and defaults otherwise', () => {

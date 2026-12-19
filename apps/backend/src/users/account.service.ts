@@ -15,7 +15,7 @@ import { User } from './user.entity';
 export class AccountService {
   constructor(
     @Inject(USERS_REPOSITORY_TOKEN)
-    private readonly usersRepository: UsersRepository,
+    private readonly usersRepository: UsersRepository
   ) {}
 
   private async findExisting(id: string): Promise<User> {

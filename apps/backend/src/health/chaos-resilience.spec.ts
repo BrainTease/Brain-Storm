@@ -156,7 +156,10 @@ function livenessCheckService(): jest.Mocked<HealthCheckService> {
 }
 
 const dbIndicatorMock = { pingCheck: jest.fn() } as unknown as jest.Mocked<TypeOrmHealthIndicator>;
-const memoryIndicatorMock = { checkHeap: jest.fn(), checkRSS: jest.fn() } as unknown as jest.Mocked<MemoryHealthIndicator>;
+const memoryIndicatorMock = {
+  checkHeap: jest.fn(),
+  checkRSS: jest.fn(),
+} as unknown as jest.Mocked<MemoryHealthIndicator>;
 const httpIndicatorMock = { pingCheck: jest.fn() } as unknown as jest.Mocked<HttpHealthIndicator>;
 
 async function buildController(

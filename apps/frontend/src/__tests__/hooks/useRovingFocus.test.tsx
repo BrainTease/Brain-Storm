@@ -110,7 +110,11 @@ describe('useRovingFocus', () => {
   it('prevents the browser from scrolling when an arrow key moves focus', () => {
     render(<Grid count={3} />);
 
-    const event = new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true });
+    const event = new KeyboardEvent('keydown', {
+      key: 'ArrowRight',
+      bubbles: true,
+      cancelable: true,
+    });
     grid().dispatchEvent(event);
 
     expect(event.defaultPrevented).toBe(true);

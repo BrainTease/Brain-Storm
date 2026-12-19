@@ -46,11 +46,7 @@ export interface WalletConnectDisplayState {
   errorMessage: string | null;
 }
 
-export type WalletConnectStatus =
-  | 'disconnected'
-  | 'connecting'
-  | 'connected'
-  | 'error';
+export type WalletConnectStatus = 'disconnected' | 'connecting' | 'connected' | 'error';
 
 const DEFAULT_PREFIX_LENGTH = 6;
 const DEFAULT_SUFFIX_LENGTH = 4;

@@ -62,7 +62,8 @@ export const Skeleton: React.FC<SkeletonProps> = ({
     return value;
   };
 
-  const widthClass = width !== undefined ? `w-[${typeof width === 'number' ? `${width}px` : width}]` : 'w-full';
+  const widthClass =
+    width !== undefined ? `w-[${typeof width === 'number' ? `${width}px` : width}]` : 'w-full';
   const heightClass =
     height !== undefined
       ? toTokenSize(height, variant === 'text' ? 'h-[1em]' : 'h-full')
@@ -242,7 +243,10 @@ export const ProfileSkeleton: React.FC = () => {
           <Skeleton height={24} width="30%" />
           <div className="space-y-3">
             {Array.from({ length: 3 }).map((_, idx) => (
-              <div key={idx} className="flex justify-between items-center py-2 border-b border-border">
+              <div
+                key={idx}
+                className="flex justify-between items-center py-2 border-b border-border"
+              >
                 <Skeleton height={20} width="40%" />
                 <Skeleton height={20} width="20%" />
               </div>

@@ -50,17 +50,17 @@ Of the 69 governed files, **41** filenames did not match the regex:
   toolchain or framework expects those names.
 
 After the fixes, **0** fixable violations remain. The 37 exceptions below are
-the complete, documented exception set; any *new* non-conforming file is a
+the complete, documented exception set; any _new_ non-conforming file is a
 violation.
 
 ### Fixable violations (renamed in this change)
 
-| Old path | New path | Reason |
-|----------|----------|--------|
-| `packages/api/src/controllers/BaseController.ts` | `packages/api/src/controllers/base-controller.ts` | PascalCase implementation file |
-| `packages/api/src/controllers/UserController.ts` | `packages/api/src/controllers/user-controller.ts` | PascalCase implementation file |
-| `packages/api/src/routes/userRoutes.ts` | `packages/api/src/routes/user-routes.ts` | camelCase implementation file |
-| `packages/api/src/middleware/responseInterceptor.ts` | `packages/api/src/middleware/response-interceptor.ts` | camelCase implementation file |
+| Old path                                             | New path                                              | Reason                         |
+| ---------------------------------------------------- | ----------------------------------------------------- | ------------------------------ |
+| `packages/api/src/controllers/BaseController.ts`     | `packages/api/src/controllers/base-controller.ts`     | PascalCase implementation file |
+| `packages/api/src/controllers/UserController.ts`     | `packages/api/src/controllers/user-controller.ts`     | PascalCase implementation file |
+| `packages/api/src/routes/userRoutes.ts`              | `packages/api/src/routes/user-routes.ts`              | camelCase implementation file  |
+| `packages/api/src/middleware/responseInterceptor.ts` | `packages/api/src/middleware/response-interceptor.ts` | camelCase implementation file  |
 
 Module contents were kept unchanged; only file paths and the import specifiers
 that reference them were updated. Class/function/variable identifiers

@@ -1,6 +1,11 @@
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { ConfigService } from '@nestjs/config';
-import { HealthCheckService, TypeOrmHealthIndicator, MemoryHealthIndicator, HttpHealthIndicator } from '@nestjs/terminus';
+import {
+  HealthCheckService,
+  TypeOrmHealthIndicator,
+  MemoryHealthIndicator,
+  HttpHealthIndicator,
+} from '@nestjs/terminus';
 /**
  * Unit tests for HealthController — issue #995
  *
@@ -96,13 +101,15 @@ function mockCacheManager(healthy = true) {
 
 // ── Helper to build the controller with specific mock states ──────────────────
 
-async function buildController(opts: {
-  dbHealthy?: boolean;
-  memHealthy?: boolean;
-  httpHealthy?: boolean;
-  redisHealthy?: boolean;
-  healthOutcome?: 'healthy' | 'unhealthy';
-} = {}) {
+async function buildController(
+  opts: {
+    dbHealthy?: boolean;
+    memHealthy?: boolean;
+    httpHealthy?: boolean;
+    redisHealthy?: boolean;
+    healthOutcome?: 'healthy' | 'unhealthy';
+  } = {}
+) {
   const {
     dbHealthy = true,
     memHealthy = true,
@@ -246,10 +253,7 @@ describe('HealthController', () => {
 
       await ctrl.readiness();
 
-      expect(http.pingCheck).toHaveBeenCalledWith(
-        'stellar_horizon',
-        `${customUrl}/health`
-      );
+      expect(http.pingCheck).toHaveBeenCalledWith('stellar_horizon', `${customUrl}/health`);
     });
 
     it('readiness does not call memory checks — those are liveness only', async () => {
@@ -280,13 +284,15 @@ describe('HealthController', () => {
   describe('metrics endpoint registration', () => {
     it('registers Prometheus metrics independently of the health routes', () => {
       const { MetricsModule } = require('../metrics/metrics.module');
-      const source = require('fs').readFileSync(require('path').join(__dirname, '../metrics/metrics.module.ts'), 'utf8');
+      const source = require('fs').readFileSync(
+        require('path').join(__dirname, '../metrics/metrics.module.ts'),
+        'utf8'
+      );
 
       expect(MetricsModule).toBeDefined();
       expect(source).toMatch(/path:\s*['"]\/metrics['"]/);
     });
   });
-
 
   describe('check() — full health check', () => {
     it('returns status ok when all dependencies are healthy', async () => {
@@ -368,7 +374,9 @@ describe('HealthController', () => {
             useValue: {
               check: jest.fn().mockImplementation(async (checks: Array<() => Promise<any>>) => {
                 // Actually run the checks so the Redis error surfaces.
-                for (const fn of checks) { await fn(); }
+                for (const fn of checks) {
+                  await fn();
+                }
               }),
             },
           },

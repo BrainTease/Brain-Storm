@@ -1,6 +1,6 @@
 /**
  * Unit tests for api.ts - axios instance and interceptors
- * 
+ *
  * Tests the core axios instance configuration, request/response interceptors,
  * auth token injection, error handling, and 401 redirects.
  */
@@ -187,14 +187,14 @@ describe('api.ts - axios instance', () => {
       );
 
       await expect(api.get('/protected')).rejects.toThrow();
-      
+
       expect(mockLogout).toHaveBeenCalled();
       expect(mockLocation.href).toBe('/login');
     });
 
     it('should extract error message from response.data.message', async () => {
       const { toast } = await import('@/lib/toast');
-      
+
       server.use(
         http.post(`${BASE_URL}/items`, () => {
           return HttpResponse.json({ message: 'Invalid input data' }, { status: 400 });
@@ -202,13 +202,13 @@ describe('api.ts - axios instance', () => {
       );
 
       await expect(api.post('/items', {})).rejects.toThrow();
-      
+
       expect(toast.error).toHaveBeenCalledWith('Invalid input data');
     });
 
     it('should extract error message from response.data.error', async () => {
       const { toast } = await import('@/lib/toast');
-      
+
       server.use(
         http.post(`${BASE_URL}/items`, () => {
           return HttpResponse.json({ error: 'Validation failed' }, { status: 400 });
@@ -216,13 +216,13 @@ describe('api.ts - axios instance', () => {
       );
 
       await expect(api.post('/items', {})).rejects.toThrow();
-      
+
       expect(toast.error).toHaveBeenCalledWith('Validation failed');
     });
 
     it('should use default message when no message available', async () => {
       const { toast } = await import('@/lib/toast');
-      
+
       server.use(
         http.get(`${BASE_URL}/error`, () => {
           return HttpResponse.json({}, { status: 500 });
@@ -230,13 +230,13 @@ describe('api.ts - axios instance', () => {
       );
 
       await expect(api.get('/error')).rejects.toThrow();
-      
+
       expect(toast.error).toHaveBeenCalledWith('An unexpected error occurred.');
     });
 
     it('should handle 403 Forbidden', async () => {
       const { toast } = await import('@/lib/toast');
-      
+
       server.use(
         http.get(`${BASE_URL}/admin`, () => {
           return HttpResponse.json({ message: 'Forbidden' }, { status: 403 });
@@ -244,13 +244,13 @@ describe('api.ts - axios instance', () => {
       );
 
       await expect(api.get('/admin')).rejects.toThrow();
-      
+
       expect(toast.error).toHaveBeenCalledWith('Forbidden');
     });
 
     it('should handle 404 Not Found', async () => {
       const { toast } = await import('@/lib/toast');
-      
+
       server.use(
         http.get(`${BASE_URL}/items/nonexistent`, () => {
           return HttpResponse.json({ message: 'Not found' }, { status: 404 });
@@ -258,13 +258,13 @@ describe('api.ts - axios instance', () => {
       );
 
       await expect(api.get('/items/nonexistent')).rejects.toThrow();
-      
+
       expect(toast.error).toHaveBeenCalledWith('Not found');
     });
 
     it('should handle 409 Conflict', async () => {
       const { toast } = await import('@/lib/toast');
-      
+
       server.use(
         http.post(`${BASE_URL}/items`, () => {
           return HttpResponse.json({ message: 'Resource already exists' }, { status: 409 });
@@ -272,13 +272,13 @@ describe('api.ts - axios instance', () => {
       );
 
       await expect(api.post('/items', {})).rejects.toThrow();
-      
+
       expect(toast.error).toHaveBeenCalledWith('Resource already exists');
     });
 
     it('should handle 500 Internal Server Error', async () => {
       const { toast } = await import('@/lib/toast');
-      
+
       server.use(
         http.get(`${BASE_URL}/error`, () => {
           return HttpResponse.json({ message: 'Internal server error' }, { status: 500 });
@@ -286,13 +286,13 @@ describe('api.ts - axios instance', () => {
       );
 
       await expect(api.get('/error')).rejects.toThrow();
-      
+
       expect(toast.error).toHaveBeenCalledWith('Internal server error');
     });
 
     it('should handle network errors (no response)', async () => {
       const { toast } = await import('@/lib/toast');
-      
+
       server.use(
         http.get(`${BASE_URL}/network-error`, () => {
           return HttpResponse.error();
@@ -300,23 +300,26 @@ describe('api.ts - axios instance', () => {
       );
 
       await expect(api.get('/network-error')).rejects.toThrow();
-      
+
       expect(toast.error).toHaveBeenCalled();
     });
 
     it('should stringify object error messages', async () => {
       const { toast } = await import('@/lib/toast');
-      
+
       server.use(
         http.post(`${BASE_URL}/items`, () => {
-          return HttpResponse.json({ 
-            message: { field: 'email', error: 'Invalid format' } 
-          }, { status: 400 });
+          return HttpResponse.json(
+            {
+              message: { field: 'email', error: 'Invalid format' },
+            },
+            { status: 400 }
+          );
         })
       );
 
       await expect(api.post('/items', {})).rejects.toThrow();
-      
+
       const toastCall = vi.mocked(toast.error).mock.calls[0][0];
       expect(typeof toastCall).toBe('string');
       expect(toastCall).toContain('field');
@@ -337,7 +340,7 @@ describe('api.ts - axios instance', () => {
 
     it('should not call toast.error in SSR', async () => {
       const { toast } = await import('@/lib/toast');
-      
+
       server.use(
         http.get(`${BASE_URL}/error`, () => {
           return HttpResponse.json({ message: 'Server error' }, { status: 500 });
@@ -345,7 +348,7 @@ describe('api.ts - axios instance', () => {
       );
 
       await expect(api.get('/error')).rejects.toThrow();
-      
+
       // Toast should still be called in test environment
       // This verifies the typeof window check
       expect(toast.error).toHaveBeenCalled();
@@ -440,11 +443,8 @@ describe('api.ts - axios instance', () => {
           capturedAuth = request.headers.get('Authorization') || undefined;
           capturedContentType = request.headers.get('Content-Type') || undefined;
           capturedBody = await request.json();
-          
-          return HttpResponse.json(
-            { id: 'created-item', ...capturedBody },
-            { status: 201 }
-          );
+
+          return HttpResponse.json({ id: 'created-item', ...capturedBody }, { status: 201 });
         })
       );
 

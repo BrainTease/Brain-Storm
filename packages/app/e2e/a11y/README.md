@@ -210,9 +210,7 @@ test('button should be accessible', async ({ page }) => {
   await page.goto('/page-with-button');
 
   // Check specific element
-  const results = await new AxeBuilder({ page })
-    .include('[data-testid="my-button"]')
-    .analyze();
+  const results = await new AxeBuilder({ page }).include('[data-testid="my-button"]').analyze();
 
   expect(results.violations).toEqual([]);
 });
@@ -277,9 +275,7 @@ test('should be keyboard navigable', async ({ page }) => {
 If you must suppress a violation:
 
 ```typescript
-const results = await new AxeBuilder({ page })
-  .disableRules(['rule-id'])
-  .analyze();
+const results = await new AxeBuilder({ page }).disableRules(['rule-id']).analyze();
 ```
 
 Document WHY in a comment and create a ticket to fix it.

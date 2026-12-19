@@ -183,7 +183,7 @@ export function useSearchBar(options: UseSearchBarOptions = {}): UseSearchBarRet
         onSearch(finalQuery);
       }
     },
-    [query, onSearch],
+    [query, onSearch]
   );
 
   const clear = useCallback(() => {
@@ -228,7 +228,7 @@ export function useSearchBar(options: UseSearchBarOptions = {}): UseSearchBarRet
           break;
       }
     },
-    [suggestions, results, activeIndex, submit],
+    [suggestions, results, activeIndex, submit]
   );
 
   return {
@@ -334,7 +334,10 @@ export const SearchSuggestions: React.FC<SearchSuggestionsProps> = ({
   }
   if (isLoading) {
     return (
-      <div className="search-suggestions search-suggestions--loading" data-testid="search-suggestions-loading">
+      <div
+        className="search-suggestions search-suggestions--loading"
+        data-testid="search-suggestions-loading"
+      >
         Loading suggestions...
       </div>
     );
@@ -381,7 +384,11 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
 }) => {
   if (error) {
     return (
-      <div className="search-results search-results--error" role="alert" data-testid="search-results-error">
+      <div
+        className="search-results search-results--error"
+        role="alert"
+        data-testid="search-results-error"
+      >
         {error.message}
       </div>
     );
@@ -459,7 +466,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
   const showSuggestions = useMemo(
     () => isOpen && suggestions.length > 0,
-    [isOpen, suggestions.length],
+    [isOpen, suggestions.length]
   );
 
   const handleChange = useCallback(
@@ -467,14 +474,14 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       setQuery(value);
       setIsOpen(true);
     },
-    [setQuery, setIsOpen],
+    [setQuery, setIsOpen]
   );
 
   const handleSelectSuggestion = useCallback(
     (suggestion: string) => {
       submit(suggestion);
     },
-    [submit],
+    [submit]
   );
 
   return (
@@ -498,11 +505,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         visible={showSuggestions}
       />
       {query.trim() !== '' && (
-        <SearchResults
-          results={results}
-          isLoading={isLoadingResults}
-          error={error}
-        />
+        <SearchResults results={results} isLoading={isLoadingResults} error={error} />
       )}
     </div>
   );

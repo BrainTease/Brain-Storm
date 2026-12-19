@@ -139,13 +139,13 @@ describe('VerificationCodeInput Component', () => {
       const handleComplete = vi.fn();
       render(<VerificationCodeInput length={4} onComplete={handleComplete} />);
       const inputs = screen.getAllByRole('textbox') as HTMLInputElement[];
-      
+
       const pasteEvent = new ClipboardEvent('paste', {
         clipboardData: new DataTransfer(),
         bubbles: true,
       });
       pasteEvent.clipboardData?.setData('text/plain', '1234');
-      
+
       inputs[0].dispatchEvent(pasteEvent);
       fireEvent.paste(inputs[0], { clipboardData: { getData: () => '1234' } });
     });

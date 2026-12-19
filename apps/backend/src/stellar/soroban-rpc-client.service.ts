@@ -64,12 +64,12 @@ export class SorobanRpcClientService implements OnModuleInit {
     this.server = this.clientFactory.getSorobanClient();
     this.networkPassphrase = this.clientFactory.getNetworkPassphrase();
 
-    const rpcUrl =
-      this.configService.get<string>('stellar.sorobanRpcUrl') ?? '';
+    const rpcUrl = this.configService.get<string>('stellar.sorobanRpcUrl') ?? '';
     this.server = new rpc.Server(rpcUrl);
 
     this.maxRetries = this.configService.get<number>('externalHttp.maxRetries') ?? 3;
-    this.retryBaseDelayMs = this.configService.get<number>('externalHttp.retryBaseDelayMs') ?? 1_000;
+    this.retryBaseDelayMs =
+      this.configService.get<number>('externalHttp.retryBaseDelayMs') ?? 1_000;
 
     this.logger.log('SorobanRpcClientService initialized using StellarClientFactory');
   }
@@ -110,7 +110,11 @@ export class SorobanRpcClientService implements OnModuleInit {
    * earlier attempt produced a hash, the retry checks that transaction's on-chain status first:
    * SUCCESS returns the hash, FAILED throws, and anything else falls through to a new attempt.
    */
-  private async invokeContractOnceChecked(contractId: string, method: string, args: any[]): Promise<string> {
+  private async invokeContractOnceChecked(
+    contractId: string,
+    method: string,
+    args: any[]
+  ): Promise<string> {
     if (this.lastSubmittedHash) {
       const status = await this.server.getTransaction(this.lastSubmittedHash);
       if (status.status === 'SUCCESS') return this.lastSubmittedHash;
@@ -131,7 +135,7 @@ export class SorobanRpcClientService implements OnModuleInit {
   async simulateContract(
     contractId: string,
     method: string,
-    args: any[],
+    args: any[]
   ): Promise<rpc.Api.SimulateTransactionSuccessResponse> {
     const issuerKeypair = this.getIssuerKeypair();
     const source = await this.server.getAccount(issuerKeypair.publicKey());
@@ -153,9 +157,7 @@ export class SorobanRpcClientService implements OnModuleInit {
     const simResult = await this.server.simulateTransaction(tx);
 
     if (rpc.Api.isSimulationError(simResult)) {
-      throw new Error(
-        `Soroban simulation error for ${method}@${contractId}: ${simResult.error}`,
-      );
+      throw new Error(`Soroban simulation error for ${method}@${contractId}: ${simResult.error}`);
     }
 
     return simResult as rpc.Api.SimulateTransactionSuccessResponse;
@@ -255,10 +257,7 @@ export class SorobanRpcClientService implements OnModuleInit {
     return Keypair.fromSecret(secret);
   }
 
-  private async withCircuitBreaker<T>(
-    name: string,
-    fn: () => Promise<T>
-  ): Promise<T> {
+  private async withCircuitBreaker<T>(name: string, fn: () => Promise<T>): Promise<T> {
     let breaker = this.circuitBreakers.get(name);
     if (!breaker) {
       breaker = this.circuitBreakerFactory.create(

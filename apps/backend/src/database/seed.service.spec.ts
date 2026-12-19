@@ -32,7 +32,9 @@ describe('SeedService', () => {
     const seedUsers = jest.spyOn(service as any, 'seedUsers').mockResolvedValue(users);
     jest.spyOn(service as any, 'cleanup').mockResolvedValue(undefined);
     jest.spyOn(service as any, 'seedCourses').mockResolvedValue([]);
-    jest.spyOn(service as any, 'seedModulesAndLessons').mockResolvedValue({ modules: [], lessons: [] });
+    jest
+      .spyOn(service as any, 'seedModulesAndLessons')
+      .mockResolvedValue({ modules: [], lessons: [] });
     jest.spyOn(service as any, 'seedEnrollments').mockResolvedValue([]);
     jest.spyOn(service as any, 'seedProgress').mockResolvedValue(undefined);
     jest.spyOn(service as any, 'seedNotifications').mockResolvedValue(undefined);

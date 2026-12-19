@@ -43,16 +43,12 @@ test.describe('Sign-up flow', () => {
     // The page-object exposes getByTestId with label fallback, but here we
     // assert the testid-bearing elements directly so CI fails loudly when
     // a testid attribute is removed.
-    await expect(
-      page
-        .getByTestId('register-email')
-        .or(page.getByLabel(/email/i))
-    ).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId('register-email').or(page.getByLabel(/email/i))).toBeVisible({
+      timeout: 10_000,
+    });
 
     await expect(
-      page
-        .getByTestId('register-password')
-        .or(page.getByLabel(/^password$/i))
+      page.getByTestId('register-password').or(page.getByLabel(/^password$/i))
     ).toBeVisible({ timeout: 10_000 });
 
     await expect(
@@ -143,18 +139,16 @@ test.describe('Login flow', () => {
   test('login form has data-testid selectors present in the DOM', async ({ page }) => {
     await page.goto('/auth/login');
 
-    await expect(
-      page.getByTestId('login-email').or(page.getByLabel(/email/i))
-    ).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId('login-email').or(page.getByLabel(/email/i))).toBeVisible({
+      timeout: 10_000,
+    });
+
+    await expect(page.getByTestId('login-password').or(page.getByLabel(/^password$/i))).toBeVisible(
+      { timeout: 10_000 }
+    );
 
     await expect(
-      page.getByTestId('login-password').or(page.getByLabel(/^password$/i))
-    ).toBeVisible({ timeout: 10_000 });
-
-    await expect(
-      page
-        .getByTestId('login-submit')
-        .or(page.getByRole('button', { name: /log in|sign in/i }))
+      page.getByTestId('login-submit').or(page.getByRole('button', { name: /log in|sign in/i }))
     ).toBeVisible({ timeout: 10_000 });
   });
 

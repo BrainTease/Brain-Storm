@@ -22,7 +22,7 @@ export class WebhooksService implements OnModuleInit {
   constructor(
     @InjectRepository(Webhook) private webhookRepo: Repository<Webhook>,
     @InjectRepository(WebhookDelivery) private deliveryRepo: Repository<WebhookDelivery>,
-    private readonly configService: ConfigService,
+    private readonly configService: ConfigService
   ) {
     this.deliveryTimeoutMs = this.configService.get<number>('externalHttp.timeoutMs') ?? 10_000;
   }

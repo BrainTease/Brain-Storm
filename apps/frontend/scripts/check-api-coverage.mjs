@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Coverage enforcement script for API client modules
- * 
+ *
  * Ensures that lib/apiClient.ts, lib/api.ts, lib/forumApi.ts, and lib/adminApi.ts
  * maintain at least 85% coverage as required by issue #89.
- * 
+ *
  * Usage: node scripts/check-api-coverage.mjs
- * 
+ *
  * Exit codes:
  * - 0: All modules meet coverage threshold
  * - 1: One or more modules below threshold
@@ -30,7 +30,7 @@ const API_MODULES = [
 
 function loadCoverageSummary() {
   const coveragePath = resolve(__dirname, '../coverage/coverage-summary.json');
-  
+
   if (!existsSync(coveragePath)) {
     console.error('❌ Coverage summary not found. Run tests with coverage first:');
     console.error('   npm run test:coverage');
@@ -101,11 +101,15 @@ function checkCoverage() {
     if (passed) {
       console.log(`✅ ${moduleName}: ${average.toFixed(2)}% coverage`);
     } else {
-      console.log(`❌ ${moduleName}: ${average.toFixed(2)}% coverage (required: ${COVERAGE_THRESHOLD}%)`);
+      console.log(
+        `❌ ${moduleName}: ${average.toFixed(2)}% coverage (required: ${COVERAGE_THRESHOLD}%)`
+      );
       allPassed = false;
     }
 
-    console.log(`   Lines: ${metrics.lines}% | Statements: ${metrics.statements}% | Functions: ${metrics.functions}% | Branches: ${metrics.branches}%`);
+    console.log(
+      `   Lines: ${metrics.lines}% | Statements: ${metrics.statements}% | Functions: ${metrics.functions}% | Branches: ${metrics.branches}%`
+    );
     console.log('');
 
     results.push({

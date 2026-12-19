@@ -1,5 +1,12 @@
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
-import { UseInterceptors, CallHandler, ExecutionContext, Injectable, NestInterceptor, Inject } from '@nestjs/common';
+import {
+  UseInterceptors,
+  CallHandler,
+  ExecutionContext,
+  Injectable,
+  NestInterceptor,
+  Inject,
+} from '@nestjs/common';
 import { Cache } from 'cache-manager';
 import { Observable, throwError } from 'rxjs';
 
@@ -26,8 +33,7 @@ class RateLimitInterceptor implements NestInterceptor {
 
     if (count > this.config.limit) {
       return throwError(
-        () =>
-          new Error(this.config.message || 'Rate limit exceeded. Please try again later.')
+        () => new Error(this.config.message || 'Rate limit exceeded. Please try again later.')
       );
     }
 

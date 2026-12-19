@@ -115,7 +115,7 @@ export class SeededRandom {
 
   constructor(seed: number = DEFAULT_SEED) {
     // mulberry32 requires a non-zero 32-bit state.
-    this.state = (seed >>> 0) || DEFAULT_SEED;
+    this.state = seed >>> 0 || DEFAULT_SEED;
   }
 
   /** Uniform float in [0, 1). */

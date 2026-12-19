@@ -76,7 +76,7 @@ and the repo's actual quality tooling.
   history remains lintable; consolidation is a naming follow-up, not a
   commitlint change here.
 - **Legacy non-conventional subjects.** Merge commits, `simple: batch fix 4
-  issues`, and capitalized `Fix: ...` predate enforcement. Rewriting shared
+issues`, and capitalized `Fix: ...` predate enforcement. Rewriting shared
   history is out of scope for this issue.
 - **`continue-on-error: true` in `conventional-commits.yml`** and its
   `npm install --save-dev` step are pre-existing CI behavior. CI wiring belongs

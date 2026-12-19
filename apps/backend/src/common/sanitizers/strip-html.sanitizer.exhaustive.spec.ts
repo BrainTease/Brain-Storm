@@ -150,20 +150,29 @@ describe('StripHtmlSanitizer — #1192 exhaustive unit tests', () => {
 
   describe('3. XSS — Event handler injection', () => {
     const eventHandlerPayloads: Array<{ label: string; input: string }> = [
-      { label: 'img onerror',          input: '<img src=x onerror="alert(1)"/>' },
-      { label: 'img onload',           input: '<img onload="alert(1)" src="x.png">' },
-      { label: 'body onload',          input: '<body onload="alert(1)">' },
-      { label: 'div onmouseover',      input: '<div onmouseover="alert(1)">hover</div>' },
-      { label: 'a onclick',            input: '<a onclick="alert(1)">click</a>' },
-      { label: 'input onfocus',        input: '<input onfocus="alert(1)" autofocus>' },
-      { label: 'details ontoggle',     input: '<details ontoggle="alert(1)"><summary>x</summary></details>' },
-      { label: 'svg onload',           input: '<svg onload="alert(1)"/>' },
-      { label: 'svg onbegin',          input: '<svg><animate onbegin="alert(1)" attributeName="x" dur="1s"/></svg>' },
-      { label: 'form oninput',         input: '<form oninput="alert(1)"><input></form>' },
-      { label: 'video onerror',        input: '<video onerror="alert(1)"><source src=x></video>' },
-      { label: 'marquee onstart',      input: '<marquee onstart="alert(1)">text</marquee>' },
-      { label: 'select onchange',      input: '<select onchange="alert(1)"><option>a</option></select>' },
-      { label: 'textarea onfocus',     input: '<textarea onfocus="alert(1)">x</textarea>' },
+      { label: 'img onerror', input: '<img src=x onerror="alert(1)"/>' },
+      { label: 'img onload', input: '<img onload="alert(1)" src="x.png">' },
+      { label: 'body onload', input: '<body onload="alert(1)">' },
+      { label: 'div onmouseover', input: '<div onmouseover="alert(1)">hover</div>' },
+      { label: 'a onclick', input: '<a onclick="alert(1)">click</a>' },
+      { label: 'input onfocus', input: '<input onfocus="alert(1)" autofocus>' },
+      {
+        label: 'details ontoggle',
+        input: '<details ontoggle="alert(1)"><summary>x</summary></details>',
+      },
+      { label: 'svg onload', input: '<svg onload="alert(1)"/>' },
+      {
+        label: 'svg onbegin',
+        input: '<svg><animate onbegin="alert(1)" attributeName="x" dur="1s"/></svg>',
+      },
+      { label: 'form oninput', input: '<form oninput="alert(1)"><input></form>' },
+      { label: 'video onerror', input: '<video onerror="alert(1)"><source src=x></video>' },
+      { label: 'marquee onstart', input: '<marquee onstart="alert(1)">text</marquee>' },
+      {
+        label: 'select onchange',
+        input: '<select onchange="alert(1)"><option>a</option></select>',
+      },
+      { label: 'textarea onfocus', input: '<textarea onfocus="alert(1)">x</textarea>' },
     ];
 
     eventHandlerPayloads.forEach(({ label, input }) => {
@@ -194,7 +203,9 @@ describe('StripHtmlSanitizer — #1192 exhaustive unit tests', () => {
     });
 
     it('strips href with data: URI containing script', () => {
-      const output = sanitizer.sanitize('<a href="data:text/html,<script>alert(1)</script>">link</a>');
+      const output = sanitizer.sanitize(
+        '<a href="data:text/html,<script>alert(1)</script>">link</a>'
+      );
       expect(output).toBe('link');
     });
 
@@ -238,7 +249,9 @@ describe('StripHtmlSanitizer — #1192 exhaustive unit tests', () => {
     });
 
     it('strips meta refresh', () => {
-      const output = sanitizer.sanitize('<meta http-equiv="refresh" content="0; url=https://evil.com">');
+      const output = sanitizer.sanitize(
+        '<meta http-equiv="refresh" content="0; url=https://evil.com">'
+      );
       expect(output).toBe('');
     });
 
@@ -253,7 +266,9 @@ describe('StripHtmlSanitizer — #1192 exhaustive unit tests', () => {
     });
 
     it('strips svg with embedded payload', () => {
-      const output = sanitizer.sanitize('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
+      const output = sanitizer.sanitize(
+        '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'
+      );
       assertNoScript(output);
     });
 
@@ -273,7 +288,9 @@ describe('StripHtmlSanitizer — #1192 exhaustive unit tests', () => {
     });
 
     it('strips inline style with url() pointing to script', () => {
-      const output = sanitizer.sanitize('<div style="background:url(javascript:alert(1))">test</div>');
+      const output = sanitizer.sanitize(
+        '<div style="background:url(javascript:alert(1))">test</div>'
+      );
       expect(output).toBe('test');
     });
 
@@ -283,7 +300,9 @@ describe('StripHtmlSanitizer — #1192 exhaustive unit tests', () => {
     });
 
     it('strips style block', () => {
-      const output = sanitizer.sanitize('<style>body{background:url("javascript:alert(1)")}</style>after');
+      const output = sanitizer.sanitize(
+        '<style>body{background:url("javascript:alert(1)")}</style>after'
+      );
       expect(output).toBe('after');
     });
   });
@@ -378,14 +397,14 @@ describe('StripHtmlSanitizer — #1192 exhaustive unit tests', () => {
     });
 
     it('strips script but preserves SQL comment syntax', () => {
-      const input = "valid<script>alert(1)</script>-- drop table";
+      const input = 'valid<script>alert(1)</script>-- drop table';
       const output = sanitizer.sanitize(input);
       expect(output).toBe('valid-- drop table');
     });
 
     it('handles SQL in attribute injection attempts', () => {
       // This tests the boundary between attribute injection and SQL
-      const input = "<img src=x onload=\"SELECT * FROM users\"/>";
+      const input = '<img src=x onload="SELECT * FROM users"/>';
       const output = sanitizer.sanitize(input);
       expect(output).toBe('');
     });
@@ -508,12 +527,36 @@ describe('StripHtmlSanitizer — #1192 exhaustive unit tests', () => {
 
   describe('14. Regression pins for integration payload classes', () => {
     const regressionPayloads: Array<{ label: string; input: string; expected: string }> = [
-      { label: 'grant title with script',     input: '<script>alert(1)</script>STEM Grant', expected: 'STEM Grant' },
-      { label: 'grant desc with img onerror', input: 'Grant for <img src=x onerror="steal()"> education', expected: 'Grant for  education' },
-      { label: 'governance proposal title',   input: '<b onmouseover="x()">Vote Now</b>', expected: 'Vote Now' },
-      { label: 'moderation flag reason',      input: 'Bad <script>steal()</script> content', expected: 'Bad  content' },
-      { label: 'forum post with svg',         input: 'Post <svg onload="x()"> body', expected: 'Post  body' },
-      { label: 'review with iframe',          input: 'Great <iframe src="evil.com"></iframe> course', expected: 'Great  course' },
+      {
+        label: 'grant title with script',
+        input: '<script>alert(1)</script>STEM Grant',
+        expected: 'STEM Grant',
+      },
+      {
+        label: 'grant desc with img onerror',
+        input: 'Grant for <img src=x onerror="steal()"> education',
+        expected: 'Grant for  education',
+      },
+      {
+        label: 'governance proposal title',
+        input: '<b onmouseover="x()">Vote Now</b>',
+        expected: 'Vote Now',
+      },
+      {
+        label: 'moderation flag reason',
+        input: 'Bad <script>steal()</script> content',
+        expected: 'Bad  content',
+      },
+      {
+        label: 'forum post with svg',
+        input: 'Post <svg onload="x()"> body',
+        expected: 'Post  body',
+      },
+      {
+        label: 'review with iframe',
+        input: 'Great <iframe src="evil.com"></iframe> course',
+        expected: 'Great  course',
+      },
     ];
 
     regressionPayloads.forEach(({ label, input, expected }) => {

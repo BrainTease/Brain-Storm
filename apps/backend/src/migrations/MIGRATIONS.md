@@ -39,7 +39,7 @@ migration path), but `app.module.ts` enables `synchronize: true` outside of
 `enrollments`, `audit_logs`, and `stellar_transaction_logs` — have never had
 an explicit "create table" migration; their tables only exist in dev/test
 because `synchronize` creates them on the fly. `AddDatabaseIndexes` (now part
-of the baseline) already assumes those tables exist. This means a *true*
+of the baseline) already assumes those tables exist. This means a _true_
 fresh production database (`synchronize: false`, migrations only) is
 currently missing those tables entirely.
 

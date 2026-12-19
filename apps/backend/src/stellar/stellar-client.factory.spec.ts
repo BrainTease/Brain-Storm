@@ -136,7 +136,9 @@ describe('StellarClientFactory', () => {
       };
 
       const mainnetFactory = new StellarClientFactory(mockConfigService as any);
-      expect(mainnetFactory.getNetworkPassphrase()).toBe('Public Global Stellar Network ; September 2015');
+      expect(mainnetFactory.getNetworkPassphrase()).toBe(
+        'Public Global Stellar Network ; September 2015'
+      );
     });
   });
 

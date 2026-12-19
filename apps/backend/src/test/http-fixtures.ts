@@ -1,6 +1,6 @@
 /**
  * Shared fixtures for HTTP integration tests
- * 
+ *
  * Provides consistent test data for auth and users endpoint testing.
  */
 

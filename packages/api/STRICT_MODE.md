@@ -11,15 +11,15 @@ was small enough (7 source files) to flip strict in a single change.
 
 ## Coverage
 
-| File | Strict | Notes |
-|------|:------:|-------|
-| `src/index.ts` | ✅ | Express entry; typed error handler |
-| `src/middleware/response-interceptor.ts` | ✅ | Response envelope |
-| `src/routes/user-routes.ts` | ✅ | Route definitions |
-| `src/controllers/base-controller.ts` | ✅ | Base class |
-| `src/controllers/user-controller.ts` | ✅ | User endpoints |
-| `src/types/response.ts` | ✅ | Envelope types |
-| `src/__tests__/response-envelope.test.ts` | ✅ | Excluded from build, still strict-checked |
+| File                                      | Strict | Notes                                     |
+| ----------------------------------------- | :----: | ----------------------------------------- |
+| `src/index.ts`                            |   ✅   | Express entry; typed error handler        |
+| `src/middleware/response-interceptor.ts`  |   ✅   | Response envelope                         |
+| `src/routes/user-routes.ts`               |   ✅   | Route definitions                         |
+| `src/controllers/base-controller.ts`      |   ✅   | Base class                                |
+| `src/controllers/user-controller.ts`      |   ✅   | User endpoints                            |
+| `src/types/response.ts`                   |   ✅   | Envelope types                            |
+| `src/__tests__/response-envelope.test.ts` |   ✅   | Excluded from build, still strict-checked |
 
 ## Policy
 
@@ -32,3 +32,4 @@ was small enough (7 source files) to flip strict in a single change.
 
 ```bash
 npm run typecheck --workspace=@brain-storm/api
+```

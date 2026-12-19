@@ -24,13 +24,9 @@ export class JobRunnerService implements JobRunner {
   private readonly handlers = new Map<string, JobHandler>();
   private readonly stats = new Map<string, JobRunStats>();
 
-  registerHandler<TPayload, TOutput>(
-    handler: JobHandler<TPayload, TOutput>,
-  ): void {
+  registerHandler<TPayload, TOutput>(handler: JobHandler<TPayload, TOutput>): void {
     if (this.handlers.has(handler.jobType)) {
-      this.logger.warn(
-        `Overwriting existing handler for job type "${handler.jobType}"`,
-      );
+      this.logger.warn(`Overwriting existing handler for job type "${handler.jobType}"`);
     }
     this.handlers.set(handler.jobType, handler as JobHandler);
   }
@@ -38,7 +34,7 @@ export class JobRunnerService implements JobRunner {
   async enqueue<TPayload>(
     jobType: string,
     payload: TPayload,
-    options?: EnqueueOptions,
+    options?: EnqueueOptions
   ): Promise<string> {
     const jobId = this.generateJobId(jobType);
     const delay = options?.delayMs ?? 0;
@@ -57,11 +53,9 @@ export class JobRunnerService implements JobRunner {
   async run<TPayload, TOutput>(
     jobType: string,
     payload: TPayload,
-    options?: JobRunnerOptions,
+    options?: JobRunnerOptions
   ): Promise<JobResult<TOutput>> {
-    const handler = this.handlers.get(jobType) as
-      | JobHandler<TPayload, TOutput>
-      | undefined;
+    const handler = this.handlers.get(jobType) as JobHandler<TPayload, TOutput> | undefined;
 
     if (!handler) {
       const error = `No JobHandler registered for job type "${jobType}"`;
@@ -106,23 +100,16 @@ export class JobRunnerService implements JobRunner {
         return lastResult;
       }
 
-      const canRetry =
-        lastResult.shouldRetry !== false && attempt < maxAttempts;
+      const canRetry = lastResult.shouldRetry !== false && attempt < maxAttempts;
 
       if (!canRetry) {
-        this.recordStats(
-          jobId,
-          jobType,
-          attempt,
-          'failed',
-          lastResult.error,
-        );
+        this.recordStats(jobId, jobType, attempt, 'failed', lastResult.error);
         return lastResult;
       }
 
       const backoff = baseBackoff * Math.pow(multiplier, attempt - 1);
       this.logger.warn(
-        `Job "${jobType}" (${jobId}) attempt ${attempt} failed, retrying in ${backoff}ms: ${lastResult.error}`,
+        `Job "${jobType}" (${jobId}) attempt ${attempt} failed, retrying in ${backoff}ms: ${lastResult.error}`
       );
       await this.sleep(backoff);
     }
@@ -144,7 +131,7 @@ export class JobRunnerService implements JobRunner {
     jobType: string,
     attempts: number,
     status: JobRunStats['status'],
-    lastError?: string,
+    lastError?: string
   ): void {
     this.stats.set(jobId, { jobId, jobType, attempts, status, lastError });
   }

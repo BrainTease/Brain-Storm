@@ -14,16 +14,16 @@ transition). This document records the audit performed against
 The following categories of near-duplicate error variants were identified
 across contract-local error enums:
 
-| Concept                     | Seen in                                   |
-|------------------------------|-------------------------------------------|
-| Unauthorized / NotAuthorized  | escrow, market, grants, dispute, registry |
-| NotFound (record/id missing)  | escrow, market, grants, dispute, registry |
-| AlreadyResolved/AlreadyFinalized | escrow, dispute, grants                |
-| InvalidAmount / ZeroAmount     | escrow, market, liquidity_pool          |
-| Overflow / Underflow           | escrow, market, liquidity_pool          |
-| Paused / ContractPaused        | escrow, market, grants                  |
-| InvalidState / InvalidStatus   | escrow, dispute, grants                 |
-| Expired / TimedOut             | dispute, escrow                         |
+| Concept                          | Seen in                                   |
+| -------------------------------- | ----------------------------------------- |
+| Unauthorized / NotAuthorized     | escrow, market, grants, dispute, registry |
+| NotFound (record/id missing)     | escrow, market, grants, dispute, registry |
+| AlreadyResolved/AlreadyFinalized | escrow, dispute, grants                   |
+| InvalidAmount / ZeroAmount       | escrow, market, liquidity_pool            |
+| Overflow / Underflow             | escrow, market, liquidity_pool            |
+| Paused / ContractPaused          | escrow, market, grants                    |
+| InvalidState / InvalidStatus     | escrow, dispute, grants                   |
+| Expired / TimedOut               | dispute, escrow                           |
 
 ## Consolidation Approach
 

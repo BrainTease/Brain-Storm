@@ -1,21 +1,25 @@
 # Load Test Consolidation & Cleanup (Issue #1353)
 
 ## Objective
+
 Consolidate k6 load test scripts from multiple locations into a single, well-organized structure within `packages/api/load/` with proper categorization and reduced duplication.
 
 ## Current State (Before Consolidation)
 
 ### Location 1: `packages/api/load/scenarios/`
+
 - **Files**: search-discovery.js, course-browsing.js
 - **Status**: Well-documented with README, proper config organization
 - **Purpose**: Organized scenario testing with shared config
 
 ### Location 2: `scripts/load-tests/`
+
 - **Files**: 14 .js files + baselines/
 - **Status**: Mixed quality, some older, some maintained
 - **Purpose**: Ad-hoc load test scripts
 
 ### Issues Identified
+
 1. ✅ **Duplication**: Similar concepts split across locations
    - `courses.js` in scripts/load-tests vs `course-browsing.js` in packages/api/load/scenarios
    - `auth-login.js` vs unified auth config in packages/api/load
@@ -31,6 +35,7 @@ Consolidate k6 load test scripts from multiple locations into a single, well-org
 ## Consolidation Strategy
 
 ### Phase 1: Organize Primary Location
+
 All k6 tests will use the well-structured `packages/api/load/` directory.
 
 ```
@@ -69,6 +74,7 @@ packages/api/load/
 ### Phase 2: Consolidate Scripts from scripts/load-tests/
 
 **Consolidate Into scenarios/**:
+
 - ✅ `user-journey.js` → `scenarios/user-journey.js` (already good, just organize)
 - ✅ `marketplace-purchase.js` → `scenarios/marketplace-purchase.js`
 - ✅ `high-concurrency.js` → `scenarios/high-concurrency.js`
@@ -78,14 +84,17 @@ packages/api/load/
 - ✅ `soak-test.js` → `scenarios/stress-tests/soak-test.js`
 
 **Consolidate Into config/**:
+
 - ✅ `performance-baseline.js` → utils for baseline comparison
 - ✅ `performance-regression.js` → utils/compare-baseline.js (enhanced)
 - ✅ `performance-alerts.js` → Integrate into comparison logic
 
 **Consolidate Into baselines/**:
+
 - ✅ `performance-baselines.json` → Migrate to baselines/
 
 **Deprecate (redundant or old)**:
+
 - ❌ `auth-login.js` → Covered by auth-flows.js
 - ❌ `courses.js` → Covered by course-browsing.js
 - ❌ `stellar-balance.js` → Consider as separate e2e test if needed
@@ -102,6 +111,7 @@ Update root `npm run test:load` script to point to consolidated location:
 ### Phase 4: Update npm Scripts
 
 In `package.json`:
+
 ```json
 {
   "scripts": {
@@ -116,6 +126,7 @@ In `package.json`:
 ### Phase 5: Documentation
 
 Update `packages/api/load/README.md` to include:
+
 - ✅ All consolidated scenarios
 - ✅ Running individual tests
 - ✅ Baseline comparison workflow
@@ -132,7 +143,7 @@ Update `packages/api/load/README.md` to include:
 - [ ] Update root package.json npm scripts
 - [ ] Update CI/CD workflows to use new paths
 - [ ] Add migration notes in CHANGELOG
-- [ ] Remove old scripts/load-tests/*.js (keep run-all-tests.sh as reference)
+- [ ] Remove old scripts/load-tests/\*.js (keep run-all-tests.sh as reference)
 - [ ] Verify all tests run from new locations
 - [ ] Update GitHub Actions workflows
 
@@ -169,7 +180,7 @@ Update `packages/api/load/README.md` to include:
 4. Migrate baseline data
 5. Update documentation
 6. Test all scenarios from new locations
-7. Mark old scripts/load-tests/*.js as deprecated
+7. Mark old scripts/load-tests/\*.js as deprecated
 8. Update CI/CD workflows
 
 ## Timeline

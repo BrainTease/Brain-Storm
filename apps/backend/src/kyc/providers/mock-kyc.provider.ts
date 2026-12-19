@@ -28,7 +28,11 @@ export class MockKycProvider implements KycProvider {
   async uploadDocument(input: KycDocumentUploadInput): Promise<KycDocumentUploadResult> {
     this.documents.push(input);
     this.documentCounter += 1;
-    return { ok: true, providerReference: `mock-document-${this.documentCounter}`, statusCode: 200 };
+    return {
+      ok: true,
+      providerReference: `mock-document-${this.documentCounter}`,
+      statusCode: 200,
+    };
   }
 
   reset(): void {

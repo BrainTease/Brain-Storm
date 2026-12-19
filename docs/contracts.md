@@ -207,11 +207,11 @@ On-chain proposal and voting for platform parameter changes.
 
 ### Event Schema
 
-| Topic 1                | Topic 2              | Data                                                       |
-| ---------------------- | -------------------- | ---------------------------------------------------------- |
-| `Symbol("governance")` | `Symbol("proposal")` | `(proposal_id: u32, proposer: Address, voting_end: u32)`   |
-| `Symbol("governance")` | `Symbol("vote")`     | `(proposal_id: u32, voter: Address, support: bool)`        |
-| `Symbol("governance")` | `Symbol("executed")` | `(proposal_id: u32)`                                       |
+| Topic 1                | Topic 2              | Data                                                     |
+| ---------------------- | -------------------- | -------------------------------------------------------- |
+| `Symbol("governance")` | `Symbol("proposal")` | `(proposal_id: u32, proposer: Address, voting_end: u32)` |
+| `Symbol("governance")` | `Symbol("vote")`     | `(proposal_id: u32, voter: Address, support: bool)`      |
+| `Symbol("governance")` | `Symbol("executed")` | `(proposal_id: u32)`                                     |
 
 > See [Standardized Event Schema](#standardized-event-schema) for the shared topic/payload conventions.
 
@@ -254,10 +254,10 @@ therefore decode every event with one generic parser.
 
 Every event has exactly **two topics**:
 
-| Topic | Value                                    | Purpose                                  |
-| ----- | ---------------------------------------- | ---------------------------------------- |
-| 1     | `Symbol(<contract>)`                     | Contract namespace, e.g. `"certificate"` |
-| 2     | `Symbol(<action>)`                       | Action name, e.g. `"mint"`, `"transfer"` |
+| Topic | Value                | Purpose                                  |
+| ----- | -------------------- | ---------------------------------------- |
+| 1     | `Symbol(<contract>)` | Contract namespace, e.g. `"certificate"` |
+| 2     | `Symbol(<action>)`   | Action name, e.g. `"mint"`, `"transfer"` |
 
 The payload is always a single `ScVal` tuple (a `Vec` of values) in the order documented per
 contract above. Payloads never contain nested maps, so they remain cheap to encode and stable
@@ -265,12 +265,12 @@ to decode.
 
 ### Namespaces and Actions
 
-| Contract    | Topic 1 (namespace) | Topic 2 (actions)                          |
-| ----------- | ------------------- | ------------------------------------------ |
-| Certificate | `"certificate"`     | `"mint"`                                   |
-| Token (BST) | `"token"`           | `"transfer"`, `"mint"`                     |
-| Analytics   | `"analytics"`       | `"prog_upd"`, `"completed"`                |
-| Governance  | `"governance"`      | `"proposal"`, `"vote"`, `"executed"`       |
+| Contract    | Topic 1 (namespace) | Topic 2 (actions)                    |
+| ----------- | ------------------- | ------------------------------------ |
+| Certificate | `"certificate"`     | `"mint"`                             |
+| Token (BST) | `"token"`           | `"transfer"`, `"mint"`               |
+| Analytics   | `"analytics"`       | `"prog_upd"`, `"completed"`          |
+| Governance  | `"governance"`      | `"proposal"`, `"vote"`, `"executed"` |
 
 ### Topic Changes (Migration Notes)
 
@@ -291,11 +291,11 @@ Topic 2. It now follows the shared layout: Topic 1 is `Symbol("certificate")` an
 All contracts now share the same initialization and upgrade entry points, provided by
 `contracts/shared` (`init` module):
 
-| Function             | Parameters                          | Auth        | Notes                                              |
-| -------------------- | ----------------------------------- | ----------- | -------------------------------------------------- |
-| `initialize`         | `admin: Address`                    | None (once) | Reverts with `AlreadyInitialized` on second call.  |
-| `upgrade`            | `admin: Address, new_wasm_hash: BytesN<32>` | Admin | Reverts with `NotInitialized` if not initialized. |
-| `version`            | —                                   | None        | Returns the contract's `u32` storage schema version. |
+| Function     | Parameters                                  | Auth        | Notes                                                |
+| ------------ | ------------------------------------------- | ----------- | ---------------------------------------------------- |
+| `initialize` | `admin: Address`                            | None (once) | Reverts with `AlreadyInitialized` on second call.    |
+| `upgrade`    | `admin: Address, new_wasm_hash: BytesN<32>` | Admin       | Reverts with `NotInitialized` if not initialized.    |
+| `version`    | —                                           | None        | Returns the contract's `u32` storage schema version. |
 
 Conventions:
 

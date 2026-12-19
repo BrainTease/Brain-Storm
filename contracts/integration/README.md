@@ -42,5 +42,5 @@ The `.github/workflows/contract-integration.yml` workflow:
 2. Builds all WASM contracts.
 3. Deploys analytics + token + shared contracts.
 4. Runs the scripted end-to-end scenario defined in `tests/integration.rs` and the
-	focused escrow/token/market flow.
+   focused escrow/token/market flow.
 5. Asserts emitted events and final contract state.

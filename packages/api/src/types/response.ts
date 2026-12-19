@@ -1,8 +1,8 @@
 /**
  * Standard API Response Envelope
- * 
+ *
  * All API endpoints must use this envelope shape for consistency.
- * 
+ *
  * @template T - The type of the data payload
  */
 export interface ApiResponse<T = any> {
@@ -63,7 +63,7 @@ export function createSuccessResponse<T>(
   data: T,
   options?: Partial<Omit<ApiMeta, 'timestamp' | 'requestId'>> & {
     pagination?: PaginationMeta;
-  },
+  }
 ): ApiResponse<T> {
   return {
     success: true,
@@ -85,7 +85,7 @@ export function createErrorResponse(
   code: string,
   message: string,
   details?: Record<string, any>,
-  options?: Partial<Omit<ApiMeta, 'timestamp' | 'requestId'>>,
+  options?: Partial<Omit<ApiMeta, 'timestamp' | 'requestId'>>
 ): ApiResponse<null> {
   return {
     success: false,

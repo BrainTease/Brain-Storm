@@ -16,12 +16,7 @@ const preview: Preview = {
     },
   },
   decorators: [
-    (Story) =>
-      React.createElement(
-        GlobalStoreProvider,
-        null,
-        React.createElement(Story)
-      ),
+    (Story) => React.createElement(GlobalStoreProvider, null, React.createElement(Story)),
   ],
 };
 

@@ -97,7 +97,7 @@ export class SearchQueryBuilder {
   /** Build the personalisation `should` clauses (soft boost, never a hard filter). */
   static buildPersonalizationClauses(
     indices: IndexName[],
-    personalization?: BuildSearchQueryOptions['personalization'],
+    personalization?: BuildSearchQueryOptions['personalization']
   ): Record<string, any>[] {
     const clauses: Record<string, any>[] = [];
     const enrolledCourseIds = personalization?.enrolledCourseIds ?? [];
@@ -131,7 +131,7 @@ export class SearchQueryBuilder {
     const filterClauses = this.buildFilterClauses(options.filters);
     const shouldClauses = this.buildPersonalizationClauses(
       options.indices,
-      options.personalization,
+      options.personalization
     );
 
     if (filterClauses.length === 0 && shouldClauses.length === 0) {

@@ -40,9 +40,7 @@ const sdk = new NodeSDK({
       '@opentelemetry/instrumentation-dns': { enabled: false },
     }),
   ],
-  sampler: new TraceIdRatioBasedSampler(
-    isProd ? env.otelTracesSampler : 1.0
-  ),
+  sampler: new TraceIdRatioBasedSampler(isProd ? env.otelTracesSampler : 1.0),
   textMapPropagator: new W3CTraceContextPropagator(),
 });
 

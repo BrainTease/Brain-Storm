@@ -31,6 +31,7 @@ npm run test:grants-and-certificates
 ## Test Coverage
 
 ### Grants Tests
+
 - **Service tests**: `src/grants/__tests__/grants.service.spec.ts`
 - **Integration tests**: `src/grants/__tests__/grants.integration.test.ts`
 - **Business logic tests**: `src/grants/__tests__/grants-business.spec.ts`
@@ -40,6 +41,7 @@ npm run test:grants-and-certificates
 **Coverage target**: 85% lines/functions/statements, 80% branches
 
 ### Certificates Tests
+
 - **Service tests**: `src/certificates/__tests__/certificate.service.test.ts`
 - **Integration tests**: `src/certificates/__tests__/certificate.integration-spec.ts`
 - **PDF service tests**: `src/certificates/__tests__/certificate-pdf.service.spec.ts` (if exists)
@@ -65,6 +67,7 @@ npm test
 ## Test Configuration
 
 All consolidated tests use:
+
 - **Config file**: `jest-test.config.js`
 - **Environment**: `node`
 - **Timeout**: Default 5000ms (or specified in individual tests)
@@ -110,16 +113,19 @@ npm run test:e2e
 ## Troubleshooting
 
 **Grants tests failing with "grants module not found"**
+
 - Verify `src/grants/` directory exists
 - Check `src/grants/grants.module.ts` exists
 - Run `npm install` to ensure dependencies are resolved
 
 **Certificates tests failing with "certificates module not found"**
+
 - Verify `src/certificates/` directory exists
 - Check `src/certificates/certificates.module.ts` exists
 - Review certificate service imports
 
 **Coverage not meeting thresholds**
+
 - Review coverage report: `coverage/lcov-report/index.html`
 - Add tests for uncovered branches and lines
 - Follow existing test patterns in each module
