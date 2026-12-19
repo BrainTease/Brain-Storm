@@ -120,6 +120,18 @@ module.exports = {
       rules: { 'no-restricted-syntax': 'off' },
     },
     {
+      // The config files themselves are named by tooling convention (dot-prefixed).
+      files: ['.eslintrc.js'],
+      rules: { 'filenames/match-regex': 'off' },
+    },
+    {
+      // k6 scripts run in the k6 runtime: `k6/*` modules and `__ENV` are provided by k6,
+      // not by node_modules or the browser/node globals.
+      files: ['scripts/load-tests/**/*.js'],
+      globals: { __ENV: 'readonly', __VU: 'readonly', __ITER: 'readonly' },
+      rules: { 'import/no-unresolved': 'off' },
+    },
+    {
       // Test fixtures, build tooling and CLI scripts read their own variables
       // (CI, PORT overrides, artifact paths). Documented exceptions for #1551.
       files: [
