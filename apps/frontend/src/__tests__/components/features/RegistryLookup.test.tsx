@@ -157,6 +157,36 @@ describe('RegistryLookup — cancel in-flight requests', () => {
     expect(signals[1].aborted).toBe(false);
   });
 
+  it('keeps the newest result when an aborted request resolves after the newer request', async () => {
+    let resolveStale!: (value: typeof MOCK_RESULTS) => void;
+    const staleResponse = new Promise<typeof MOCK_RESULTS>((resolve) => {
+      resolveStale = resolve;
+    });
+    const freshResult = [{ id: 'fresh', name: 'Fresh Result', address: 'GFRESH' }];
+    const search = vi
+      .fn()
+      .mockImplementationOnce(() => staleResponse)
+      .mockResolvedValueOnce(freshResult);
+
+    render(<RegistryLookup search={search} debounceMs={300} />);
+    const input = screen.getByTestId('registry-search-input');
+
+    fireEvent.change(input, { target: { value: 'older query' } });
+    await act(async () => vi.advanceTimersByTime(300));
+    await waitFor(() => expect(search).toHaveBeenCalledTimes(1));
+
+    fireEvent.change(input, { target: { value: 'newer query' } });
+    await act(async () => vi.advanceTimersByTime(300));
+    await waitFor(() => expect(screen.getByTestId('registry-entry-fresh')).toBeInTheDocument());
+
+    resolveStale(MOCK_RESULTS);
+    await act(async () => Promise.resolve());
+
+    expect(screen.getByTestId('registry-entry-fresh')).toBeInTheDocument();
+    expect(screen.queryByTestId('registry-entry-r1')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('registry-entry-r2')).not.toBeInTheDocument();
+  });
+
   it('does NOT update results with a stale response after abort', async () => {
     // Simulate: first search is slow (600ms), second is fast (50ms)
     // If abort is not handled, the first response could overwrite the second.

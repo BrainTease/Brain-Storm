@@ -1,5 +1,7 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
+import { THROTTLER_LIMIT, THROTTLER_TTL } from '@nestjs/throttler';
 /**
  * HTTP Integration Tests for Auth Controller
  * 
@@ -29,6 +31,7 @@ import {
 } from '../test/http-test-helpers';
 import { User } from '../users/user.entity';
 import { UsersService } from '../users/users.service';
+import { THROTTLE } from '../rate-limit/rate-limit.config';
 
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
@@ -471,22 +474,19 @@ describe('AuthController (HTTP Integration)', () => {
   });
 
   describe('Rate Limiting', () => {
-    it('should enforce rate limits on login endpoint', async () => {
-      // Make multiple rapid requests
-      const requests = Array.from({ length: 10 }, () =>
-        request(app.getHttpServer())
-          .post('/auth/login')
-          .send({
-            email: 'test@test.com',
-            password: 'Password123!',
-          })
-      );
+    it('configures login for five requests per minute', () => {
+      const reflector = new Reflector();
+      const login = AuthController.prototype.login;
 
-      const responses = await Promise.all(requests);
+      expect(reflector.get(THROTTLER_LIMIT, login)).toBe(THROTTLE.perMinute5.default.limit);
+      expect(reflector.get(THROTTLER_TTL, login)).toBe(THROTTLE.perMinute5.default.ttl);
+    });
 
-      // Some requests should be rate limited (429)
-      const rateLimitedCount = responses.filter((r) => r.status === 429).length;
-      // Note: Actual rate limiting depends on configuration
+    it('returns 429 with the standard throttler exception status', () => {
+      const { ThrottlerException } = require('@nestjs/throttler');
+      const error = new ThrottlerException();
+
+      expect(error.getStatus()).toBe(429);
     });
   });
 

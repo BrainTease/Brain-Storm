@@ -63,3 +63,30 @@ describe('TypeOrmCoursesRepository.findAll – query count', () => {
     expect(qb.getMany).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('TypeOrmCoursesRepository repository boundary', () => {
+  it('excludes deleted courses in single and batch lookups', async () => {
+    const course = { id: 'course-1' } as Course;
+    const orm = {
+      findOne: jest.fn().mockResolvedValue(course),
+      find: jest.fn().mockResolvedValue([course]),
+    };
+    const repo = new TypeOrmCoursesRepository(orm as unknown as Repository<Course>);
+
+    await expect(repo.findById('course-1')).resolves.toBe(course);
+    await expect(repo.findManyByIds(['course-1'])).resolves.toEqual([course]);
+
+    expect(orm.findOne).toHaveBeenCalledWith({ where: { id: 'course-1', isDeleted: false } });
+    expect(orm.find).toHaveBeenCalledWith({
+      where: { id: expect.anything(), isDeleted: false },
+    });
+  });
+
+  it('returns an empty batch result without querying TypeORM for no IDs', async () => {
+    const orm = { find: jest.fn() };
+    const repo = new TypeOrmCoursesRepository(orm as unknown as Repository<Course>);
+
+    await expect(repo.findManyByIds([])).resolves.toEqual([]);
+    expect(orm.find).not.toHaveBeenCalled();
+  });
+});

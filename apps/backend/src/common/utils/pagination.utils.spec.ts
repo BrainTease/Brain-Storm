@@ -22,4 +22,12 @@ describe('toSkipTake (#1476)', () => {
   it('keeps at least one row per page', () => {
     expect(toSkipTake({ limit: 0 }).take).toBe(1);
   });
+
+  it('uses the caller-provided default when the limit is omitted', () => {
+    expect(toSkipTake({ page: 4 }, 15)).toEqual({ skip: 45, take: 15 });
+  });
+
+  it('floors fractional page and limit values before calculating the offset', () => {
+    expect(toSkipTake({ page: 2.9, limit: 3.8 })).toEqual({ skip: 3, take: 3 });
+  });
 });

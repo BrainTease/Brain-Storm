@@ -140,6 +140,37 @@ describe('StellarClientFactory', () => {
     });
   });
 
+  describe('SDK client construction', () => {
+    it('uses the configured network endpoints and reuses SDK-created clients', () => {
+      const horizonClient = {} as Horizon.Server;
+      const sorobanClient = {} as SorobanRpc.Server;
+      const sdk = {
+        networks: { TESTNET: 'test-passphrase', PUBLIC: 'public-passphrase' },
+        createHorizonServer: jest.fn().mockReturnValue(horizonClient),
+        createSorobanServer: jest.fn().mockReturnValue(sorobanClient),
+      };
+      const config = {
+        get: jest.fn((key: string) =>
+          key === 'stellar.network'
+            ? 'testnet'
+            : key === 'stellar.sorobanRpcUrl'
+              ? 'https://rpc.example.test'
+              : undefined
+        ),
+      };
+      const configuredFactory = new StellarClientFactory(config as any, sdk as any);
+
+      expect(configuredFactory.getHorizonClient()).toBe(horizonClient);
+      expect(configuredFactory.getHorizonClient()).toBe(horizonClient);
+      expect(configuredFactory.getSorobanClient()).toBe(sorobanClient);
+      expect(configuredFactory.getSorobanClient()).toBe(sorobanClient);
+      expect(sdk.createHorizonServer).toHaveBeenCalledTimes(1);
+      expect(sdk.createHorizonServer).toHaveBeenCalledWith('https://horizon-testnet.stellar.org');
+      expect(sdk.createSorobanServer).toHaveBeenCalledTimes(1);
+      expect(sdk.createSorobanServer).toHaveBeenCalledWith('https://rpc.example.test');
+    });
+  });
+
   describe('Client Reset', () => {
     it('should reset clients and create new instances', () => {
       const client1 = factory.getHorizonClient();
