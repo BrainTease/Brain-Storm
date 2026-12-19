@@ -74,6 +74,25 @@ describe('Modal rendering', () => {
 });
 
 describe('Modal keyboard handling', () => {
+  it('moves focus into the dialog when opened and restores the trigger when closed', async () => {
+    const trigger = document.createElement('button');
+    trigger.textContent = 'Open dialog';
+    document.body.appendChild(trigger);
+    trigger.focus();
+
+    const { onClose } = renderModal();
+    await act(async () => {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
+    expect(container.querySelector('[aria-label="Close modal"]')).toHaveFocus();
+
+    act(() => {
+      root.render(createElement(Modal, { isOpen: false, onClose, title: 'Confirm' }, null));
+    });
+    expect(trigger).toHaveFocus();
+    trigger.remove();
+  });
+
   it('closes on Escape by default', () => {
     const { onClose } = renderModal();
     pressKey('Escape');
