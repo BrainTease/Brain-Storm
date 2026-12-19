@@ -4,7 +4,7 @@ import { useCallback, useMemo } from 'react';
 import { BrainStormClient } from '@brain-storm/sdk';
 
 import { useWallet as useCoreWallet, type WalletContextValue } from '@/lib/wallet';
-import { config } from '@/lib/config';
+import { config } from '@/config';
 
 /**
  * Minimal typed surface for Stellar wallet operations.
