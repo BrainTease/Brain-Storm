@@ -102,6 +102,80 @@ Playwright uses `apps/frontend/e2e/fixtures/determinism.ts`; Soroban contract
 tests use `contracts/integration/tests/determinism.rs`. See the "Deterministic
 tests" section of `CONTRIBUTING.md` for examples and commands.
 
+## Auth, API-call and custom-matcher helpers (#1695)
+
+These helpers replace hand-rolled token strings, `fetch` mocks and ad-hoc `expect`
+checks that were repeated across suites.
+
+### Auth helpers (`auth.ts`)
+
+```typescript
+import { createTestAuthSession, createTestJwt, decodeTestJwt, bearerHeaders } from '@brain-storm/types/test-utils';
+
+const session = createTestAuthSession({ role: 'instructor' });
+// session.user, session.accessToken, session.refreshToken, session.headers
+
+const token = createTestJwt({ sub: 'user-1', role: 'admin' });
+decodeTestJwt(token).role; // 'admin'
+bearerHeaders(token); // { Authorization: 'Bearer ...' }
+```
+
+Tokens are JWT-shaped but **unsigned** (`alg: none`, signature `test-unsigned`). Never
+pass them to a real verifier and never use them outside tests.
+
+| Helper | Purpose |
+|--------|---------|
+| `createTestJwt(claims)` | Unsigned token. `iat` defaults to now and `exp` to one hour later. |
+| `decodeTestJwt(token)` | Reads the payload of a token built by `createTestJwt`. |
+| `bearerHeaders(token)` | `{ Authorization: 'Bearer <token>' }` |
+| `createTestAuthSession({ role? })` | A `TestUser` plus access (1 h) and refresh (30 d) tokens. |
+
+### API-call helpers (`api.ts`)
+
+```typescript
+import { createTestFetch, createTestApiClient, jsonResponse, errorResponse } from '@brain-storm/types/test-utils';
+
+const fake = createTestFetch([jsonResponse({ id: 'c1' }), errorResponse(404, 'Course not found')]);
+const client = createTestApiClient({ baseURL: 'https://api.test', token: 'tok', fetch: fake.fetch });
+
+await client.get('/v1/courses/c1');                  // resolves with { id: 'c1' }
+await client.get('/v1/courses/missing').catch(() => {}); // throws, error.statusCode === 404
+
+fake.requests[0]; // { url, method, headers, body } for every call
+```
+
+| Helper | Purpose |
+|--------|---------|
+| `jsonResponse(body, status?, statusText?)` | Successful response double. |
+| `errorResponse(status, message, statusText?)` | Error response double with a standard `{ statusCode, message }` body. |
+| `createTestFetch(responses)` | `fetch` double that answers in order and records every request. It rejects when the queue is empty. |
+| `createTestApiClient({ baseURL, token?, fetch })` | JSON client that adds the bearer token and throws errors carrying `statusCode`. |
+
+### Custom matchers (`matchers.ts`)
+
+| Matcher | Passes when |
+|---------|-------------|
+| `toBeValidUuid` | the value is a canonical 8-4-4-4-12 UUID |
+| `toBeStellarPublicKey` | the value is a `G…` account address (56 characters) |
+| `toBeIsoDateTime` | the value is an ISO-8601 date-time with an offset |
+| `toBeBearerAuthorization` | the value is `Bearer <token>` |
+
+Each matcher is a pure function returning `{ pass, message }`. Register them with
+`registerMatchers(expect)` in Jest or Vitest:
+
+```typescript
+import { registerMatchers } from '@brain-storm/types/test-utils';
+
+beforeAll(() => registerMatchers(expect));
+
+expect(user.id).toBeValidUuid();
+expect(wallet.publicKey).toBeStellarPublicKey();
+```
+
+Add the matcher's TypeScript signature to your test setup file if your editor does not
+pick it up. The matchers are not declared globally, so the package does not force a runner
+type onto consumers.
+
 ## Adding New Factories
 
 To add a new factory:
