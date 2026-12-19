@@ -6,15 +6,9 @@ import { DiscoveryScreen } from '../screens/DiscoveryScreen';
 import { CourseDetailScreen } from '../screens/CourseDetailScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 
-export type RootStackParamList = {
-  Main: undefined;
-  CourseDetail: { courseId: string };
-};
+import type { MainTabParamList, RootStackParamList } from './types';
 
-export type MainTabParamList = {
-  Discovery: undefined;
-  Profile: undefined;
-};
+export type { MainTabParamList, RootStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();

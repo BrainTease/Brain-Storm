@@ -3,7 +3,7 @@ import { View, Text, ScrollView, StyleSheet, ActivityIndicator } from 'react-nat
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { apiClient } from '../api/client';
 import { colors, spacing, typography } from '../theme/tokens';
-import { RootStackParamList } from '../navigation';
+import { RootStackParamList } from '../navigation/types';
 
 type CourseDetailRouteProp = RouteProp<RootStackParamList, 'CourseDetail'>;
 
