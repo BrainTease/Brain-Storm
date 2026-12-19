@@ -17,12 +17,12 @@
  *   npx jest --config jest-integration.config.js contract-flow
  */
 
+import { randomBytes } from 'crypto';
 import { Test, TestingModule } from '@nestjs/testing';
+import { Keypair } from '@stellar/stellar-sdk';
 import { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as request from 'supertest';
-import { Keypair } from '@stellar/stellar-sdk';
-import { randomBytes } from 'crypto';
 
 // Generated per run so no secret literal is committed (#1705).
 const TEST_STELLAR_SECRET = Keypair.random().secret();
