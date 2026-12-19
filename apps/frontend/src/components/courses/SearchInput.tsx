@@ -1,18 +1,18 @@
 import { controlClass } from '@/components/ui/form/fieldStyles';
 
-interface SearchInputProps {
+interface CourseSearchInputProps {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
   id?: string;
 }
 
-export function SearchInput({
+export function CourseSearchInput({
   value,
   onChange,
   placeholder = 'Search courses…',
   id = 'course-search',
-}: SearchInputProps) {
+}: CourseSearchInputProps) {
   return (
     <div className="relative">
       <label htmlFor={id} className="sr-only">
