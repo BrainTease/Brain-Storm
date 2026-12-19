@@ -6,10 +6,33 @@
  *   - Stale-response race condition eliminated and tested
  */
 
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+
 import { RegistryLookup } from '@/components/features/registry/RegistryLookup';
+
+/**
+ * Fake-timer-safe replacement for RTL's `waitFor`.
+ *
+ * RTL's `waitFor` polls with setTimeout/setInterval. This file runs under fake
+ * timers, so those polls never fire and every `waitFor` ran until the 5s test
+ * timeout (the deterministic failure behind the RegistryLookup flake, #1685).
+ * This helper retries the assertion and advances the fake clock between tries.
+ */
+async function waitFor(assertion: () => void, { timeout = 2000, step = 50 } = {}) {
+  for (let elapsed = 0; elapsed < timeout; elapsed += step) {
+    try {
+      assertion();
+      return;
+    } catch {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(step);
+      });
+    }
+  }
+  assertion();
+}
 
 const MOCK_RESULTS = [
   { id: 'r1', name: 'Alpha Contract', address: 'GABC1234567890ALPHAXYZ' },
