@@ -11,6 +11,7 @@ import type { KycService } from '../../src/kyc/kyc.service';
 import type { CredentialsRepository } from '../../src/repositories/credentials-repository.interface';
 import type { StellarService } from '../../src/stellar/stellar.service';
 import { createMockStellarService } from '../../src/test/fixtures/mock-stellar-service';
+import { CourseFactory, CredentialFactory } from '../factories';
 
 export const TEST_CREDENTIAL_IDS = {
   user: 'user-1522-test',
@@ -20,12 +21,45 @@ export const TEST_CREDENTIAL_IDS = {
   txHash: 'stellar-credential-tx-1522',
 } as const;
 
-export function createCredentialIssuanceFixture() {
-  const course = {
+/**
+ * Build the fixture course through the shared CourseFactory (#1684) instead
+ * of an inline literal, pinning only the fields the issuance flow reads.
+ */
+function makeFixtureCourse(): Course {
+  return CourseFactory.create({
     id: TEST_CREDENTIAL_IDS.course,
     title: 'Stellar Basics',
-    requiresKyc: false,
-  } as Course;
+  }) as unknown as Course;
+}
+
+/**
+ * Build a persisted credential record through the shared CredentialFactory
+ * (#1684), pinning the identifiers the suite asserts on and defaulting the
+ * remaining fields (courseName, txHash fallback, timestamps) from the factory.
+ */
+function makeFixtureCredential(
+  value: Credential,
+  course: Course
+): Credential {
+  const defaults = CredentialFactory.create({
+    userId: value.userId,
+    courseId: value.courseId,
+    courseName: course.title,
+    txHash: value.txHash ?? undefined,
+    status: 'issued',
+  });
+
+  return {
+    ...defaults,
+    ...value,
+    id: value.id ?? TEST_CREDENTIAL_IDS.credential,
+    issuedAt: value.issuedAt ?? new Date('2026-01-01T00:00:00.000Z'),
+    course,
+  } as Credential;
+}
+
+export function createCredentialIssuanceFixture() {
+  const course = makeFixtureCourse();
   const records = new Map<string, Credential>();
   const stellarService = createMockStellarService({
     txHash: TEST_CREDENTIAL_IDS.txHash,
@@ -41,12 +75,7 @@ export function createCredentialIssuanceFixture() {
     ),
     create: jest.fn((value: Partial<Credential>) => value as Credential),
     save: jest.fn(async (value: Credential) => {
-      const credential = {
-        ...value,
-        id: value.id ?? TEST_CREDENTIAL_IDS.credential,
-        issuedAt: value.issuedAt ?? new Date('2026-01-01T00:00:00.000Z'),
-        course,
-      } as Credential;
+      const credential = makeFixtureCredential(value, course);
       records.set(credential.id, credential);
       return credential;
     }),

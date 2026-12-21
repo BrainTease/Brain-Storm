@@ -2,7 +2,11 @@
  * Shared fixtures for HTTP integration tests
  *
  * Provides consistent test data for auth and users endpoint testing.
+ * Unique/randomised user data is produced by the shared test factories
+ * (`@brain-storm/types/test-utils`) instead of hand-rolled literals —
+ * see tests/README.md (issue #1684).
  */
+import { UserFactory } from '@brain-storm/types/test-utils';
 
 export interface TestUserData {
   email: string;
@@ -98,15 +102,25 @@ export function generateTestEmail(prefix = 'test'): string {
 }
 
 /**
- * Generate unique test user data
+ * Generate unique test user data via the shared UserFactory (#1684).
+ *
+ * The factory supplies self-consistent name/email/password/role defaults;
+ * only the HTTP-suite-specific password policy and role default are pinned
+ * here so existing specs keep their credentials contract unchanged.
  */
 export function generateTestUser(overrides: Partial<TestUserData> = {}): TestUserData {
+  const user = UserFactory.create({
+    firstName: overrides.firstName,
+    lastName: overrides.lastName,
+    role: overrides.role ?? 'student',
+  });
+
   return {
-    email: generateTestEmail(),
+    email: user.email,
     password: 'TestPassword123!',
-    firstName: 'Test',
-    lastName: 'User',
-    role: 'student',
+    firstName: user.firstName,
+    lastName: user.lastName,
+    role: user.role as TestUserData['role'],
     ...overrides,
   };
 }
