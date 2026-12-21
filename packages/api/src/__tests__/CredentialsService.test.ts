@@ -1224,6 +1224,365 @@ describe('CredentialsService', () => {
     });
   });
 
+  describe('deactivateCredential', () => {
+    beforeEach(() => {
+      credentialsService.createCredential(
+        'user-1',
+        'Test API Key',
+        'api_key',
+        'secret123456'
+      );
+    });
+
+    it('should deactivate credential successfully', () => {
+      const result = credentialsService.deactivateCredential(
+        'user-1',
+        'Test API Key'
+      );
+
+      expect(result.success).toBe(true);
+      expect(result.credential?.isActive).toBe(false);
+    });
+
+    it('should fail if user ID is missing', () => {
+      const result = credentialsService.deactivateCredential(
+        '',
+        'Test API Key'
+      );
+
+      expect(result.success).toBe(false);
+      expect(result.error).toContain('User ID');
+    });
+
+    it('should fail if name is missing', () => {
+      const result = credentialsService.deactivateCredential('user-1', '');
+
+      expect(result.success).toBe(false);
+      expect(result.error).toContain('User ID');
+    });
+
+    it('should fail if credential not found', () => {
+      const result = credentialsService.deactivateCredential(
+        'user-1',
+        'Non Existent'
+      );
+
+      expect(result.success).toBe(false);
+      expect(result.error).toContain('not found');
+    });
+
+    it('should mark credential as inactive after deactivation', () => {
+      credentialsService.deactivateCredential('user-1', 'Test API Key');
+
+      const result = credentialsService.getCredential(
+        (credentialsService.getUserCredentials('user-1', true) as any)
+          .credentials[0]?.id,
+        false
+      );
+
+      expect(result.credential?.isActive).toBe(false);
+    });
+  });
+
+  describe('updateCredentialMetadata', () => {
+    beforeEach(() => {
+      credentialsService.createCredential(
+        'user-1',
+        'Test API Key',
+        'api_key',
+        'secret123456',
+        undefined,
+        { environment: 'staging' }
+      );
+    });
+
+    it('should update credential metadata', () => {
+      const result = credentialsService.updateCredentialMetadata(
+        'user-1',
+        'Test API Key',
+        { environment: 'production', provider: 'stripe' }
+      );
+
+      expect(result.success).toBe(true);
+      expect(result.credential?.metadata?.environment).toBe('production');
+      expect(result.credential?.metadata?.provider).toBe('stripe');
+    });
+
+    it('should merge metadata with existing values', () => {
+      credentialsService.updateCredentialMetadata('user-1', 'Test API Key', {
+        provider: 'stripe',
+      });
+
+      const result = credentialsService.updateCredentialMetadata(
+        'user-1',
+        'Test API Key',
+        { version: '2' }
+      );
+
+      expect(result.credential?.metadata?.environment).toBe('staging');
+      expect(result.credential?.metadata?.provider).toBe('stripe');
+      expect(result.credential?.metadata?.version).toBe('2');
+    });
+
+    it('should fail if credential not found', () => {
+      const result = credentialsService.updateCredentialMetadata(
+        'user-1',
+        'Non Existent',
+        { key: 'value' }
+      );
+
+      expect(result.success).toBe(false);
+      expect(result.error).toContain('not found');
+    });
+
+    it('should handle empty metadata object', () => {
+      const result = credentialsService.updateCredentialMetadata(
+        'user-1',
+        'Test API Key',
+        {}
+      );
+
+      expect(result.success).toBe(true);
+    });
+
+    it('should handle null and undefined values in metadata', () => {
+      const result = credentialsService.updateCredentialMetadata(
+        'user-1',
+        'Test API Key',
+        { nullValue: null, undefinedValue: undefined }
+      );
+
+      expect(result.success).toBe(true);
+      expect(result.credential?.metadata?.nullValue).toBeNull();
+      expect(result.credential?.metadata?.undefinedValue).toBeUndefined();
+    });
+  });
+
+  describe('encryption service integration', () => {
+    it('should call encrypt when creating credentials', () => {
+      credentialsService.createCredential(
+        'user-1',
+        'Test API Key',
+        'api_key',
+        'secret123456'
+      );
+
+      expect(mockEncryptionService.encrypt).toHaveBeenCalledWith('secret123456');
+    });
+
+    it('should call decrypt when retrieving with decryption flag', () => {
+      credentialsService.createCredential(
+        'user-1',
+        'Test API Key',
+        'api_key',
+        'secret123456'
+      );
+
+      const credentials = (
+        credentialsService.getUserCredentials('user-1') as any
+      ).credentials;
+      const credentialId = credentials[0].id;
+
+      credentialsService.getCredential(credentialId, true);
+
+      expect(mockEncryptionService.decrypt).toHaveBeenCalled();
+    });
+
+    it('should not call decrypt when decryptSecret is false', () => {
+      credentialsService.createCredential(
+        'user-1',
+        'Test API Key',
+        'api_key',
+        'secret123456'
+      );
+
+      const credentials = (
+        credentialsService.getUserCredentials('user-1') as any
+      ).credentials;
+      const credentialId = credentials[0].id;
+
+      (mockEncryptionService.decrypt as any).mockClear();
+
+      credentialsService.getCredential(credentialId, false);
+
+      expect(mockEncryptionService.decrypt).not.toHaveBeenCalled();
+    });
+
+    it('should handle encryption service errors gracefully', () => {
+      (mockEncryptionService.encrypt as any).mockImplementationOnce(() => {
+        throw new Error('Encryption failed');
+      });
+
+      await expect(async () => {
+        credentialsService.createCredential(
+          'user-1',
+          'Test API Key',
+          'api_key',
+          'secret123456'
+        );
+      }).rejects.toThrow();
+    });
+  });
+
+  describe('boundary conditions', () => {
+    it('should handle credential name with exactly 1 character', () => {
+      const result = credentialsService.createCredential(
+        'user-1',
+        'A',
+        'api_key',
+        'secret123456'
+      );
+
+      expect(result.success).toBe(true);
+    });
+
+    it('should handle credential name with exactly 100 characters', () => {
+      const name = 'a'.repeat(100);
+      const result = credentialsService.createCredential(
+        'user-1',
+        name,
+        'api_key',
+        'secret123456'
+      );
+
+      expect(result.success).toBe(true);
+    });
+
+    it('should handle secret with exactly 8 characters', () => {
+      const result = credentialsService.createCredential(
+        'user-1',
+        'Test Key',
+        'api_key',
+        'ab123456'
+      );
+
+      expect(result.success).toBe(true);
+    });
+
+    it('should reject secret with 7 characters', () => {
+      const result = credentialsService.createCredential(
+        'user-1',
+        'Test Key',
+        'api_key',
+        'ab12345'
+      );
+
+      expect(result.success).toBe(false);
+      expect(result.error).toContain('at least 8 characters');
+    });
+
+    it('should handle very long secret', () => {
+      const longSecret = 'a'.repeat(10000);
+      const result = credentialsService.createCredential(
+        'user-1',
+        'Long Secret',
+        'api_key',
+        longSecret
+      );
+
+      expect(result.success).toBe(true);
+    });
+
+    it('should handle expiration date at current time', () => {
+      const now = new Date();
+      const result = credentialsService.createCredential(
+        'user-1',
+        'Now Expiry',
+        'api_key',
+        'secret123456',
+        now
+      );
+
+      expect(result.success).toBe(true);
+      expect(result.credential?.expiresAt).toEqual(now);
+    });
+
+    it('should handle expiration date far in future', () => {
+      const farFuture = new Date('2100-12-31');
+      const result = credentialsService.createCredential(
+        'user-1',
+        'Far Future',
+        'api_key',
+        'secret123456',
+        farFuture
+      );
+
+      expect(result.success).toBe(true);
+    });
+  });
+
+  describe('security considerations', () => {
+    it('should not return decrypted secrets in list responses', () => {
+      credentialsService.createCredential(
+        'user-1',
+        'Test API Key',
+        'api_key',
+        'secret123456'
+      );
+
+      const result = credentialsService.getUserCredentials('user-1');
+
+      result.credentials?.forEach((cred) => {
+        expect(cred.secret).toBe('***');
+        expect(cred.secret).not.toContain('secret');
+      });
+    });
+
+    it('should not return decrypted secrets in update response', () => {
+      credentialsService.createCredential(
+        'user-1',
+        'Test API Key',
+        'api_key',
+        'secret123456'
+      );
+
+      const credentials = (
+        credentialsService.getUserCredentials('user-1') as any
+      ).credentials;
+      const credentialId = credentials[0].id;
+
+      const result = credentialsService.updateCredential(
+        credentialId,
+        'Updated'
+      );
+
+      expect(result.credential?.secret).toBe('***');
+    });
+
+    it('should not return decrypted secrets in creation response', () => {
+      const result = credentialsService.createCredential(
+        'user-1',
+        'Test API Key',
+        'api_key',
+        'secret123456'
+      );
+
+      expect(result.credential?.secret).toBe('***');
+      expect(result.credential?.secret).not.toContain('secret');
+    });
+
+    it('should verify credential even when encrypted differently', () => {
+      credentialsService.createCredential(
+        'user-1',
+        'Test API Key',
+        'api_key',
+        'mysecret123'
+      );
+
+      const credentials = (
+        credentialsService.getUserCredentials('user-1') as any
+      ).credentials;
+      const credentialId = credentials[0].id;
+
+      const isValid = credentialsService.verifyCredential(
+        credentialId,
+        'mysecret123'
+      );
+
+      expect(isValid).toBe(true);
+    });
+  });
+
   describe('Integration Tests', () => {
     it('should handle complete credential lifecycle', () => {
       // Create
@@ -1307,6 +1666,71 @@ describe('CredentialsService', () => {
       expect(expiringCredentials.some((c) => c.name === 'Track Expiry')).toBe(
         false
       );
+    });
+
+    it('should handle multiple users with independent credentials', () => {
+      // Create credentials for user-1
+      credentialsService.createCredential(
+        'user-1',
+        'User1 Key',
+        'api_key',
+        'secret123456'
+      );
+
+      // Create credentials for user-2
+      credentialsService.createCredential(
+        'user-2',
+        'User2 Key',
+        'api_key',
+        'different123'
+      );
+
+      // Verify isolation
+      const user1Creds = credentialsService.getUserCredentials('user-1');
+      const user2Creds = credentialsService.getUserCredentials('user-2');
+
+      expect(user1Creds.credentials?.some((c) => c.name === 'User1 Key')).toBe(
+        true
+      );
+      expect(user1Creds.credentials?.some((c) => c.name === 'User2 Key')).toBe(
+        false
+      );
+
+      expect(user2Creds.credentials?.some((c) => c.name === 'User2 Key')).toBe(
+        true
+      );
+      expect(user2Creds.credentials?.some((c) => c.name === 'User1 Key')).toBe(
+        false
+      );
+    });
+
+    it('should maintain credential state across operations', () => {
+      const createResult = credentialsService.createCredential(
+        'user-1',
+        'State Test',
+        'api_key',
+        'secret123456',
+        new Date('2025-12-31'),
+        { key: 'value' }
+      );
+
+      const credentials = (
+        credentialsService.getUserCredentials('user-1') as any
+      ).credentials;
+      const credentialId = credentials.find((c: any) => c.name === 'State Test')
+        ?.id;
+
+      // Update metadata
+      credentialsService.updateCredentialMetadata('user-1', 'State Test', {
+        newKey: 'newValue',
+      });
+
+      // Verify both old and new metadata exists
+      const result = credentialsService.getUserCredentials('user-1');
+      const updatedCred = result.credentials?.find((c) => c.name === 'State Test');
+
+      expect(updatedCred?.metadata?.key).toBe('value');
+      expect(updatedCred?.metadata?.newKey).toBe('newValue');
     });
   });
 });
