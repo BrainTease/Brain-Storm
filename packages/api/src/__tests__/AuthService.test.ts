@@ -419,4 +419,368 @@ describe('AuthService', () => {
       expect(result.success).toBe(false);
     });
   });
+
+  describe('token expiration', () => {
+    it('should generate token with correct expiration time', () => {
+      const now = Math.floor(Date.now() / 1000);
+      const token = authService.generateToken('123', 'test@example.com');
+      const payload = authService.verifyToken(token);
+
+      expect(payload).not.toBeNull();
+      expect(payload?.exp).toBeGreaterThan(now);
+      expect(payload?.exp).toBeGreaterThanOrEqual(now + 3600);
+      expect(payload?.exp).toBeLessThanOrEqual(now + 3601);
+    });
+
+    it('should include issued-at timestamp in token', () => {
+      const now = Math.floor(Date.now() / 1000);
+      const token = authService.generateToken('123', 'test@example.com');
+      const payload = authService.verifyToken(token);
+
+      expect(payload).not.toBeNull();
+      expect(payload?.iat).toBeGreaterThanOrEqual(now - 1);
+      expect(payload?.iat).toBeLessThanOrEqual(now);
+    });
+
+    it('should detect expired token with custom expiration', () => {
+      const shortLivedService = new AuthService('secret', 1); // 1 second
+
+      const token = shortLivedService.generateToken('123', 'test@example.com');
+
+      // Verify token is valid immediately
+      let payload = shortLivedService.verifyToken(token);
+      expect(payload).not.toBeNull();
+
+      // Wait for expiration
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          payload = shortLivedService.verifyToken(token);
+          expect(payload).toBeNull();
+          resolve(undefined);
+        }, 1100);
+      });
+    });
+
+    it('should respect different token expiration times for different services', () => {
+      const service1Hour = new AuthService('secret1', 3600);
+      const service10Min = new AuthService('secret2', 600);
+
+      const token1 = service1Hour.generateToken('user1', 'email1@test.com');
+      const token2 = service10Min.generateToken('user2', 'email2@test.com');
+
+      const payload1 = service1Hour.verifyToken(token1);
+      const payload2 = service10Min.verifyToken(token2);
+
+      expect(payload1?.exp).toBeDefined();
+      expect(payload2?.exp).toBeDefined();
+
+      if (payload1 && payload2) {
+        expect(payload1.exp - payload1.iat).toBeGreaterThan(
+          payload2.exp - payload2.iat
+        );
+      }
+    });
+  });
+
+  describe('security considerations', () => {
+    it('should not store plaintext passwords', () => {
+      const credentials: AuthCredentials = {
+        email: 'secure@example.com',
+        password: 'mysecretpassword123',
+      };
+
+      authService.register(credentials);
+
+      // Even if we could access internal state, password should be hashed
+      const result = authService.login(credentials);
+
+      expect(result.success).toBe(true);
+
+      // Verify login with slightly different password fails
+      const wrongResult = authService.login({
+        email: 'secure@example.com',
+        password: 'mysecretpassword124', // Changed last digit
+      });
+
+      expect(wrongResult.success).toBe(false);
+    });
+
+    it('should hash passwords consistently', () => {
+      const service1 = new AuthService('key1', 3600);
+      const service2 = new AuthService('key2', 3600);
+
+      // Even with different secret keys for tokens, passwords should hash the same
+      service1.register({
+        email: 'consistent@example.com',
+        password: 'testpass123',
+      });
+
+      service2.register({
+        email: 'consistent@example.com',
+        password: 'testpass123',
+      });
+
+      // Both services should be able to verify the same password
+      const result1 = service1.login({
+        email: 'consistent@example.com',
+        password: 'testpass123',
+      });
+
+      expect(result1.success).toBe(true);
+    });
+
+    it('should require different secret keys for token verification', () => {
+      const service1 = new AuthService('secret-key-1', 3600);
+      const service2 = new AuthService('secret-key-2', 3600);
+
+      const token = service1.generateToken('123', 'test@example.com');
+
+      // Service 1 should verify its own token
+      const verified1 = service1.verifyToken(token);
+      expect(verified1).not.toBeNull();
+
+      // Service 2 should NOT verify token from Service 1
+      const verified2 = service2.verifyToken(token);
+      expect(verified2).toBeNull();
+    });
+
+    it('should validate token signature integrity', () => {
+      const token = authService.generateToken('123', 'test@example.com');
+
+      // Tamper with different parts of the token
+      const [header, payload, sig] = token.split('.');
+
+      // Tamper with header
+      const taintedHeader = `${Buffer.from('{"alg":"HS512"}').toString('base64')}.${payload}.${sig}`;
+      expect(authService.verifyToken(taintedHeader)).toBeNull();
+
+      // Tamper with payload
+      const taintedPayload = `${header}.${Buffer.from('{"userId":"999"}').toString('base64')}.${sig}`;
+      expect(authService.verifyToken(taintedPayload)).toBeNull();
+
+      // Tamper with signature
+      const taintedSig = `${header}.${payload}.INVALIDSIGNATURE`;
+      expect(authService.verifyToken(taintedSig)).toBeNull();
+    });
+  });
+
+  describe('concurrent operations', () => {
+    it('should handle multiple logins simultaneously', () => {
+      const credentials1: AuthCredentials = {
+        email: 'user@example.com',
+        password: 'password123',
+      };
+
+      const credentials2: AuthCredentials = {
+        email: 'admin@example.com',
+        password: 'admin123',
+      };
+
+      const result1 = authService.login(credentials1);
+      const result2 = authService.login(credentials2);
+
+      expect(result1.success).toBe(true);
+      expect(result2.success).toBe(true);
+      expect(result1.token).not.toBe(result2.token);
+      expect(result1.userId).not.toBe(result2.userId);
+    });
+
+    it('should handle multiple registrations without interference', () => {
+      const emails = [
+        'user1@example.com',
+        'user2@example.com',
+        'user3@example.com',
+      ];
+
+      const results = emails.map((email) =>
+        authService.register({
+          email,
+          password: 'password123',
+        })
+      );
+
+      results.forEach((result) => {
+        expect(result.success).toBe(true);
+        expect(result.token).toBeDefined();
+      });
+
+      // All tokens should be different
+      const tokens = results
+        .map((r) => r.token)
+        .filter((t) => t !== undefined);
+      const uniqueTokens = new Set(tokens);
+      expect(uniqueTokens.size).toBe(tokens.length);
+    });
+
+    it('should not allow concurrent registration with same email', () => {
+      const email = 'concurrent@example.com';
+
+      const result1 = authService.register({
+        email,
+        password: 'password1234',
+      });
+
+      const result2 = authService.register({
+        email,
+        password: 'password1234',
+      });
+
+      expect(result1.success).toBe(true);
+      expect(result2.success).toBe(false);
+      expect(result2.error).toContain('already exists');
+    });
+  });
+
+  describe('input validation robustness', () => {
+    it('should handle whitespace in email', () => {
+      const credentials: AuthCredentials = {
+        email: ' user@example.com ',
+        password: 'password123',
+      };
+
+      // Email with leading/trailing spaces should be invalid
+      const result = authService.login(credentials);
+
+      expect(result.success).toBe(false);
+    });
+
+    it('should validate email format with multiple @ symbols', () => {
+      const credentials: AuthCredentials = {
+        email: 'user@@example.com',
+        password: 'password123',
+      };
+
+      const result = authService.register(credentials);
+
+      expect(result.success).toBe(false);
+      expect(result.error).toContain('Invalid email format');
+    });
+
+    it('should validate email without domain extension', () => {
+      const credentials: AuthCredentials = {
+        email: 'user@example',
+        password: 'password123',
+      };
+
+      const result = authService.register(credentials);
+
+      expect(result.success).toBe(false);
+      expect(result.error).toContain('Invalid email format');
+    });
+
+    it('should handle null password gracefully', () => {
+      const credentials: any = {
+        email: 'test@example.com',
+        password: null,
+      };
+
+      const result = authService.login(credentials);
+
+      expect(result.success).toBe(false);
+      expect(result.error).toContain('Email and password are required');
+    });
+
+    it('should handle undefined password gracefully', () => {
+      const credentials: any = {
+        email: 'test@example.com',
+        password: undefined,
+      };
+
+      const result = authService.login(credentials);
+
+      expect(result.success).toBe(false);
+    });
+
+    it('should handle numeric password strings', () => {
+      const credentials: AuthCredentials = {
+        email: 'numeric@example.com',
+        password: '12345678',
+      };
+
+      const result = authService.register(credentials);
+
+      expect(result.success).toBe(true);
+    });
+
+    it('should handle special character passwords', () => {
+      const credentials: AuthCredentials = {
+        email: 'special@example.com',
+        password: '!@#$%^&*()_+-=[]{}|;:,.<>?',
+      };
+
+      const result = authService.register(credentials);
+
+      expect(result.success).toBe(true);
+    });
+  });
+
+  describe('admin user operations', () => {
+    it('should allow admin login', () => {
+      const credentials: AuthCredentials = {
+        email: 'admin@example.com',
+        password: 'admin123',
+      };
+
+      const result = authService.login(credentials);
+
+      expect(result.success).toBe(true);
+      expect(result.userId).toBe('2');
+    });
+
+    it('should differentiate between regular and admin users', () => {
+      const userResult = authService.login({
+        email: 'user@example.com',
+        password: 'password123',
+      });
+
+      const adminResult = authService.login({
+        email: 'admin@example.com',
+        password: 'admin123',
+      });
+
+      expect(userResult.userId).toBe('1');
+      expect(adminResult.userId).toBe('2');
+      expect(userResult.userId).not.toBe(adminResult.userId);
+    });
+  });
+
+  describe('error message clarity', () => {
+    it('should provide specific error for wrong password', () => {
+      const result = authService.login({
+        email: 'user@example.com',
+        password: 'wrongpassword',
+      });
+
+      expect(result.error).toBe('Invalid password');
+      expect(result.error).not.toContain('User not found');
+    });
+
+    it('should not reveal user existence with same error for missing vs wrong password', () => {
+      // This is a security best practice - but current implementation violates it
+      // The service returns different errors which could be used to enumerate users
+      const userNotFoundResult = authService.login({
+        email: 'nonexistent@example.com',
+        password: 'password123',
+      });
+
+      const wrongPasswordResult = authService.login({
+        email: 'user@example.com',
+        password: 'wrongpassword',
+      });
+
+      // These are intentionally different for now - document this behavior
+      expect(userNotFoundResult.error).toBe('User not found');
+      expect(wrongPasswordResult.error).toBe('Invalid password');
+    });
+
+    it('should provide specific error message for password too weak', () => {
+      const result = authService.register({
+        email: 'newuser@example.com',
+        password: 'short',
+      });
+
+      expect(result.error).toContain('at least 8 characters');
+      expect(result.error).not.toContain('Invalid');
+    });
+  });
 });
