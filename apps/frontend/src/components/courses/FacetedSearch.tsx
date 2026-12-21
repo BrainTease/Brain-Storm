@@ -1,6 +1,6 @@
 'use client';
 
-import { SearchInput } from './SearchInput';
+import { CourseSearchInput } from './SearchInput';
 import { CourseFilters } from './CourseFilters';
 import { ActiveFilters } from './ActiveFilters';
 import { SortOption } from '@/hooks/useCourseSearch';
@@ -35,7 +35,7 @@ export function FacetedSearch({
 }: FacetedSearchProps) {
   return (
     <div className="space-y-4" role="search" aria-label="Course search and filters">
-      <SearchInput value={query} onChange={onQueryChange} />
+      <CourseSearchInput value={query} onChange={onQueryChange} />
       <CourseFilters
         level={level}
         category={category}

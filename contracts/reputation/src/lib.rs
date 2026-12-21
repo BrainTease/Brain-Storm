@@ -4,7 +4,7 @@ use soroban_sdk::{
     contract, contractimpl, contracttype, symbol_short, Address, Env, Symbol, Vec,
 };
 
-use brain_storm_shared::{access, events, upgrade};
+use brain_storm_shared::{access, events, upgrade, storage_helpers};
 
 mod reputation;
 

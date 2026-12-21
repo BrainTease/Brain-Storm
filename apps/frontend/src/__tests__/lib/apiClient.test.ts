@@ -2,10 +2,10 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 /**
  * Unit tests for apiClient.ts
- * 
+ *
  * Tests the typed API client wrapper with Result<T> shape, error handling,
  * error classification, and all HTTP methods (get, post, patch, put, delete).
- * 
+ *
  * Uses MSW to mock HTTP responses for deterministic testing.
  */
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
@@ -59,11 +59,11 @@ describe('apiClient - HTTP methods', () => {
           const url = new URL(request.url);
           const page = url.searchParams.get('page');
           const limit = url.searchParams.get('limit');
-          
-          return HttpResponse.json({ 
-            page: Number(page), 
+
+          return HttpResponse.json({
+            page: Number(page),
             limit: Number(limit),
-            items: [] 
+            items: [],
           });
         })
       );
@@ -241,10 +241,7 @@ describe('apiClient - Error handling', () => {
     it('should handle 403 Forbidden', async () => {
       server.use(
         http.get(`${BASE_URL}/admin`, () => {
-          return HttpResponse.json(
-            { message: 'Forbidden', code: 'FORBIDDEN' },
-            { status: 403 }
-          );
+          return HttpResponse.json({ message: 'Forbidden', code: 'FORBIDDEN' }, { status: 403 });
         })
       );
 
@@ -260,10 +257,7 @@ describe('apiClient - Error handling', () => {
     it('should handle 404 Not Found', async () => {
       server.use(
         http.get(`${BASE_URL}/items/nonexistent`, () => {
-          return HttpResponse.json(
-            { message: 'Not found', code: 'NOT_FOUND' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Not found', code: 'NOT_FOUND' }, { status: 404 });
         })
       );
 
@@ -317,10 +311,7 @@ describe('apiClient - Error handling', () => {
     it('should handle 503 Service Unavailable', async () => {
       server.use(
         http.get(`${BASE_URL}/unavailable`, () => {
-          return HttpResponse.json(
-            { message: 'Service unavailable' },
-            { status: 503 }
-          );
+          return HttpResponse.json({ message: 'Service unavailable' }, { status: 503 });
         })
       );
 
@@ -356,10 +347,7 @@ describe('apiClient - Error handling', () => {
     it('should extract message from response.data.message', async () => {
       server.use(
         http.get(`${BASE_URL}/error-message`, () => {
-          return HttpResponse.json(
-            { message: 'Custom error message' },
-            { status: 400 }
-          );
+          return HttpResponse.json({ message: 'Custom error message' }, { status: 400 });
         })
       );
 
@@ -374,10 +362,7 @@ describe('apiClient - Error handling', () => {
     it('should extract message from response.data.error', async () => {
       server.use(
         http.get(`${BASE_URL}/error-field`, () => {
-          return HttpResponse.json(
-            { error: 'Error from error field' },
-            { status: 400 }
-          );
+          return HttpResponse.json({ error: 'Error from error field' }, { status: 400 });
         })
       );
 
@@ -407,10 +392,7 @@ describe('apiClient - Error handling', () => {
     it('should include raw response data in error', async () => {
       server.use(
         http.get(`${BASE_URL}/with-raw`, () => {
-          return HttpResponse.json(
-            { message: 'Error', details: 'Extra info' },
-            { status: 400 }
-          );
+          return HttpResponse.json({ message: 'Error', details: 'Extra info' }, { status: 400 });
         })
       );
 
@@ -527,10 +509,7 @@ describe('ApiRoutes - Typed endpoint map', () => {
     it('should handle login failure', async () => {
       server.use(
         http.post(`${BASE_URL}/auth/login`, () => {
-          return HttpResponse.json(
-            { message: 'Invalid credentials' },
-            { status: 401 }
-          );
+          return HttpResponse.json({ message: 'Invalid credentials' }, { status: 401 });
         })
       );
 
@@ -575,10 +554,7 @@ describe('ApiRoutes - Typed endpoint map', () => {
     it('should handle unauthorized access to /users/me', async () => {
       server.use(
         http.get(`${BASE_URL}/users/me`, () => {
-          return HttpResponse.json(
-            { message: 'Unauthorized' },
-            { status: 401 }
-          );
+          return HttpResponse.json({ message: 'Unauthorized' }, { status: 401 });
         })
       );
 
@@ -619,7 +595,7 @@ describe('ApiRoutes - Typed endpoint map', () => {
           const url = new URL(request.url);
           const page = url.searchParams.get('page');
           const limit = url.searchParams.get('limit');
-          
+
           return HttpResponse.json({
             data: mockCourses.slice(0, 2),
             total: mockCourses.length,
@@ -657,10 +633,7 @@ describe('ApiRoutes - Typed endpoint map', () => {
     it('should handle course not found', async () => {
       server.use(
         http.get(`${BASE_URL}/courses/nonexistent`, () => {
-          return HttpResponse.json(
-            { message: 'Course not found' },
-            { status: 404 }
-          );
+          return HttpResponse.json({ message: 'Course not found' }, { status: 404 });
         })
       );
 
@@ -676,10 +649,7 @@ describe('ApiRoutes - Typed endpoint map', () => {
       server.use(
         http.post(`${BASE_URL}/courses`, async ({ request }) => {
           const body = await request.json();
-          return HttpResponse.json(
-            { id: 'new-course', ...body },
-            { status: 201 }
-          );
+          return HttpResponse.json({ id: 'new-course', ...body }, { status: 201 });
         })
       );
 
@@ -752,10 +722,7 @@ describe('ApiResult type narrowing', () => {
   it('should narrow ApiError type', async () => {
     server.use(
       http.get(`${BASE_URL}/error`, () => {
-        return HttpResponse.json(
-          { message: 'Error occurred' },
-          { status: 400 }
-        );
+        return HttpResponse.json({ message: 'Error occurred' }, { status: 400 });
       })
     );
 

@@ -31,7 +31,7 @@ describe('AuthService', () => {
 
   const mockAuthRepository = {
     createRefreshToken: jest.fn(),
-    findRefreshToken: jest.fn(),
+    findActiveRefreshToken: jest.fn(),
     revokeRefreshToken: jest.fn(),
     revokeAllRefreshTokensForUser: jest.fn(),
     createPasswordResetToken: jest.fn(),
@@ -167,7 +167,7 @@ describe('AuthService', () => {
 
     it('should rotate the refresh token and return new tokens', async () => {
       const stored = { token: 'old_refresh', userId, revoked: false };
-      mockAuthRepository.findRefreshToken.mockResolvedValue(stored);
+      mockAuthRepository.findActiveRefreshToken.mockResolvedValue(stored);
       mockJwtService.verify.mockReturnValue({ sub: userId });
       mockJwtService.sign.mockReturnValue('new_token');
       mockAuthRepository.revokeRefreshToken.mockResolvedValue(undefined);
@@ -177,24 +177,37 @@ describe('AuthService', () => {
 
       expect(result).toHaveProperty('access_token');
       expect(result).toHaveProperty('refresh_token');
-      expect(mockAuthRepository.revokeRefreshToken).toHaveBeenCalledWith('old_refresh');
+      expect(mockAuthRepository.revokeRefreshToken).toHaveBeenCalledWith(stored);
       expect(mockAuthRepository.createRefreshToken).toHaveBeenCalled();
     });
 
     it('should throw UnauthorizedException if refresh token is unknown', async () => {
-      mockAuthRepository.findRefreshToken.mockResolvedValue(null);
+      mockAuthRepository.findActiveRefreshToken.mockResolvedValue(null);
 
       await expect(service.refresh('unknown')).rejects.toThrow(UnauthorizedException);
     });
 
     it('should throw UnauthorizedException if refresh token is revoked', async () => {
-      mockAuthRepository.findRefreshToken.mockResolvedValue({
+      mockAuthRepository.findActiveRefreshToken.mockResolvedValue({
         token: 'old_refresh',
         userId,
         revoked: true,
       });
 
       await expect(service.refresh('old_refresh')).rejects.toThrow(UnauthorizedException);
+    });
+
+    it('should reject an expired refresh token', async () => {
+      mockAuthRepository.findActiveRefreshToken.mockResolvedValue({
+        token: 'expired_refresh',
+        userId,
+        revoked: false,
+        expiresAt: new Date(Date.now() - 60_000),
+      });
+
+      await expect(service.refresh('expired_refresh')).rejects.toThrow(UnauthorizedException);
+      expect(mockAuthRepository.revokeRefreshToken).not.toHaveBeenCalled();
+      expect(mockAuthRepository.createRefreshToken).not.toHaveBeenCalled();
     });
   });
 
@@ -281,7 +294,7 @@ describe('AuthService', () => {
       mockAuthRepository.findPasswordResetToken.mockResolvedValue(null);
 
       await expect(service.resetPassword('bad', 'newPassword123')).rejects.toThrow(
-        BadRequestException,
+        BadRequestException
       );
       expect(mockUsersService.update).not.toHaveBeenCalled();
     });
@@ -296,7 +309,7 @@ describe('AuthService', () => {
       expect(result).toHaveProperty('secret');
       expect(mockAuthRepository.updateUserMfaSecret).toHaveBeenCalledWith(
         'uuid',
-        expect.any(String),
+        expect.any(String)
       );
     });
 
@@ -357,7 +370,7 @@ describe('AuthService', () => {
       jest.spyOn(service as any, 'verifyTotp').mockReturnValue(false);
 
       await expect(service.verifyMfaLogin('mfa_token', '000000')).rejects.toThrow(
-        UnauthorizedException,
+        UnauthorizedException
       );
       expect(mockAuthRepository.createRefreshToken).not.toHaveBeenCalled();
     });
@@ -373,7 +386,7 @@ describe('AuthService', () => {
       expect(mockAuthRepository.createApiKey).toHaveBeenCalledWith(
         'uuid',
         'my key',
-        expect.any(String),
+        expect.any(String)
       );
     });
 
@@ -421,7 +434,7 @@ describe('AuthService', () => {
       expect(result).toHaveProperty('challenge');
       expect(mockAuthRepository.saveStellarChallenge).toHaveBeenCalledWith(
         'GADDRESS',
-        expect.any(String),
+        expect.any(String)
       );
     });
 
@@ -451,7 +464,7 @@ describe('AuthService', () => {
       });
 
       await expect(service.verifyStellarChallenge('GADDRESS', 'signature')).rejects.toThrow(
-        UnauthorizedException,
+        UnauthorizedException
       );
     });
 
@@ -464,7 +477,7 @@ describe('AuthService', () => {
       jest.spyOn(service as any, 'verifyStellarSignature').mockReturnValue(false);
 
       await expect(service.verifyStellarChallenge('GADDRESS', 'signature')).rejects.toThrow(
-        UnauthorizedException,
+        UnauthorizedException
       );
     });
   });

@@ -47,9 +47,7 @@ describe('AdminAuditInterceptor', () => {
   });
 
   it('logs a successful admin mutation to the audit trail', async () => {
-    jest
-      .spyOn(reflector, 'get')
-      .mockReturnValue({ action: AuditAction.ROLE_CHANGED });
+    jest.spyOn(reflector, 'get').mockReturnValue({ action: AuditAction.ROLE_CHANGED });
     const interceptor = new AdminAuditInterceptor(reflector, auditService as any);
     const next: CallHandler = { handle: () => of({ id: 'target-1', role: 'instructor' }) };
 
@@ -65,16 +63,14 @@ describe('AdminAuditInterceptor', () => {
   });
 
   it('logs a failed admin mutation with success=false and rethrows', async () => {
-    jest
-      .spyOn(reflector, 'get')
-      .mockReturnValue({ action: AuditAction.USER_BANNED });
+    jest.spyOn(reflector, 'get').mockReturnValue({ action: AuditAction.USER_BANNED });
     const interceptor = new AdminAuditInterceptor(reflector, auditService as any);
     const failure = new Error('user not found');
     const next: CallHandler = { handle: () => throwError(() => failure) };
 
-    await expect(
-      lastValueFrom(interceptor.intercept(buildContext(), next)),
-    ).rejects.toThrow('user not found');
+    await expect(lastValueFrom(interceptor.intercept(buildContext(), next))).rejects.toThrow(
+      'user not found'
+    );
 
     expect(auditService.log).toHaveBeenCalledTimes(1);
     const [action, actorId, success, metadata] = auditService.log.mock.calls[0];
@@ -85,17 +81,15 @@ describe('AdminAuditInterceptor', () => {
   });
 
   it('redacts sensitive body fields before persisting metadata', async () => {
-    jest
-      .spyOn(reflector, 'get')
-      .mockReturnValue({ action: AuditAction.ADMIN_ACTION });
+    jest.spyOn(reflector, 'get').mockReturnValue({ action: AuditAction.ADMIN_ACTION });
     const interceptor = new AdminAuditInterceptor(reflector, auditService as any);
     const next: CallHandler = { handle: () => of({}) };
 
     await lastValueFrom(
       interceptor.intercept(
         buildContext({ body: { token: 'abc', secret: 'xyz', reason: 'spam' } }),
-        next,
-      ),
+        next
+      )
     );
 
     const [, , , metadata] = auditService.log.mock.calls[0];

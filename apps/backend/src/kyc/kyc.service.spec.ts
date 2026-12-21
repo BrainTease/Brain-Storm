@@ -223,7 +223,12 @@ describe('KycService', () => {
 
     it('throws when the customer does not exist', async () => {
       mockCustomerRepo.findOne.mockResolvedValue(null);
-      const file = { originalname: 'x.png', mimetype: 'image/png', size: 1, buffer: Buffer.from('x') } as any;
+      const file = {
+        originalname: 'x.png',
+        mimetype: 'image/png',
+        size: 1,
+        buffer: Buffer.from('x'),
+      } as any;
 
       await expect(service.uploadDocument('GMISSING', file)).rejects.toThrow(
         'Customer record not found for GMISSING'

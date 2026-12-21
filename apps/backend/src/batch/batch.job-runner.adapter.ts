@@ -21,15 +21,13 @@ export class BatchJobRunnerAdapter implements OnModuleInit {
 
   constructor(
     private readonly jobRunner: JobRunnerService,
-    private readonly batchService: BatchService,
+    private readonly batchService: BatchService
   ) {}
 
   onModuleInit(): void {
     this.jobRunner.registerHandler({
       jobType: 'batch',
-      execute: async (
-        context: JobExecutionContext<BatchJobRunnerPayload>,
-      ): Promise<JobResult> => {
+      execute: async (context: JobExecutionContext<BatchJobRunnerPayload>): Promise<JobResult> => {
         const { type, items, createdById } = context.payload;
 
         try {
@@ -38,7 +36,7 @@ export class BatchJobRunnerAdapter implements OnModuleInit {
         } catch (err) {
           this.logger.error(
             `Batch job ${context.jobId} (attempt ${context.attempt}/${context.maxAttempts}) failed`,
-            err instanceof Error ? err.stack : String(err),
+            err instanceof Error ? err.stack : String(err)
           );
           return {
             success: false,
@@ -54,7 +52,7 @@ export class BatchJobRunnerAdapter implements OnModuleInit {
   async submit(
     type: BatchJobType,
     items: Record<string, any>[],
-    createdById: string,
+    createdById: string
   ): Promise<string> {
     return this.jobRunner.enqueue<BatchJobRunnerPayload>('batch', {
       type,
@@ -63,11 +61,7 @@ export class BatchJobRunnerAdapter implements OnModuleInit {
     });
   }
 
-  private dispatch(
-    type: BatchJobType,
-    items: Record<string, any>[],
-    createdById: string,
-  ) {
+  private dispatch(type: BatchJobType, items: Record<string, any>[], createdById: string) {
     switch (type) {
       case 'users':
         return this.batchService.createUserBatch(items, createdById);

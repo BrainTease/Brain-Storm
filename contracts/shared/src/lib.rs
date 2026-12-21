@@ -20,12 +20,16 @@ pub mod oracle;
 pub mod pagination;
 pub mod pausable;
 pub mod reentrancy;
+pub mod storage_helpers;
 pub mod ttl;
 pub mod upgrade;
 pub mod validation;
 
 #[cfg(any(test, feature = "testutils"))]
 pub mod test_helpers;
+
+#[cfg(test)]
+mod wasm_size_tests;
 
 // Re-export commonly used items
 pub use constants::{BASIS_POINTS_DENOMINATOR, PRECISION_SCALE_12};

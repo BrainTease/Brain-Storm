@@ -64,9 +64,9 @@ describe('migration up/down integration (#1520)', () => {
           expect.arrayContaining(['createdBy', 'updatedBy', 'updatedAt'])
         );
       }
-      expect((await queryRunner.getTable('courses'))?.columns.map(({ name }) => name)).not.toContain(
-        'deletedAt'
-      );
+      expect(
+        (await queryRunner.getTable('courses'))?.columns.map(({ name }) => name)
+      ).not.toContain('deletedAt');
 
       await migration.up(queryRunner);
       expect((await queryRunner.getTable('users'))?.columns.map(({ name }) => name)).toContain(

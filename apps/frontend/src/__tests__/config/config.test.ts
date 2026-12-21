@@ -84,7 +84,7 @@ describe('frontend config (#1551)', () => {
 
     expect(getConfig().stellarNetwork).toBe('testnet');
     expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining('Invalid NEXT_PUBLIC_STELLAR_NETWORK'),
+      expect.stringContaining('Invalid NEXT_PUBLIC_STELLAR_NETWORK')
     );
   });
 
@@ -97,6 +97,15 @@ describe('frontend config (#1551)', () => {
     expect(getConfig().apiUrl).toBe('http://localhost:3000');
     expect(getConfig().siteUrl).toBe('https://brain-storm.app');
     expect(warn).toHaveBeenCalledTimes(2);
+  });
+
+  it('normalizes blank values and falls back for an unsupported node environment', () => {
+    vi.stubEnv('NODE_ENV', 'staging');
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', '   ');
+    resetConfig();
+
+    expect(getConfig().nodeEnv).toBe('development');
+    expect(getConfig().sentryDsn).toBeNull();
   });
 
   it('supports test overrides and keeps the exported view live', () => {
@@ -133,9 +142,7 @@ describe('frontend env access guard (#1551)', () => {
           continue;
         }
         const content = fs.readFileSync(full, 'utf8');
-        const withoutComments = content
-          .replace(/\/\*[\s\S]*?\*\//g, '')
-          .replace(/\/\/.*$/gm, '');
+        const withoutComments = content.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
         if (/\bprocess\s*\.\s*env\b/.test(withoutComments)) {
           offenders.push(path.relative(srcDir, full).split(path.sep).join('/'));
         }

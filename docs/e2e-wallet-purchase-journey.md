@@ -15,15 +15,15 @@ real Freighter extension.
 
 ## Test Cases
 
-| # | Scenario |
-|---|---|
-| 1 | Wallet connect button is visible; clicking it shows the connected state |
-| 2 | Full happy path: connect → browse → purchase → success confirmation |
-| 3 | Freighter not installed → install prompt is shown |
-| 4 | Insufficient BST balance → purchase blocked with error message |
-| 5 | User rejects signing in Freighter → rejection error displayed |
-| 6 | Order API returns 500 → generic error message shown |
-| 7 | Dashboard shows wallet public key and BST balance after connecting |
+| #   | Scenario                                                                |
+| --- | ----------------------------------------------------------------------- |
+| 1   | Wallet connect button is visible; clicking it shows the connected state |
+| 2   | Full happy path: connect → browse → purchase → success confirmation     |
+| 3   | Freighter not installed → install prompt is shown                       |
+| 4   | Insufficient BST balance → purchase blocked with error message          |
+| 5   | User rejects signing in Freighter → rejection error displayed           |
+| 6   | Order API returns 500 → generic error message shown                     |
+| 7   | Dashboard shows wallet public key and BST balance after connecting      |
 
 ---
 
@@ -67,7 +67,7 @@ already running.
 
 Tests use the `mockWallet` helper from
 `apps/frontend/e2e/fixtures/wallet-mock.ts`, which injects a fake Freighter
-API into the browser context before any navigation.  The default test wallet
+API into the browser context before any navigation. The default test wallet
 keypair is:
 
 ```
@@ -82,17 +82,17 @@ Network    : TESTNET
 ## API Mocks
 
 All backend API calls are intercepted via `page.route()` in the
-`setupApiRoutes` helper.  Routes mocked:
+`setupApiRoutes` helper. Routes mocked:
 
-| Endpoint | Mock |
-|---|---|
-| `GET /v1/courses` | Returns 1 sample course |
-| `GET /v1/courses/course-stellar-intro` | Returns course detail |
-| `GET /v1/users/*/token-balance` | Returns `{ balance: '500' }` |
-| `GET /v1/stellar/balance/*` | Returns BST + native balance |
-| `POST /v1/orders` | Returns confirmed order |
-| `POST /v1/enrollments` | Returns active enrollment |
-| `GET /v1/users/**` | Returns mock user profile |
+| Endpoint                               | Mock                         |
+| -------------------------------------- | ---------------------------- |
+| `GET /v1/courses`                      | Returns 1 sample course      |
+| `GET /v1/courses/course-stellar-intro` | Returns course detail        |
+| `GET /v1/users/*/token-balance`        | Returns `{ balance: '500' }` |
+| `GET /v1/stellar/balance/*`            | Returns BST + native balance |
+| `POST /v1/orders`                      | Returns confirmed order      |
+| `POST /v1/enrollments`                 | Returns active enrollment    |
+| `GET /v1/users/**`                     | Returns mock user profile    |
 
 Individual tests override specific routes to simulate error conditions.
 
@@ -100,7 +100,7 @@ Individual tests override specific routes to simulate error conditions.
 
 ## CI Integration
 
-The `playwright.yml` workflow runs all E2E tests on every PR.  The new spec
+The `playwright.yml` workflow runs all E2E tests on every PR. The new spec
 is picked up automatically because it lives in `apps/frontend/e2e/` and
 matches the `testDir: './e2e'` setting in `playwright.config.ts`.
 

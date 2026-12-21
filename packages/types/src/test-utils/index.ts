@@ -15,6 +15,9 @@
  *   const users = UserFactory.createMany(5);
  */
 
+import type { CourseStatus } from '../course-types';
+import type { UserRole } from '../user-types';
+
 export * from './determinism';
 export * from './stellar';
 
@@ -83,9 +86,7 @@ function randomRecent(): Date {
 // Type definitions matching the canonical shapes in packages/types/src
 // ---------------------------------------------------------------------------
 
-export type UserRole = 'student' | 'instructor' | 'admin';
 export type EnrollmentStatus = 'active' | 'completed' | 'dropped';
-export type CourseStatus = 'draft' | 'scheduled' | 'published';
 
 /**
  * Canonical test User shape.
@@ -315,14 +316,14 @@ export interface TestCredential {
 export class CredentialFactory {
   static create(overrides: Partial<TestCredential> = {}): TestCredential {
     return {
-      id:         nextId(),
-      userId:     nextId(),
-      courseId:   nextId(),
+      id: nextId(),
+      userId: nextId(),
+      courseId: nextId(),
       courseName: randomWords(3),
-      status:     'issued',
-      issuedAt:   randomRecent(),
-      txHash:     `tx_${nextId()}`,
-      createdAt:  randomPast(),
+      status: 'issued',
+      issuedAt: randomRecent(),
+      txHash: `tx_${nextId()}`,
+      createdAt: randomPast(),
       ...overrides,
     };
   }
@@ -361,13 +362,13 @@ export class ProgressFactory {
   static create(overrides: Partial<TestProgress> = {}): TestProgress {
     const progressPct = overrides.progressPct ?? randomInt(0, 100);
     return {
-      id:          nextId(),
-      userId:      nextId(),
-      courseId:    nextId(),
+      id: nextId(),
+      userId: nextId(),
+      courseId: nextId(),
       progressPct,
-      completed:   progressPct === 100,
-      txHash:      progressPct > 0 ? `tx_${nextId()}` : null,
-      updatedAt:   randomRecent(),
+      completed: progressPct === 100,
+      txHash: progressPct > 0 ? `tx_${nextId()}` : null,
+      updatedAt: randomRecent(),
       ...overrides,
     };
   }
@@ -410,16 +411,16 @@ export interface TestPayment {
 export class PaymentFactory {
   static create(overrides: Partial<TestPayment> = {}): TestPayment {
     return {
-      id:                nextId(),
-      userId:            nextId(),
-      courseId:          nextId(),
-      amount:            randomInt(999, 9999),
-      currency:          'usd',
-      status:            'completed',
-      provider:          'stripe',
+      id: nextId(),
+      userId: nextId(),
+      courseId: nextId(),
+      amount: randomInt(999, 9999),
+      currency: 'usd',
+      status: 'completed',
+      provider: 'stripe',
       providerSessionId: `cs_${nextId()}`,
-      txHash:            null,
-      createdAt:         randomPast(),
+      txHash: null,
+      createdAt: randomPast(),
       ...overrides,
     };
   }
@@ -428,3 +429,11 @@ export class PaymentFactory {
     return Array.from({ length: count }, () => this.create(overrides));
   }
 }
+
+// ---------------------------------------------------------------------------
+// Shared auth, API-call and custom-matcher helpers (issue #1695)
+// ---------------------------------------------------------------------------
+
+export * from './auth';
+export * from './api';
+export * from './matchers';

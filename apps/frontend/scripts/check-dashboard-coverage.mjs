@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Coverage enforcement script for dashboard components
- * 
+ *
  * Ensures that all components in src/components/dashboard/ maintain at least
  * 85% coverage as required by issue #90.
- * 
+ *
  * Usage: node scripts/check-dashboard-coverage.mjs
- * 
+ *
  * Exit codes:
  * - 0: All components meet coverage threshold
  * - 1: One or more components below threshold
@@ -32,7 +32,7 @@ const DASHBOARD_COMPONENTS = [
 
 function loadCoverageSummary() {
   const coveragePath = resolve(__dirname, '../coverage/coverage-summary.json');
-  
+
   if (!existsSync(coveragePath)) {
     console.error('❌ Coverage summary not found. Run tests with coverage first:');
     console.error('   npm run test:coverage');
@@ -103,11 +103,15 @@ function checkCoverage() {
     if (passed) {
       console.log(`✅ ${componentName}: ${average.toFixed(2)}% coverage`);
     } else {
-      console.log(`❌ ${componentName}: ${average.toFixed(2)}% coverage (required: ${COVERAGE_THRESHOLD}%)`);
+      console.log(
+        `❌ ${componentName}: ${average.toFixed(2)}% coverage (required: ${COVERAGE_THRESHOLD}%)`
+      );
       allPassed = false;
     }
 
-    console.log(`   Lines: ${metrics.lines}% | Statements: ${metrics.statements}% | Functions: ${metrics.functions}% | Branches: ${metrics.branches}%`);
+    console.log(
+      `   Lines: ${metrics.lines}% | Statements: ${metrics.statements}% | Functions: ${metrics.functions}% | Branches: ${metrics.branches}%`
+    );
     console.log('');
 
     results.push({

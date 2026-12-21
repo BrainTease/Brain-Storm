@@ -346,6 +346,8 @@ class FetchHttpAdapter implements HttpAdapter {
       }));
       throw Object.assign(new Error(err.message), err);
     }
+    // 204 No Content has no body to parse; resolve with undefined instead.
+    if (res.status === 204) return undefined as T;
     return res.json() as Promise<T>;
   }
 
@@ -456,14 +458,12 @@ class CoursesClient {
    * stringified and `undefined` fields are dropped.
    */
   async list(params?: CourseQueryParams): Promise<CourseListResponse> {
-    const qs = params
-      ? '?' +
-        new URLSearchParams(
-          Object.fromEntries(
-            Object.entries(params).filter(([, value]) => value !== undefined)
-          ) as Record<string, string>
-        ).toString()
-      : '';
+    const query = new URLSearchParams(
+      Object.fromEntries(
+        Object.entries(params ?? {}).filter(([, value]) => value !== undefined)
+      ) as Record<string, string>
+    ).toString();
+    const qs = query ? `?${query}` : '';
     return this.http.get<CourseListResponse>(`/v1/courses${qs}`);
   }
 

@@ -7,6 +7,7 @@ import fs from 'fs';
 import path from 'path';
 
 import { describe, it, expect } from 'vitest';
+import { formatDuration, formatShortNumber } from '../lib/format';
 
 const getFormatPath = () => path.resolve(__dirname, '../lib/format.ts');
 const getFormatContent = () => fs.readFileSync(getFormatPath(), 'utf-8');
@@ -68,5 +69,34 @@ describe('Centralized Formatting Utilities - Issue #1123', () => {
 
   it('should have toDate helper', () => {
     expect(getFormatContent()).toContain('toDate');
+  });
+});
+
+describe('formatting edge cases - issue #1624', () => {
+  it.each([
+    [0, '0:00'],
+    [59.9, '0:59'],
+    [60, '1:00'],
+    [3601, '60:01'],
+    [-1, '0:00'],
+    [Number.NaN, '0:00'],
+    [Number.POSITIVE_INFINITY, '0:00'],
+    [null, '0:00'],
+    [undefined, '0:00'],
+  ])('formats duration %s as %s', (input, expected) => {
+    expect(formatDuration(input as number | null | undefined)).toBe(expected);
+  });
+
+  it.each([
+    [0, '0'],
+    [12, '12'],
+    [12.3, '12.30'],
+    [999.99, '999.99'],
+    [1000, '1.0k'],
+    [1250, '1.3k'],
+    [1_000_000, '1.0M'],
+    [2_500_000, '2.5M'],
+  ])('formats number %s compactly as %s', (input, expected) => {
+    expect(formatShortNumber(input)).toBe(expected);
   });
 });

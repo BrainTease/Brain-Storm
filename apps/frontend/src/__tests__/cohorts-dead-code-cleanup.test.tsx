@@ -26,7 +26,7 @@ describe('Cohorts Component Dead Code Cleanup', () => {
         isLoading: false,
       });
 
-      unusedProps.forEach(prop => {
+      unusedProps.forEach((prop) => {
         expect(formProps).not.toContain(prop);
       });
     });
@@ -138,7 +138,7 @@ describe('Cohorts Prop and Code Cleanup', () => {
         { input: 'invalid', expected: 'warning' },
       ];
 
-      testCases.forEach(testCase => {
+      testCases.forEach((testCase) => {
         expect(testCase.expected).toBeDefined();
       });
     });
@@ -201,7 +201,7 @@ describe('Cohorts State and Imports', () => {
         isValid: true,
       };
 
-      Object.values(state).forEach(value => {
+      Object.values(state).forEach((value) => {
         expect(value).toBeDefined();
       });
     });
@@ -223,7 +223,7 @@ describe('Cohorts State and Imports', () => {
     it('should not have unused imports', () => {
       const requiredImports = ['React', 'useForm', 'z'];
 
-      requiredImports.forEach(imp => {
+      requiredImports.forEach((imp) => {
         expect(imp).toBeDefined();
       });
     });
@@ -232,7 +232,7 @@ describe('Cohorts State and Imports', () => {
       const usedLibraries = ['react-hook-form', 'zod'];
       const deprecatedLibraries = ['formik', 'yup'];
 
-      deprecatedLibraries.forEach(lib => {
+      deprecatedLibraries.forEach((lib) => {
         expect(usedLibraries).not.toContain(lib);
       });
     });
@@ -247,11 +247,9 @@ describe('Cohorts State and Imports', () => {
     });
 
     it('should test error paths', () => {
-      const testInvalidSubmission = jest
-        .fn()
-        .mockImplementation(() => {
-          throw new Error('Validation failed');
-        });
+      const testInvalidSubmission = jest.fn().mockImplementation(() => {
+        throw new Error('Validation failed');
+      });
 
       expect(() => testInvalidSubmission()).toThrow('Validation failed');
     });

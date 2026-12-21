@@ -24,21 +24,21 @@ We maintain a single shared library crate, `contracts/shared`, that provides reu
 
 ### Module layout and responsibilities
 
-| Module | Responsibility |
-| --- | --- |
-| `access` | Role/permission checks and access-control helpers used to gate privileged entry points. |
-| `admin` | Admin identity storage, retrieval, and transfer/rotation helpers. |
-| `constants` | Shared constant values (storage key prefixes, limits, defaults) to avoid magic numbers. |
-| `error` / `errors` | Canonical error codes and conversion helpers so contracts return consistent, documented errors. |
-| `events` | Standard event structs and emission helpers for a uniform event schema across contracts. |
-| `math` | Safe arithmetic and numeric helpers (checked operations, scaling, rounding) to prevent overflow/underflow. |
-| `multisig` | Shared multisig primitives: signer sets, thresholds, and approval tracking. |
-| `oracle` | Common oracle interfaces and helpers for price/feed consumption. |
-| `pagination` | Cursor/offset pagination helpers for iterating over collections in bounded chunks. |
-| `pausable` | Pause/unpause state storage and guards to halt sensitive operations. |
-| `reentrancy` | Reentrancy guard primitives to protect state-mutating entry points. |
-| `upgrade` | Upgrade/migration helpers and version tracking for contract upgrades. |
-| `validation` | Input and state validation helpers (address, amount, bounds checks). |
+| Module             | Responsibility                                                                                             |
+| ------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `access`           | Role/permission checks and access-control helpers used to gate privileged entry points.                    |
+| `admin`            | Admin identity storage, retrieval, and transfer/rotation helpers.                                          |
+| `constants`        | Shared constant values (storage key prefixes, limits, defaults) to avoid magic numbers.                    |
+| `error` / `errors` | Canonical error codes and conversion helpers so contracts return consistent, documented errors.            |
+| `events`           | Standard event structs and emission helpers for a uniform event schema across contracts.                   |
+| `math`             | Safe arithmetic and numeric helpers (checked operations, scaling, rounding) to prevent overflow/underflow. |
+| `multisig`         | Shared multisig primitives: signer sets, thresholds, and approval tracking.                                |
+| `oracle`           | Common oracle interfaces and helpers for price/feed consumption.                                           |
+| `pagination`       | Cursor/offset pagination helpers for iterating over collections in bounded chunks.                         |
+| `pausable`         | Pause/unpause state storage and guards to halt sensitive operations.                                       |
+| `reentrancy`       | Reentrancy guard primitives to protect state-mutating entry points.                                        |
+| `upgrade`          | Upgrade/migration helpers and version tracking for contract upgrades.                                      |
+| `validation`       | Input and state validation helpers (address, amount, bounds checks).                                       |
 
 ### How downstream contracts depend on it
 

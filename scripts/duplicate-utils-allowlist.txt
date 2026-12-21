@@ -10,5 +10,5 @@ metadata	apps/frontend/src/app/[locale]/layout.tsx,apps/frontend/src/app/[locale
 OfflineBanner	apps/frontend/src/components/ui/OfflineBanner.tsx,packages/mobile/src/cache/useNetworkStatus.ts
 recordProgressSchema	apps/backend/src/common/validation/schemas.ts,packages/types/src/validation.types.ts
 registerSchema	apps/backend/src/common/validation/schemas.ts,packages/types/src/validation.types.ts
-SearchInput	apps/frontend/src/components/courses/SearchInput.tsx,apps/frontend/src/components/SearchBar.tsx
+SearchInput	apps/frontend/src/components/SearchBar.tsx,apps/frontend/src/components/courses/SearchInput.tsx
 useWallet	apps/frontend/src/hooks/useWallet.ts,apps/frontend/src/lib/wallet/WalletProvider.tsx,packages/mobile/src/wallet/useWallet.ts

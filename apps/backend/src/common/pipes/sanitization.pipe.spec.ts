@@ -12,7 +12,9 @@ describe('SanitizationPipe (#1478)', () => {
   });
 
   it('strips HTML tags and keeps the text', async () => {
-    await expect(pipe.transform({ bio: '<b>bold</b> text' })).resolves.toEqual({ bio: 'bold text' });
+    await expect(pipe.transform({ bio: '<b>bold</b> text' })).resolves.toEqual({
+      bio: 'bold text',
+    });
   });
 
   it('cleans nested objects and arrays', async () => {

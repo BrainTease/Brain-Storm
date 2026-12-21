@@ -6,8 +6,10 @@
  * accepted values; this function only removes unsafe `as` casts from app code.
  */
 
+import type { StellarNetworkName } from '@brain-storm/types';
+
 /** The only two networks the backend Joi schema accepts. */
-export type StellarNetworkName = 'testnet' | 'mainnet';
+export type { StellarNetworkName };
 
 /** Narrows a raw network value to a schema-valid network, defaulting to testnet. */
 export function parseStellarNetwork(raw: string | undefined): StellarNetworkName {

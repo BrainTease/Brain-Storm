@@ -38,14 +38,14 @@ We standardize on a **single, scripted, container-first local workflow**:
 
 ## 4. Prerequisites
 
-| Tool | Version | Notes |
-| --- | --- | --- |
-| Git | 2.30+ | Any recent version works. |
-| Node.js | 18.x LTS (or as pinned in `.nvmrc` / `package.json` `engines`) | Use `nvm use` if you have `.nvmrc`. |
-| Package manager | As pinned by the repo (`npm`/`yarn`/`pnpm` lockfile) | Do not mix package managers. |
-| Docker | 20.10+ | Required for the Compose workflow. |
-| Docker Compose | v2 (`docker compose`) | The v1 `docker-compose` binary is deprecated. |
-| Foundry or Hardhat | As pinned in the contracts package | Used to build/deploy contracts. |
+| Tool               | Version                                                        | Notes                                         |
+| ------------------ | -------------------------------------------------------------- | --------------------------------------------- |
+| Git                | 2.30+                                                          | Any recent version works.                     |
+| Node.js            | 18.x LTS (or as pinned in `.nvmrc` / `package.json` `engines`) | Use `nvm use` if you have `.nvmrc`.           |
+| Package manager    | As pinned by the repo (`npm`/`yarn`/`pnpm` lockfile)           | Do not mix package managers.                  |
+| Docker             | 20.10+                                                         | Required for the Compose workflow.            |
+| Docker Compose     | v2 (`docker compose`)                                          | The v1 `docker-compose` binary is deprecated. |
+| Foundry or Hardhat | As pinned in the contracts package                             | Used to build/deploy contracts.               |
 
 Verify your toolchain:
 
@@ -110,15 +110,15 @@ cp .env.example .env
 
 Key variables (see `.env.example` for the full, authoritative list):
 
-| Variable | Purpose | Example |
-| --- | --- | --- |
-| `CHAIN_ID` | Local chain ID used by contracts and backend | `31337` |
-| `RPC_URL` | JSON-RPC endpoint for the local chain | `http://localhost:8545` |
-| `DEPLOYER_PRIVATE_KEY` | Key used to deploy contracts locally (never use a real key) | `0xac0974...` |
-| `BACKEND_PORT` | Port the backend API listens on | `3001` |
-| `DATABASE_URL` | Connection string for the backend database | `postgres://user:pass@db:5432/app` |
-| `FRONTEND_PORT` | Port the frontend dev server listens on | `3000` |
-| `NEXT_PUBLIC_API_URL` | API base URL consumed by the frontend | `http://localhost:3001` |
+| Variable               | Purpose                                                     | Example                            |
+| ---------------------- | ----------------------------------------------------------- | ---------------------------------- |
+| `CHAIN_ID`             | Local chain ID used by contracts and backend                | `31337`                            |
+| `RPC_URL`              | JSON-RPC endpoint for the local chain                       | `http://localhost:8545`            |
+| `DEPLOYER_PRIVATE_KEY` | Key used to deploy contracts locally (never use a real key) | `0xac0974...`                      |
+| `BACKEND_PORT`         | Port the backend API listens on                             | `3001`                             |
+| `DATABASE_URL`         | Connection string for the backend database                  | `postgres://user:pass@db:5432/app` |
+| `FRONTEND_PORT`        | Port the frontend dev server listens on                     | `3000`                             |
+| `NEXT_PUBLIC_API_URL`  | API base URL consumed by the frontend                       | `http://localhost:3001`            |
 
 > **Security note:** The values in `.env.example` are for local development only. Never commit a populated `.env` or real private keys.
 
@@ -260,7 +260,7 @@ curl -s http://localhost:3001/health
 Expected output:
 
 ```json
-{"status":"ok"}
+{ "status": "ok" }
 ```
 
 ### 9.2 Natively (secondary path)
@@ -353,13 +353,13 @@ npm test
 
 ## 12. Troubleshooting
 
-| Symptom | Likely cause | Fix |
-| --- | --- | --- |
-| `docker compose up` fails with "port already allocated" | Another process uses 3000/3001/8545 | Stop the conflicting process or change `*_PORT` in `.env`. |
-| Backend logs "ECONNREFUSED db" | Database not ready | Wait for the `db` healthcheck, or `docker compose restart backend`. |
-| Frontend shows API errors | `NEXT_PUBLIC_API_URL` wrong | Set it to `http://localhost:3001` and rebuild the frontend container. |
-| Contract deploy fails "insufficient funds" | Deployer key not funded on local chain | Use the pre-funded dev key from `.env.example`. |
-| `scripts/setup.sh` exits non-zero | Missing prerequisite | Install the reported tool and re-run. |
+| Symptom                                                 | Likely cause                           | Fix                                                                   |
+| ------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------- |
+| `docker compose up` fails with "port already allocated" | Another process uses 3000/3001/8545    | Stop the conflicting process or change `*_PORT` in `.env`.            |
+| Backend logs "ECONNREFUSED db"                          | Database not ready                     | Wait for the `db` healthcheck, or `docker compose restart backend`.   |
+| Frontend shows API errors                               | `NEXT_PUBLIC_API_URL` wrong            | Set it to `http://localhost:3001` and rebuild the frontend container. |
+| Contract deploy fails "insufficient funds"              | Deployer key not funded on local chain | Use the pre-funded dev key from `.env.example`.                       |
+| `scripts/setup.sh` exits non-zero                       | Missing prerequisite                   | Install the reported tool and re-run.                                 |
 
 ---
 

@@ -70,14 +70,10 @@ export class ExportService {
     const succeededModules = results.map((r) => r.module);
 
     if (failures.length > 0 && results.length === 0) {
-      await this.auditService.log(
-        'gdpr.export.failed',
-        userId,
-        false,
-        { failures },
-        ipAddress
+      await this.auditService.log('gdpr.export.failed', userId, false, { failures }, ipAddress);
+      this.logger.error(
+        `GDPR export failed completely for user ${userId}: ${JSON.stringify(failures)}`
       );
-      this.logger.error(`GDPR export failed completely for user ${userId}: ${JSON.stringify(failures)}`);
       throw new GdprTotalFailureError('export', userId, failures);
     }
 
@@ -94,7 +90,13 @@ export class ExportService {
       );
       // Surface the partial failure to the caller (who may still choose to
       // return zip.toBuffer() to the user alongside the error detail).
-      throw new GdprPartialFailureError('export', userId, failures, succeededModules, zip.toBuffer());
+      throw new GdprPartialFailureError(
+        'export',
+        userId,
+        failures,
+        succeededModules,
+        zip.toBuffer()
+      );
     }
 
     await this.auditService.log(
@@ -145,7 +147,13 @@ export class ExportService {
     const succeededModules = results.map((r) => r.module);
 
     if (failures.length > 0 && results.length === 0) {
-      await this.auditService.log('gdpr.account.deletion_failed', userId, false, { failures }, ipAddress);
+      await this.auditService.log(
+        'gdpr.account.deletion_failed',
+        userId,
+        false,
+        { failures },
+        ipAddress
+      );
       this.logger.error(
         `GDPR account deletion failed completely for user ${userId}: ${JSON.stringify(failures)}`
       );

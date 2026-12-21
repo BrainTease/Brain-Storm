@@ -16,18 +16,40 @@ export function uniqueUser(prefix = 'e2e'): TestUser {
   };
 }
 
-/** `/auth/register` — fields match src/app/auth/register/page.tsx. */
+/**
+ * `/auth/register` — locators use `data-testid` attributes first, with
+ * label-based fallbacks so the page object works even before the front-end
+ * team lands the `data-testid` attributes on every element.
+ *
+ * Required `data-testid` values:
+ *   register-email, register-password, register-confirm-password,
+ *   register-submit, register-error
+ */
 export class RegisterPage {
+  /** Email input — `data-testid="register-email"` */
   readonly email: Locator;
+  /** Password input — `data-testid="register-password"` */
   readonly password: Locator;
+  /** Confirm-password input — `data-testid="register-confirm-password"` */
   readonly confirmPassword: Locator;
+  /** Submit button — `data-testid="register-submit"` */
   readonly submitButton: Locator;
+  /** Inline error message — `data-testid="register-error"` */
+  readonly errorMessage: Locator;
 
   constructor(readonly page: Page) {
-    this.email = page.getByLabel(/email/i);
-    this.password = page.getByLabel(/^password$/i);
-    this.confirmPassword = page.getByLabel(/confirm password/i);
-    this.submitButton = page.getByRole('button', { name: /register|sign up|create account/i });
+    this.email = page.getByTestId('register-email').or(page.getByLabel(/email/i));
+    this.password = page.getByTestId('register-password').or(page.getByLabel(/^password$/i));
+    this.confirmPassword = page
+      .getByTestId('register-confirm-password')
+      .or(page.getByLabel(/confirm password/i));
+    this.submitButton = page
+      .getByTestId('register-submit')
+      .or(page.getByRole('button', { name: /register|sign up|create account/i }));
+    this.errorMessage = page
+      .getByTestId('register-error')
+      .or(page.getByRole('alert'))
+      .or(page.getByText(/invalid|already|error/i));
   }
 
   async goto() {
@@ -43,20 +65,37 @@ export class RegisterPage {
   }
 }
 
-/** `/auth/login` — fields match src/app/auth/login/page.tsx. */
+/**
+ * `/auth/login` — locators use `data-testid` attributes first.
+ *
+ * Required `data-testid` values:
+ *   login-email, login-password, login-submit, login-error, logout-button
+ */
 export class LoginPage {
+  /** Email input — `data-testid="login-email"` */
   readonly email: Locator;
+  /** Password input — `data-testid="login-password"` */
   readonly password: Locator;
+  /** Submit button — `data-testid="login-submit"` */
   readonly submitButton: Locator;
+  /** Error message element — `data-testid="login-error"` */
   readonly errorMessage: Locator;
+  /** Logout button (on dashboard/navbar) — `data-testid="logout-button"` */
   readonly logoutButton: Locator;
 
   constructor(readonly page: Page) {
-    this.email = page.getByLabel(/email/i);
-    this.password = page.getByLabel(/^password$/i);
-    this.submitButton = page.getByRole('button', { name: /log in|sign in/i });
-    this.errorMessage = page.getByText(/invalid|incorrect|error|failed/i);
-    this.logoutButton = page.getByRole('button', { name: /logout|sign out|log out/i });
+    this.email = page.getByTestId('login-email').or(page.getByLabel(/email/i));
+    this.password = page.getByTestId('login-password').or(page.getByLabel(/^password$/i));
+    this.submitButton = page
+      .getByTestId('login-submit')
+      .or(page.getByRole('button', { name: /log in|sign in/i }));
+    this.errorMessage = page
+      .getByTestId('login-error')
+      .or(page.getByRole('alert'))
+      .or(page.getByText(/invalid|incorrect|error|failed/i));
+    this.logoutButton = page
+      .getByTestId('logout-button')
+      .or(page.getByRole('button', { name: /logout|sign out|log out/i }));
   }
 
   async goto() {

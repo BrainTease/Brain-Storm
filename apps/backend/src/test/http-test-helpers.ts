@@ -1,6 +1,6 @@
 /**
  * Helper utilities for HTTP integration tests
- * 
+ *
  * Provides common operations for auth, user creation, and cleanup.
  */
 

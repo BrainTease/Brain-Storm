@@ -184,9 +184,7 @@ describe('ProgressService — shared fixtures (#1193)', () => {
       mockStellarService.recordProgress.mockRejectedValue(new Error('Network timeout'));
       mockProgressRepository.save.mockResolvedValue({ ...existing, progressPct: 50 });
 
-      await expect(
-        service.record(user.id, dto as any, 'GDUMMY...STELLAR')
-      ).resolves.toBeDefined();
+      await expect(service.record(user.id, dto as any, 'GDUMMY...STELLAR')).resolves.toBeDefined();
       expect(mockProgressRepository.save).toHaveBeenCalled();
     });
   });

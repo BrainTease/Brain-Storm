@@ -38,42 +38,7 @@ cd "$root"
 # list in sync with docs/quality/issue-1545-baseline.md.
 EXCEPTIONS="
 packages/api/vitest.config.ts
-packages/app/src/components/Payment/TransactionSummary.tsx
 packages/mobile-app/App.tsx
-packages/mobile-app/src/screens/CourseDetailScreen.tsx
-packages/mobile-app/src/screens/DiscoveryScreen.tsx
-packages/mobile-app/src/screens/ProfileScreen.tsx
-packages/mobile/src/__tests__/wallet/useWallet.test.ts
-packages/mobile/src/__tests__/wallet/walletService.test.ts
-packages/mobile/src/auth/biometricAuth.ts
-packages/mobile/src/auth/secureStorage.ts
-packages/mobile/src/auth/sessionManager.ts
-packages/mobile/src/cache/actionQueue.ts
-packages/mobile/src/cache/offlineCache.ts
-packages/mobile/src/cache/useNetworkStatus.ts
-packages/mobile/src/notifications/deepLinks.ts
-packages/mobile/src/notifications/pushService.ts
-packages/mobile/src/wallet/useWallet.ts
-packages/mobile/src/wallet/walletService.ts
-packages/types/src/api.types.ts
-packages/types/src/auth.types.ts
-packages/types/src/common.types.ts
-packages/types/src/course.types.ts
-packages/types/src/dispute.types.ts
-packages/types/src/domain.types.test.ts
-packages/types/src/enrollment.types.ts
-packages/types/src/error.types.test.ts
-packages/types/src/error.types.ts
-packages/types/src/exercise.types.ts
-packages/types/src/grant.types.ts
-packages/types/src/listing.types.ts
-packages/types/src/notification.types.ts
-packages/types/src/progress.types.ts
-packages/types/src/quiz.types.ts
-packages/types/src/stellar.types.ts
-packages/types/src/user.types.ts
-packages/types/src/validation.types.test.ts
-packages/types/src/validation.types.ts
 "
 
 is_exception() {

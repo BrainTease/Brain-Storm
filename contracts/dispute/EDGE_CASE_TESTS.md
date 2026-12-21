@@ -18,6 +18,7 @@ lists the exact scenarios to add.
 resolution outcome or re-emit a resolution event.
 
 **Test cases to add**:
+
 - `test_resolve_twice_by_same_resolver_fails`
 - `test_resolve_twice_by_different_resolver_fails`
 - `test_double_resolution_does_not_change_stored_outcome`
@@ -29,6 +30,7 @@ occurs before the deadline elapses (simulated via ledger timestamp
 advance).
 
 **Expected behavior**:
+
 - Attempting to `resolve` after expiry should fail with an
   `Expired`/`DisputeWindowClosed` error (or route to the contract's defined
   default/auto-resolution path, if one exists).
@@ -37,6 +39,7 @@ advance).
   "resolved".
 
 **Test cases to add**:
+
 - `test_resolve_after_expiry_fails`
 - `test_submit_evidence_after_expiry_fails`
 - `test_expired_dispute_state_is_distinct_from_resolved`
@@ -53,6 +56,7 @@ authorized identity — i.e. a non-participant address must be rejected
 outright.
 
 **Test cases to add**:
+
 - `test_resolve_by_non_arbiter_fails`
 - `test_resolve_by_one_party_only_fails` (a disputant cannot self-resolve)
 - `test_raise_evidence_by_unrelated_account_fails`

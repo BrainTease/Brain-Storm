@@ -2,9 +2,7 @@ import { test, expect } from '@playwright/test';
 import { CoursesPage, EnrollmentPage, LoginPage, RegisterPage, uniqueUser } from './page-objects';
 
 test.describe('Critical user journey: enrollment-to-completion', () => {
-  test('register → login → browse courses → enroll → complete every lesson', async ({
-    page,
-  }) => {
+  test('register → login → browse courses → enroll → complete every lesson', async ({ page }) => {
     const user = uniqueUser('testuser');
 
     // ── 1. Register ──────────────────────────────────────────────────────────

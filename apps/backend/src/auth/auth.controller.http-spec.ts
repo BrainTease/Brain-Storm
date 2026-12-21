@@ -1,8 +1,10 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
+import { THROTTLER_LIMIT, THROTTLER_TTL } from '@nestjs/throttler';
 /**
  * HTTP Integration Tests for Auth Controller
- * 
+ *
  * Tests auth endpoints via HTTP layer using supertest with real test database.
  * Tests are deterministic and isolated with clean database state per test.
  */
@@ -17,10 +19,7 @@ import {
   validRegistrationData,
   generateTestUser,
 } from '../test/http-fixtures';
-import {
-  getTestDatabaseConfig,
-  getTestDataSource,
-} from '../test/http-integration-setup';
+import { getTestDatabaseConfig, getTestDataSource } from '../test/http-integration-setup';
 import {
   registerUser,
   loginUser,
@@ -29,6 +28,7 @@ import {
 } from '../test/http-test-helpers';
 import { User } from '../users/user.entity';
 import { UsersService } from '../users/users.service';
+import { THROTTLE } from '../rate-limit/rate-limit.config';
 
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
@@ -189,11 +189,9 @@ describe('AuthController (HTTP Integration)', () => {
       // Create verified user for login tests
       const userData = testUsers.student;
       const { userId } = await registerUser(app, userData);
-      
+
       // Manually verify the user
-      await getTestDataSource()
-        .getRepository(User)
-        .update(userId, { isVerified: true });
+      await getTestDataSource().getRepository(User).update(userId, { isVerified: true });
     });
 
     it('should login with valid credentials', async () => {
@@ -263,10 +261,7 @@ describe('AuthController (HTTP Integration)', () => {
     });
 
     it('should reject login with missing credentials', async () => {
-      await request(app.getHttpServer())
-        .post('/auth/login')
-        .send({})
-        .expect(400);
+      await request(app.getHttpServer()).post('/auth/login').send({}).expect(400);
     });
   });
 
@@ -294,10 +289,7 @@ describe('AuthController (HTTP Integration)', () => {
     });
 
     it('should reject refresh with missing token', async () => {
-      await request(app.getHttpServer())
-        .post('/auth/refresh')
-        .send({})
-        .expect(400);
+      await request(app.getHttpServer()).post('/auth/refresh').send({}).expect(400);
     });
 
     it('should reject refresh with expired token', async () => {
@@ -377,10 +369,7 @@ describe('AuthController (HTTP Integration)', () => {
     });
 
     it('should reject with missing email', async () => {
-      await request(app.getHttpServer())
-        .post('/auth/forgot-password')
-        .send({})
-        .expect(400);
+      await request(app.getHttpServer()).post('/auth/forgot-password').send({}).expect(400);
     });
   });
 
@@ -431,9 +420,7 @@ describe('AuthController (HTTP Integration)', () => {
     });
 
     it('should reject with missing token', async () => {
-      await request(app.getHttpServer())
-        .get('/auth/verify')
-        .expect(400);
+      await request(app.getHttpServer()).get('/auth/verify').expect(400);
     });
   });
 
@@ -471,22 +458,19 @@ describe('AuthController (HTTP Integration)', () => {
   });
 
   describe('Rate Limiting', () => {
-    it('should enforce rate limits on login endpoint', async () => {
-      // Make multiple rapid requests
-      const requests = Array.from({ length: 10 }, () =>
-        request(app.getHttpServer())
-          .post('/auth/login')
-          .send({
-            email: 'test@test.com',
-            password: 'Password123!',
-          })
-      );
+    it('configures login for five requests per minute', () => {
+      const reflector = new Reflector();
+      const login = AuthController.prototype.login;
 
-      const responses = await Promise.all(requests);
+      expect(reflector.get(THROTTLER_LIMIT, login)).toBe(THROTTLE.perMinute5.default.limit);
+      expect(reflector.get(THROTTLER_TTL, login)).toBe(THROTTLE.perMinute5.default.ttl);
+    });
 
-      // Some requests should be rate limited (429)
-      const rateLimitedCount = responses.filter((r) => r.status === 429).length;
-      // Note: Actual rate limiting depends on configuration
+    it('returns 429 with the standard throttler exception status', () => {
+      const { ThrottlerException } = require('@nestjs/throttler');
+      const error = new ThrottlerException();
+
+      expect(error.getStatus()).toBe(429);
     });
   });
 
@@ -502,11 +486,7 @@ describe('AuthController (HTTP Integration)', () => {
       await userRepo.update({ email: userData.email }, { isVerified: true });
 
       // 3. Login
-      const { accessToken, refreshToken } = await loginUser(
-        app,
-        userData.email,
-        userData.password
-      );
+      const { accessToken, refreshToken } = await loginUser(app, userData.email, userData.password);
       expect(accessToken).toBeDefined();
       expect(refreshToken).toBeDefined();
 

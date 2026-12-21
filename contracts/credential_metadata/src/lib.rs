@@ -113,6 +113,17 @@ impl CredentialMetadataContract {
     ) {
         access::require_admin(&env, &admin, &DataKey::Admin);
 
+        // Input validation (issue #1666)
+        shared_validation::require_valid_course_name(&course_name);
+        shared_validation::require_valid_grade(&grade);
+        shared_validation::require_valid_ipfs_hash(&ipfs_hash);
+        
+        // Prevent duplicate issuance (issue #1666)
+        assert!(
+            !env.storage().persistent().has(&DataKey::Metadata(credential_id)),
+            "Credential already issued with this ID"
+        );
+
         let metadata = MetadataRecord {
             credential_id,
             course_name,

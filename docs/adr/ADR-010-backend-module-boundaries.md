@@ -47,15 +47,15 @@ Backend modules fall into two layers.
 
 ### Allowed feature-to-feature dependencies
 
-| Module          | May depend on                                              |
-| --------------- | ---------------------------------------------------------- |
-| `auth`          | `users`                                                    |
-| `users`         | none (feature)                                             |
-| `notifications` | `auth`                                                     |
-| `enrollments`   | `courses`, `users`                                         |
-| `courses`       | `auth`, `enrollments`, `users`, `notifications`            |
-| `analytics`     | `courses`, `enrollments`, `users`, `auth`                  |
-| `stellar`       | `auth`, `users`, `notifications`                           |
+| Module          | May depend on                                   |
+| --------------- | ----------------------------------------------- |
+| `auth`          | `users`                                         |
+| `users`         | none (feature)                                  |
+| `notifications` | `auth`                                          |
+| `enrollments`   | `courses`, `users`                              |
+| `courses`       | `auth`, `enrollments`, `users`, `notifications` |
+| `analytics`     | `courses`, `enrollments`, `users`, `auth`       |
+| `stellar`       | `auth`, `users`, `notifications`                |
 
 Any other feature-to-feature import is a violation of this ADR.
 
@@ -67,8 +67,8 @@ Any other feature-to-feature import is a violation of this ADR.
 - **`auth` and `users` as the identity base.** Nearly every feature needs the current user, so making identity a permitted dependency keeps the rule simple. Both are limited to one direction to avoid a cycle.
 - **`notifications` as a sink.** Notifications are triggered by many features. Keeping it dependency-free from the features that call it prevents the most common cycle.
 - **Alternatives considered:**
-  - *Event bus for every cross-module call.* Rejected for now. It adds latency and debugging cost, and the team has not yet needed it for these edges. It remains an option for the `analytics` edges if they grow.
-  - *Allow any import and rely on review.* Rejected because the existing `courses` and `analytics` coupling already shows this does not hold.
+  - _Event bus for every cross-module call._ Rejected for now. It adds latency and debugging cost, and the team has not yet needed it for these edges. It remains an option for the `analytics` edges if they grow.
+  - _Allow any import and rely on review._ Rejected because the existing `courses` and `analytics` coupling already shows this does not hold.
 
 ### Trade-offs accepted
 
@@ -114,6 +114,6 @@ Any other feature-to-feature import is a violation of this ADR.
 
 ## Revision History
 
-| Date       | Author                 | Change           |
-| ---------- | ---------------------- | ---------------- |
+| Date       | Author                        | Change           |
+| ---------- | ----------------------------- | ---------------- |
 | 2026-10-16 | Brain-Storm Architecture Team | Initial proposal |

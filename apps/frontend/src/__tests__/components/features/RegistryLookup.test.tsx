@@ -6,10 +6,33 @@
  *   - Stale-response race condition eliminated and tested
  */
 
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+
 import { RegistryLookup } from '@/components/features/registry/RegistryLookup';
+
+/**
+ * Fake-timer-safe replacement for RTL's `waitFor`.
+ *
+ * RTL's `waitFor` polls with setTimeout/setInterval. This file runs under fake
+ * timers, so those polls never fire and every `waitFor` ran until the 5s test
+ * timeout (the deterministic failure behind the RegistryLookup flake, #1685).
+ * This helper retries the assertion and advances the fake clock between tries.
+ */
+async function waitFor(assertion: () => void, { timeout = 2000, step = 50 } = {}) {
+  for (let elapsed = 0; elapsed < timeout; elapsed += step) {
+    try {
+      assertion();
+      return;
+    } catch {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(step);
+      });
+    }
+  }
+  assertion();
+}
 
 const MOCK_RESULTS = [
   { id: 'r1', name: 'Alpha Contract', address: 'GABC1234567890ALPHAXYZ' },
@@ -155,6 +178,36 @@ describe('RegistryLookup — cancel in-flight requests', () => {
     expect(signals[0].aborted).toBe(true);
     // Second signal should not be aborted yet
     expect(signals[1].aborted).toBe(false);
+  });
+
+  it('keeps the newest result when an aborted request resolves after the newer request', async () => {
+    let resolveStale!: (value: typeof MOCK_RESULTS) => void;
+    const staleResponse = new Promise<typeof MOCK_RESULTS>((resolve) => {
+      resolveStale = resolve;
+    });
+    const freshResult = [{ id: 'fresh', name: 'Fresh Result', address: 'GFRESH' }];
+    const search = vi
+      .fn()
+      .mockImplementationOnce(() => staleResponse)
+      .mockResolvedValueOnce(freshResult);
+
+    render(<RegistryLookup search={search} debounceMs={300} />);
+    const input = screen.getByTestId('registry-search-input');
+
+    fireEvent.change(input, { target: { value: 'older query' } });
+    await act(async () => vi.advanceTimersByTime(300));
+    await waitFor(() => expect(search).toHaveBeenCalledTimes(1));
+
+    fireEvent.change(input, { target: { value: 'newer query' } });
+    await act(async () => vi.advanceTimersByTime(300));
+    await waitFor(() => expect(screen.getByTestId('registry-entry-fresh')).toBeInTheDocument());
+
+    resolveStale(MOCK_RESULTS);
+    await act(async () => Promise.resolve());
+
+    expect(screen.getByTestId('registry-entry-fresh')).toBeInTheDocument();
+    expect(screen.queryByTestId('registry-entry-r1')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('registry-entry-r2')).not.toBeInTheDocument();
   });
 
   it('does NOT update results with a stale response after abort', async () => {

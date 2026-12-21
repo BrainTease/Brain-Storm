@@ -5,6 +5,7 @@ import { ErrorBoundary, ErrorFallback } from '@/components/ui/ErrorBoundary';
 import { ChunkLoadError } from '@/components/ui/ChunkLoadError';
 import { OfflineBanner } from '@/components/ui/OfflineBanner';
 import { categorizeError, isChunkLoadError, isNetworkError } from '@/lib/error-utils';
+import * as Sentry from '@sentry/nextjs';
 
 vi.mock('@sentry/nextjs', () => ({
   captureException: vi.fn(),
@@ -53,6 +54,21 @@ describe('ErrorBoundary', () => {
     expect(onError).toHaveBeenCalledOnce();
   });
 
+  it('reports caught errors to the shared reporter with boundary context', () => {
+    render(
+      <ErrorBoundary>
+        <Boom shouldThrow />
+      </ErrorBoundary>
+    );
+
+    expect(Sentry.captureException).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'boom' }),
+      expect.objectContaining({
+        tags: expect.objectContaining({ component: 'ErrorBoundary', category: 'runtime' }),
+      })
+    );
+  });
+
   it('resets when retry is clicked', async () => {
     const user = userEvent.setup();
     const reset = vi.fn();
@@ -68,6 +84,24 @@ describe('ErrorBoundary', () => {
       </ErrorBoundary>
     );
     expect(screen.getByText('custom: boom')).toBeInTheDocument();
+  });
+
+  it('resets the captured error when a reset key changes', () => {
+    const { rerender } = render(
+      <ErrorBoundary resetKeys={['first']} fallback={<div>recovered</div>}>
+        <Boom shouldThrow={true} />
+      </ErrorBoundary>
+    );
+
+    expect(screen.getByText('recovered')).toBeInTheDocument();
+
+    rerender(
+      <ErrorBoundary resetKeys={['second']} fallback={<div>recovered</div>}>
+        <Boom shouldThrow={false} />
+      </ErrorBoundary>
+    );
+
+    expect(screen.getByText('ok')).toBeInTheDocument();
   });
 });
 

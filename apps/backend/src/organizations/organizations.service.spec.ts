@@ -52,7 +52,14 @@ describe('OrganizationsService', () => {
 
       const result = await service.getOrganizationMembers('org-1', { page: 2, limit: 10 });
 
-      expect(result).toEqual({ data: [], total: 33, page: 2, limit: 10, totalPages: 4, hasMore: true });
+      expect(result).toEqual({
+        data: [],
+        total: 33,
+        page: 2,
+        limit: 10,
+        totalPages: 4,
+        hasMore: true,
+      });
       expect(mockMemberRepo.findAndCount).toHaveBeenCalledWith(
         expect.objectContaining({ skip: 10, take: 10 })
       );

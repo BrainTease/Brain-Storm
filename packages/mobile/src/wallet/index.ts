@@ -1,2 +1,2 @@
-export * from './walletService';
-export * from './useWallet';
+export * from './wallet-service';
+export * from './use-wallet';

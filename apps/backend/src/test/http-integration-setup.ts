@@ -1,6 +1,6 @@
 /**
  * Setup file for HTTP-layer integration tests
- * 
+ *
  * Configures test environment, database connection, and global test utilities
  * for deterministic auth and users API endpoint testing.
  */
@@ -38,7 +38,7 @@ beforeAll(async () => {
   });
 
   await globalDataSource.initialize();
-  
+
   // Store connection info in environment for tests
   process.env.TEST_DB_HOST = globalContainer.getHost();
   process.env.TEST_DB_PORT = globalContainer.getPort().toString();
@@ -54,7 +54,7 @@ afterAll(async () => {
   if (globalDataSource && globalDataSource.isInitialized) {
     await globalDataSource.destroy();
   }
-  
+
   if (globalContainer) {
     await globalContainer.stop();
   }

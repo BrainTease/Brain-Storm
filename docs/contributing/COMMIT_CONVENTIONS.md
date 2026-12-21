@@ -45,12 +45,12 @@ The scope field is optional but **strongly encouraged**. It must be one of the v
 
 Quick reference of common scopes:
 
-| Category | Examples |
-| -------- | -------- |
-| Domain | `auth`, `courses`, `users`, `stellar`, `notifications` |
-| Workspace | `backend`, `frontend`, `sdk`, `types` |
+| Category  | Examples                                                          |
+| --------- | ----------------------------------------------------------------- |
+| Domain    | `auth`, `courses`, `users`, `stellar`, `notifications`            |
+| Workspace | `backend`, `frontend`, `sdk`, `types`                             |
 | Contracts | `contracts-analytics`, `contracts-token`, `contracts-certificate` |
-| Tooling | `ci`, `deps`, `docker`, `security`, `docs` |
+| Tooling   | `ci`, `deps`, `docker`, `security`, `docs`                        |
 
 For the canonical list, see [CONTRIBUTING.md § Allowed Scopes](../../CONTRIBUTING.md#allowed-scopes).
 

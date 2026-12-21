@@ -19,17 +19,20 @@ const CREDENTIAL = {
 test('views a credential and exposes its Stellar transaction verification link', async ({
   deterministicPage: page,
 }) => {
-  await page.addInitScript(({ user }) => {
-    const payload = btoa(JSON.stringify({ sub: user.id, exp: 9_999_999_999 }));
-    const token = `header.${payload}.signature`;
-    localStorage.setItem(
-      'auth',
-      JSON.stringify({
-        state: { token, user, hasHydrated: true },
-        version: 0,
-      })
-    );
-  }, { user: USER });
+  await page.addInitScript(
+    ({ user }) => {
+      const payload = btoa(JSON.stringify({ sub: user.id, exp: 9_999_999_999 }));
+      const token = `header.${payload}.signature`;
+      localStorage.setItem(
+        'auth',
+        JSON.stringify({
+          state: { token, user, hasHydrated: true },
+          version: 0,
+        })
+      );
+    },
+    { user: USER }
+  );
 
   await page.route('**/credentials/credential-view-e2e-user', (route) =>
     route.fulfill({

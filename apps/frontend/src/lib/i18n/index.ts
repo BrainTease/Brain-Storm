@@ -1,6 +1,7 @@
 // apps/frontend/src/lib/i18n/index.ts
 import { useCallback, useMemo } from 'react';
-import en from '../../locales/en.json';
+
+import en from '@/locales/en.json';
 
 export type TranslationParams = Record<string, string | number>;
 
@@ -73,17 +74,14 @@ export interface UseTranslationResult {
  * be safely used in dependency arrays.
  */
 export function useTranslation(): UseTranslationResult {
-  const translate = useCallback(
-    (key: string, params?: TranslationParams) => t(key, params),
-    [],
-  );
+  const translate = useCallback((key: string, params?: TranslationParams) => t(key, params), []);
 
   return useMemo(
     () => ({
       t: translate,
       locale: DEFAULT_LOCALE,
     }),
-    [translate],
+    [translate]
   );
 }
 

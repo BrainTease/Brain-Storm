@@ -8,13 +8,13 @@ Tracking the incremental rollout of TypeScript strict mode in `apps/backend`
 `apps/backend/tsconfig.json` has `strict: true`. This change adds the first
 extra flag on top of `strict`:
 
-| Flag | Status |
-|------|--------|
-| `strict` (includes `strictNullChecks`, `strictFunctionTypes`, `strictBindCallApply`, `strictPropertyInitialization`, `noImplicitAny`, `noImplicitThis`, `alwaysStrict`, `useUnknownInCatchVariables`) | ✅ enabled |
-| `noImplicitOverride` | ✅ enabled by this change (one violation fixed in `src/common/errors/app.error.ts`) |
-| `exactOptionalPropertyTypes` | ⏳ planned (+19 diagnostics on the recorded baseline) |
-| `noUncheckedIndexedAccess` | ⏳ planned (+49 diagnostics) |
-| `noPropertyAccessFromIndexSignature` | ⏳ planned (+105 diagnostics) |
+| Flag                                                                                                                                                                                                  | Status                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `strict` (includes `strictNullChecks`, `strictFunctionTypes`, `strictBindCallApply`, `strictPropertyInitialization`, `noImplicitAny`, `noImplicitThis`, `alwaysStrict`, `useUnknownInCatchVariables`) | ✅ enabled                                                                          |
+| `noImplicitOverride`                                                                                                                                                                                  | ✅ enabled by this change (one violation fixed in `src/common/errors/app.error.ts`) |
+| `exactOptionalPropertyTypes`                                                                                                                                                                          | ⏳ planned (+19 diagnostics on the recorded baseline)                               |
+| `noUncheckedIndexedAccess`                                                                                                                                                                            | ⏳ planned (+49 diagnostics)                                                        |
+| `noPropertyAccessFromIndexSignature`                                                                                                                                                                  | ⏳ planned (+105 diagnostics)                                                       |
 
 Run the check locally with:
 
@@ -30,11 +30,11 @@ Measured with:
 cd apps/backend && npx tsc --noEmit
 ```
 
-| Metric | Count |
-|--------|------:|
-| Total diagnostics | 1414 |
-| Module-resolution diagnostics (`TS2307`) | 1055 |
-| Non-module-resolution diagnostics | 359 |
+| Metric                                   | Count |
+| ---------------------------------------- | ----: |
+| Total diagnostics                        |  1414 |
+| Module-resolution diagnostics (`TS2307`) |  1055 |
+| Non-module-resolution diagnostics        |   359 |
 
 Enabling `noImplicitOverride` produced one new diagnostic
 (`TS4115` in `app.error.ts`), which is fixed in this change; the totals above

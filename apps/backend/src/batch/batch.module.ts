@@ -31,12 +31,7 @@ import { BatchService } from './batch.service';
     CertificatesModule,
     MailModule,
   ],
-  providers: [
-    BatchService,
-    BatchProcessor,
-    JobRunnerService,
-    BatchJobRunnerAdapter,
-  ],
+  providers: [BatchService, BatchProcessor, JobRunnerService, BatchJobRunnerAdapter],
   exports: [JobRunnerService],
   controllers: [BatchController],
 })

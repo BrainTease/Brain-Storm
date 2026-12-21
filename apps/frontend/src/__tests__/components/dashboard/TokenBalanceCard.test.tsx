@@ -1,6 +1,6 @@
 /**
  * Unit tests for TokenBalanceCard component
- * 
+ *
  * Tests the BST token balance card with loading states and balance formatting.
  */
 

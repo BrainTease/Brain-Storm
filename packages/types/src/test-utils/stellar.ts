@@ -1,4 +1,4 @@
-import type { OnChainCredential, StellarBalance } from '../stellar.types';
+import type { OnChainCredential, StellarBalance } from '../stellar-types';
 
 let fixtureId = 0;
 

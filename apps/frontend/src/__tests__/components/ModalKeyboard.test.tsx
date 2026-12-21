@@ -3,7 +3,7 @@ import { createElement, act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-import { Modal } from '../../components/ui/Modal';
+import { Modal } from '@/components/ui/Modal';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -74,6 +74,25 @@ describe('Modal rendering', () => {
 });
 
 describe('Modal keyboard handling', () => {
+  it('moves focus into the dialog when opened and restores the trigger when closed', async () => {
+    const trigger = document.createElement('button');
+    trigger.textContent = 'Open dialog';
+    document.body.appendChild(trigger);
+    trigger.focus();
+
+    const { onClose } = renderModal();
+    await act(async () => {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
+    expect(container.querySelector('[aria-label="Close modal"]')).toHaveFocus();
+
+    act(() => {
+      root.render(createElement(Modal, { isOpen: false, onClose, title: 'Confirm' }, null));
+    });
+    expect(trigger).toHaveFocus();
+    trigger.remove();
+  });
+
   it('closes on Escape by default', () => {
     const { onClose } = renderModal();
     pressKey('Escape');
